@@ -218,6 +218,18 @@ a.stat:hover{border-color:var(--ash)}
 .quick{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.dash-cols{grid-template-columns:1fr}}
 
+/* domains */
+.dsearch{display:flex;gap:8px;margin-bottom:12px}
+.dsearch .in{font-size:20px;min-height:56px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 120px 230px 260px;gap:14px;align-items:center;padding:12px 16px;border:1px solid var(--night-2);background:var(--night-3);border-radius:14px;margin-bottom:8px}
+.drow .dn{font-weight:700;font-size:18px;overflow:hidden;text-overflow:ellipsis}
+.drow .dn small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.chip.available{background:var(--lime);color:var(--night)}
+.chip.taken{background:var(--night-2);color:var(--mute)}
+.chip.unknown{background:#4a3f18;color:var(--sun)}
+.drow .links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:820px){.drow{grid-template-columns:1fr auto}.drow .price{grid-column:1/-1}.drow .links{grid-column:1/-1;justify-content:flex-start}}
+
 dialog{background:var(--night-2);color:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(520px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h2{font-size:34px;margin-bottom:16px}
@@ -303,6 +315,7 @@ dialog h2{font-size:34px;margin-bottom:16px}
       <div class="menu" id="menu" hidden>
         <div class="who"><b id="meName"></b><div class="muted" style="font-size:13px" id="meRole"></div></div>
         <a href="#/email" id="menuEmail" hidden>Email</a>
+        <a href="#/domains" id="menuDomains" hidden>Domain finder</a>
         <a href="#/account">Account</a>
         <button id="logoutBtn">Log out</button>
       </div>
@@ -419,7 +432,7 @@ async function loadMe() {
   isOwner = profile.role === "owner";
   $("#avatarBtn").textContent = initials(profile.full_name || user.email);
   $("#meName").textContent = profile.full_name || user.email;
-  $("#menuEmail").hidden = !isOwner;
+  $("#menuEmail").hidden = !isOwner; $("#menuDomains").hidden = !isOwner;
   $("#meRole").textContent = (isOwner ? "Owner · " : "Client · ") + user.email;
 }
 
@@ -457,6 +470,7 @@ async function route() {
   const parts = h.split("/").filter(Boolean);
   const main = $("#main");
   if (parts[0] === "account") return viewAccount(main);
+  if (parts[0] === "domains" && isOwner) return viewDomains(main, decodeURIComponent(parts[1] || ""));
   if (parts[0] === "email" && isOwner) return viewEmail(main, parts[1] || "outbox");
   if (parts[0] === "p" && parts[1]) return viewProject(main, parts[1], parts[2] || "checklist", parts[3]);
   return isOwner ? viewDashboard(main) : viewProjects(main);
@@ -499,7 +513,7 @@ async function viewDashboard(main) {
   main.innerHTML = `
     <p class="mono muted">${new Date().toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", timeZone: "Australia/Sydney" })}</p>
     <h1 class="dash-hello">${hi}, ${esc(first)}</h1>
-    <div class="quick" style="margin-top:20px"><button class="btn primary" id="newProj">+ New website</button><a class="btn" href="#/email/compose">Write an email</a><a class="btn" href="#/email/automations">Automations</a></div>
+    <div class="quick" style="margin-top:20px"><button class="btn primary" id="newProj">+ New website</button><a class="btn" href="#/email/compose">Write an email</a><a class="btn" href="#/domains">Find a domain</a><a class="btn" href="#/email/automations">Automations</a></div>
     <div id="gmailNote"></div>
     <div class="stats">
       <a class="stat" href="#projects"><div class="n tnum">${projects.length}</div><div class="l">websites · ${live} live</div></a>
@@ -1178,6 +1192,52 @@ function autoDialog(a, tpls, projects, done) {
     dlg.close(); toast("Deleted"); done();
   });
   dlg.showModal();
+}
+
+/* ================= DOMAIN FINDER (owner) ================= */
+// Vercel list prices in USD for 1 year, read from Vercel on 4 Dec 2026. Premium names can cost more.
+const TLD_PRICES = { com: [12.03, 12.03], net: [13.5, 13.5], app: [9.99, 15], dev: [9.99, 13], studio: [21.99, 45], io: [14.99, 46], co: [2.99, 24.8], site: [1.49, 27], xyz: [1.99, 14.29], design: [19.99, 56.25] };
+const PRICES_CHECKED = "4 Dec 2026";
+function viewDomains(main, q) {
+  crumbs([["Dashboard", "#/"], ["Domain finder", ""]]);
+  let recent = []; try { recent = JSON.parse(localStorage.getItem("studio.domainSearches") || "[]"); } catch {}
+  main.innerHTML = `<div class="page-head"><div><p class="mono muted">Owner only</p><h1>Domain finder</h1></div></div>
+    <form class="dsearch" id="dForm"><input class="in" name="q" placeholder="A name or idea, e.g. fresh4services or bakery.com.au" value="${esc(q)}" autocomplete="off" aria-label="Domain name or idea" maxlength="80"><button class="btn primary">Search</button></form>
+    <p class="muted" style="font-size:14px;margin:0 0 18px">Checked live with each registry. “Available” means the registry has no record of it — confirm at checkout, since some names are reserved or premium.
+    ${recent.length ? `<br>Recent: ${recent.map(r => `<a href="#/domains/${encodeURIComponent(r)}">${esc(r)}</a>`).join(" · ")}` : ""}</p>
+    <div id="dRes"></div>`;
+  const f = $("#dForm");
+  f.onsubmit = e => { e.preventDefault(); const v = f.q.value.trim(); if (!v) return; if (location.hash === "#/domains/" + encodeURIComponent(v)) run(v); else location.hash = "#/domains/" + encodeURIComponent(v); };
+  if (q) run(q); else f.q.focus();
+
+  async function run(q) {
+    const box = $("#dRes"); box.innerHTML = "";
+    const t0 = Date.now();
+    const stop = loading(box, Array.from({ length: 8 }, () => `<div class="sk" style="height:62px;margin-bottom:8px"></div>`).join(""));
+    const slow = setInterval(() => { if (Date.now() - t0 > 10000 && box.querySelector(".sk")) box.insertAdjacentHTML("afterbegin", `<p class="muted" id="dSlow">Some registries are slow tonight — still checking…</p>`), clearInterval(slow); }, 1000);
+    const { data, error } = await sb.functions.invoke("domains", { body: { query: q } });
+    stop(); clearInterval(slow);
+    if (error) { let m = "Couldn't search right now."; try { m = (await error.context.json()).error || m; } catch {} box.innerHTML = `<p class="err">${esc(m)}</p>`; return; }
+    try { recent = [q, ...recent.filter(r => r !== q)].slice(0, 6); localStorage.setItem("studio.domainSearches", JSON.stringify(recent)); } catch {}
+    const order = { available: 0, unknown: 1, taken: 2 };
+    const rows = [...data.results].sort((a, b) => order[a.status] - order[b.status]);
+    const n = data.results.filter(r => r.status === "available").length;
+    box.innerHTML = `<p style="margin:0 0 12px"><b>${n}</b> of ${data.results.length} look available · checked ${new Date(data.checkedAt).toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit" })}</p>
+      ${rows.map(r => {
+        const tld = r.domain.slice(r.domain.indexOf(".") + 1), au = /(^|\.)au$/.test(tld), pr = TLD_PRICES[tld];
+        const label = { available: "Available", taken: "Taken", unknown: "Can't check" }[r.status];
+        const sub = r.status === "taken" ? [r.registrar && "with " + r.registrar, r.expires && "renews " + new Date(r.expires).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })].filter(Boolean).join(" · ")
+          : r.status === "unknown" ? r.reason : au ? (tld === "com.au" ? "Needs an ABN, ACN or Australian trademark" : "Needs an Australian presence") : "No registration found";
+        const soon = r.status === "taken" && r.expires && new Date(r.expires) - Date.now() < 30 * 864e5;
+        const price = r.price ? `US$${r.price.buy}${r.price.renew ? ` then $${r.price.renew}/yr` : ""}` : pr && r.status !== "taken" ? `US$${pr[0]} first year<br><span class="muted" style="font-size:12px">then $${pr[1]}/yr · Vercel, ${PRICES_CHECKED}</span>` : r.status !== "taken" ? `<span class="muted">Price at registrar</span>` : "";
+        const links = r.status === "taken" ? `<a class="btn small ghost" href="https://${esc(r.domain)}" target="_blank" rel="noopener">Visit ↗</a>`
+          : au ? `<a class="btn small" href="https://ventraip.com.au/domain-names/register" target="_blank" rel="noopener">VentraIP ↗</a>`
+          : `<a class="btn small" href="https://vercel.com/domains/search?q=${encodeURIComponent(r.domain)}" target="_blank" rel="noopener">Vercel ↗</a><a class="btn small ghost" href="https://www.namecheap.com/domains/registration/results/?domain=${encodeURIComponent(r.domain)}" target="_blank" rel="noopener">Namecheap ↗</a>`;
+        return `<div class="drow"><div class="dn">${esc(r.domain)}<small>${esc(sub || "")}${soon ? ` <b style="color:var(--sun)">· expires soon</b>` : ""}</small></div>
+          <span><span class="chip ${r.status}">${label}</span></span><div class="price" style="font-size:14px">${price}</div><div class="links">${links}<button class="btn small ghost" data-copy="${esc(r.domain)}" aria-label="Copy ${esc(r.domain)}">Copy</button></div></div>`;
+      }).join("")}`;
+    box.onclick = e => { const c = e.target.closest("[data-copy]"); if (c) navigator.clipboard?.writeText(c.dataset.copy).then(() => toast("Copied " + c.dataset.copy), () => toast("Couldn't copy", true)); };
+  }
 }
 
 /* ================= ACCOUNT ================= */
