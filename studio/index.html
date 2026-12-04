@@ -520,7 +520,7 @@ async function viewDashboard(main) {
     ${projects.length ? "" : `<div class="empty">No websites yet. Add one to get its 50-step launch checklist, feedback board and live preview.</div>`}`;
   $("#newProj").onclick = () => projectDialog();
   $('a[href="#projects"]').onclick = e => { e.preventDefault(); $("#projects").scrollIntoView({ behavior: "smooth" }); };
-  emailStatus().then(st => { const n = $("#gmailNote"); if (n && st && (!st.configured || st.ok === false)) n.innerHTML = `<a class="banner warn" href="#/email" style="text-decoration:none;margin:20px 0 0">✉️ ${st.configured ? "Gmail login is failing, so emails aren't sending." : "Gmail isn't connected yet, so emails wait in the queue."} Fix it in Email →</a>`; });
+  emailStatus().then(st => { const n = $("#gmailNote"); if (n && st && !st.unreachable && (!st.configured || st.ok === false)) n.innerHTML = `<a class="banner warn" href="#/email" style="text-decoration:none;margin:20px 0 0">✉️ ${st.configured ? "Gmail login is failing, so emails aren't sending." : "Gmail isn't connected yet, so emails wait in the queue."} Fix it in Email →</a>`; });
 }
 function projectCard(p) {
   const pct = p.items_total ? Math.round(p.items_done / p.items_total * 100) : 0;
@@ -972,14 +972,14 @@ let mailStatus = null, mailPoll = null;
 async function emailStatus(force) {
   if (mailStatus && !force) return mailStatus;
   const { data, error } = await sb.functions.invoke("email-worker", { body: { action: "status" } });
-  return mailStatus = error ? { error: true } : data;
+  return mailStatus = error ? { unreachable: true } : data;
 }
 function statusBanner(st) {
   if (!st) return `<div class="banner"><span class="sk" style="width:100%;height:20px"></span></div>`;
-  if (st.error) return `<div class="banner bad"><div>Couldn't check the Gmail connection right now.</div></div>`;
+  if (st.unreachable) return `<div class="banner bad"><div>Couldn't check the Gmail connection right now. Refresh to try again.</div></div>`;
   if (!st.configured) return `<div class="banner warn"><div><b>Gmail isn't connected yet.</b> Emails will wait in the queue (nothing is lost) and send as soon as it's connected.
     <ol><li>Turn on 2-Step Verification on your Google account.</li><li>Create an App Password at myaccount.google.com/apppasswords.</li><li>Add it to Supabase as the secrets <code>GMAIL_USER</code> and <code>GMAIL_APP_PASSWORD</code> — never paste it into a chat.</li></ol></div></div>`;
-  if (!st.ok) return `<div class="banner bad"><div><b>Gmail login failed.</b> ${esc(st.error || "")}</div></div>`;
+  if (!st.ok) return `<div class="banner bad"><div><b>Gmail login failed.</b> ${esc(st.error || "")}${st.from ? ` (GMAIL_USER is set to <b>${esc(st.from)}</b>)` : ""}</div></div>`;
   return `<div class="banner good"><div>✓ Sending from <b>${esc(st.from)}</b> through Gmail. Gmail allows about 500 emails a day.</div></div>`;
 }
 
