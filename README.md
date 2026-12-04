@@ -1,4 +1,4 @@
-# Joey's Apps
+<img src=".github/banner.svg" width="100%" alt="Joey&#x27;s Apps">
 
 My portfolio lives here too: **https://joeysayshi.github.io/joey-apps/**
 
@@ -27,3 +27,6 @@ Beta builds of the apps I make. Download one, try it, and tell me what breaks.
 ## Feedback
 
 Found a bug or have an idea? [Open an issue](https://github.com/joeysayshi/joey-apps/issues) or email joeylsummers@gmail.com.
+
+---
+<sub>Made by <a href="https://github.com/joeysayshi">Joey Summers</a> · <a href="https://joeysayshi.github.io/joey-apps/">more projects</a></sub>
