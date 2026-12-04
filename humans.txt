@@ -1,0 +1,14 @@
+/* TEAM */
+Designer, developer, everything: Joey Summers
+Site: https://www.joeysbarmitzvah.com
+GitHub: https://github.com/joeysayshi
+Location: Sydney, Australia
+
+/* THANKS */
+Coffee. Late nights. The Bambu Lab printer.
+
+/* SITE */
+Last update: 2026/12/04
+Standards: HTML, CSS, JavaScript. No framework.
+Tools: Three.js, GSAP, Lenis, Supabase, Vercel
+Fonts: Barlow, Barlow Condensed, JetBrains Mono
