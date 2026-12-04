@@ -200,6 +200,24 @@ a.card:hover{border-color:var(--ash);transform:translateY(-2px)}
 .checks input{width:18px;height:18px;accent-color:var(--sun)}
 @media (max-width:720px){.mail summary{grid-template-columns:70px 1fr}.mail summary .when{display:none}}
 
+/* owner dashboard */
+.dash-hello{font-size:clamp(48px,7vw,104px);line-height:.86}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.stat{background:var(--night-3);border:1px solid var(--night-2);border-radius:18px;padding:18px;text-decoration:none;display:block}
+a.stat:hover{border-color:var(--ash)}
+.stat .n{font-family:var(--cond);font-weight:800;font-size:56px;line-height:.9}
+.stat .l{color:var(--mute);font-size:14px;margin-top:6px}
+.stat.hot .n{color:var(--coral)}
+.dash-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:28px}
+.todo{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--night-2);text-decoration:none}
+.todo:last-child{border-bottom:0}
+.todo:hover .tt{text-decoration:underline}
+.todo .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:15px;background:var(--night-2)}
+.todo .tt{font-weight:600}
+.todo small{display:block;color:var(--mute)}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.dash-cols{grid-template-columns:1fr}}
+
 dialog{background:var(--night-2);color:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(520px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h2{font-size:34px;margin-bottom:16px}
@@ -441,7 +459,79 @@ async function route() {
   if (parts[0] === "account") return viewAccount(main);
   if (parts[0] === "email" && isOwner) return viewEmail(main, parts[1] || "outbox");
   if (parts[0] === "p" && parts[1]) return viewProject(main, parts[1], parts[2] || "checklist", parts[3]);
-  return viewProjects(main);
+  return isOwner ? viewDashboard(main) : viewProjects(main);
+}
+
+/* ================= OWNER DASHBOARD ================= */
+async function viewDashboard(main) {
+  crumbs([["Dashboard", "#/"]]);
+  main.innerHTML = "";
+  const stop = loading(main, `<div class="sk" style="height:90px;width:60%;margin-bottom:24px"></div><div class="stats">${Array.from({ length: 4 }, () => `<div class="sk" style="height:120px"></div>`).join("")}</div><div class="dash-cols"><div class="sk" style="height:320px"></div><div class="sk" style="height:320px"></div></div>`);
+  const [{ data: projects, error }, { data: open }, { data: mails }, { data: acts }, { data: names }] = await Promise.all([
+    sb.rpc("my_projects"),
+    sb.from("comments").select("id,project_id,body,author,assignee,created_at,review_page_id").eq("status", "open").order("created_at", { ascending: false }).limit(50),
+    sb.from("email_messages").select("id,status,subject,to_email,error,created_at,sent_at").order("created_at", { ascending: false }).limit(300),
+    sb.from("activity").select("*").order("created_at", { ascending: false }).limit(12),
+    sb.from("profiles").select("id,full_name")
+  ]);
+  stop();
+  if (error) { main.innerHTML = `<p class="err">${esc(friendly(error))}</p>`; return; }
+  const who = id => (names || []).find(n => n.id === id)?.full_name || "Someone";
+  const pn = id => projects.find(p => p.id === id)?.name || "";
+  const done = projects.reduce((a, p) => a + p.items_done, 0), total = projects.reduce((a, p) => a + p.items_total, 0);
+  const live = projects.filter(p => p.status === "live").length;
+  const failed = (mails || []).filter(m => m.status === "failed");
+  const waiting = (mails || []).filter(m => m.status === "queued" || m.status === "sending").length;
+  const weekAgo = Date.now() - 7 * 864e5;
+  const sentWeek = (mails || []).filter(m => m.status === "sent" && new Date(m.sent_at) > weekAgo).length;
+  const hour = Number(new Date().toLocaleString("en-AU", { hour: "numeric", hour12: false, timeZone: "Australia/Sydney" }));
+  const hi = hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening";
+  const first = (profile.full_name || "Joey").split(" ")[0];
+
+  // what needs Joey
+  const todo = [];
+  failed.slice(0, 3).forEach(m => todo.push({ ic: "✉️", t: `Email to ${m.to_email} failed`, s: m.error || m.subject, href: "#/email/outbox" }));
+  (open || []).filter(c => c.author !== me.id && (!c.assignee || c.assignee === me.id)).slice(0, 6)
+    .forEach(c => todo.push({ ic: "💬", t: `${who(c.author)} on ${pn(c.project_id)}`, s: c.body.length > 90 ? c.body.slice(0, 90) + "…" : c.body, href: `#/p/${c.project_id}/feedback/${c.review_page_id}` }));
+  projects.filter(p => p.status !== "live" && p.status !== "paused").sort((a, b) => a.items_done / (a.items_total || 1) - b.items_done / (b.items_total || 1)).slice(0, 2)
+    .forEach(p => todo.push({ ic: "✓", t: `Keep ${p.name} moving`, s: `${p.items_done} of ${p.items_total} launch steps done`, href: `#/p/${p.id}/checklist` }));
+
+  main.innerHTML = `
+    <p class="mono muted">${new Date().toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", timeZone: "Australia/Sydney" })}</p>
+    <h1 class="dash-hello">${hi}, ${esc(first)}</h1>
+    <div class="quick" style="margin-top:20px"><button class="btn primary" id="newProj">+ New website</button><a class="btn" href="#/email/compose">Write an email</a><a class="btn" href="#/email/automations">Automations</a></div>
+    <div id="gmailNote"></div>
+    <div class="stats">
+      <a class="stat" href="#projects"><div class="n tnum">${projects.length}</div><div class="l">websites · ${live} live</div></a>
+      <div class="stat"><div class="n tnum">${total ? Math.round(done / total * 100) : 0}%</div><div class="l">of all launch steps done (${done}/${total})</div></div>
+      <div class="stat ${(open || []).length ? "hot" : ""}"><div class="n tnum">${(open || []).length}</div><div class="l">open feedback comments</div></div>
+      <a class="stat ${failed.length ? "hot" : ""}" href="#/email/outbox"><div class="n tnum">${sentWeek}</div><div class="l">emails sent this week${waiting ? ` · ${waiting} waiting` : ""}${failed.length ? ` · ${failed.length} failed` : ""}</div></a>
+    </div>
+    <div class="dash-cols">
+      <section class="panel"><h2>Needs you</h2>
+        ${todo.length ? todo.map(x => `<a class="todo" href="${x.href}"><span class="ic">${x.ic}</span><span style="min-width:0"><span class="tt">${esc(x.t)}</span><small>${esc(x.s)}</small></span></a>`).join("") : `<p class="muted">All clear. Nothing's waiting on you.</p>`}
+      </section>
+      <section class="panel"><h2>Latest</h2>
+        ${(acts || []).length ? acts.map(a => `<div class="todo" style="cursor:default"><span class="ic" style="background:none">•</span><span style="min-width:0"><span>${esc(a.actor ? who(a.actor) : "Studio")} ${esc(a.summary)}</span><small>${esc(pn(a.project_id))} · ${ago(a.created_at)}</small></span></div>`).join("") : `<p class="muted">Activity from all your websites shows up here.</p>`}
+      </section>
+    </div>
+    <div class="page-head" id="projects" style="margin-bottom:16px"><h2 style="font-size:40px">Your websites</h2></div>
+    <div class="grid">${projects.map(projectCard).join("")}</div>
+    ${projects.length ? "" : `<div class="empty">No websites yet. Add one to get its 50-step launch checklist, feedback board and live preview.</div>`}`;
+  $("#newProj").onclick = () => projectDialog();
+  $('a[href="#projects"]').onclick = e => { e.preventDefault(); $("#projects").scrollIntoView({ behavior: "smooth" }); };
+  emailStatus().then(st => { const n = $("#gmailNote"); if (n && st && (!st.configured || st.ok === false)) n.innerHTML = `<a class="banner warn" href="#/email" style="text-decoration:none;margin:20px 0 0">✉️ ${st.configured ? "Gmail login is failing, so emails aren't sending." : "Gmail isn't connected yet, so emails wait in the queue."} Fix it in Email →</a>`; });
+}
+function projectCard(p) {
+  const pct = p.items_total ? Math.round(p.items_done / p.items_total * 100) : 0;
+  return `<a class="card" href="#/p/${p.id}">
+    <span class="status ${p.status}">${STATUS[p.status] || p.status}</span>
+    <h3>${esc(p.name)}</h3>
+    <div class="url">${esc((p.url || "No address yet").replace(/^https?:\/\//, ""))}</div>
+    <div class="meta-row tnum"><span>${p.items_done}/${p.items_total} done</span><b style="color:var(--paper)">${pct}%</b></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="meta-row tnum" style="margin-bottom:0"><span>${p.open_feedback} open · ${p.resolved_feedback} resolved</span><span>${ago(p.updated_at)}</span></div>
+  </a>`;
 }
 
 /* ================= PROJECTS ================= */
@@ -516,11 +606,11 @@ async function viewProject(main, pid, tab, sub) {
       sb.rpc("project_people", { p: pid })
     ]);
     stop();
-    if (error || !p) { crumbs([["Projects", "#/"], ["Not found", ""]]); main.innerHTML = `<div class="empty">This project doesn't exist or isn't shared with you. <a href="#/">Back to projects</a></div>`; return; }
+    if (error || !p) { crumbs([[isOwner ? "Dashboard" : "Projects", "#/"], ["Not found", ""]]); main.innerHTML = `<div class="empty">This project doesn't exist or isn't shared with you. <a href="#/">Back to projects</a></div>`; return; }
     current = { pid, project: p, people: people || [] };
   }
   const p = current.project;
-  crumbs([["Projects", "#/"], [p.name, ""]]);
+  crumbs([[isOwner ? "Dashboard" : "Projects", "#/"], [p.name, ""]]);
   const tabs = [["checklist", "Checklist"], ["feedback", "Feedback"], ["preview", "Preview"], ["people", "People"], ["activity", "Activity"]];
   main.innerHTML = `
     <div class="p-head">
@@ -895,7 +985,7 @@ function statusBanner(st) {
 
 async function viewEmail(main, tab) {
   clearInterval(mailPoll);
-  crumbs([["Projects", "#/"], ["Email", ""]]);
+  crumbs([["Dashboard", "#/"], ["Email", ""]]);
   const tabs = [["outbox", "Sent & queued"], ["compose", "Write an email"], ["automations", "Automations"], ["templates", "Templates"]];
   main.innerHTML = `<div class="page-head"><div><p class="mono muted">Owner only</p><h1>Email</h1></div></div>
     <div id="mailBanner">${statusBanner(mailStatus)}</div>
@@ -1092,7 +1182,7 @@ function autoDialog(a, tpls, projects, done) {
 
 /* ================= ACCOUNT ================= */
 function viewAccount(main) {
-  crumbs([["Projects", "#/"], ["Account", ""]]);
+  crumbs([[isOwner ? "Dashboard" : "Projects", "#/"], ["Account", ""]]);
   main.innerHTML = `<div class="page-head"><div><p class="mono muted">${isOwner ? "Owner" : "Client"}</p><h1>Account</h1></div></div>
   <div class="two">
     <form class="panel" id="nameF"><h2>Profile</h2>
