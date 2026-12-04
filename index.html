@@ -39,8 +39,8 @@
 @keyframes kinUp{to{transform:translateY(0)}}
 .kin .rot{position:relative;display:inline-grid;font-style:normal;color:var(--cobalt)}
 .kin .rot span{grid-area:1/1;white-space:nowrap}
-.kin .rot span.in{animation:rotIn .7s cubic-bezier(.16,.84,.24,1) both}
-.kin .rot span.out{animation:rotOut .55s cubic-bezier(.6,0,.8,.2) both}
+.kin .rot span.in{animation:rotIn .6s cubic-bezier(.16,.84,.24,1) .3s both}
+.kin .rot span.out{animation:rotOut .32s cubic-bezier(.6,0,.8,.2) both}
 @keyframes rotIn{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
 @keyframes rotOut{to{transform:translateY(-100%);opacity:0}}
 @media (prefers-reduced-motion:reduce){.kin .kl > *{animation:none;transform:none}.hero3 h1.kin{transform:none}}
@@ -203,6 +203,17 @@ html.intro .status,html.intro header.top .nav > *,html.intro header.top .logo .m
 #matrix.on{opacity:1}
 .stack-hint{position:absolute;left:50%;bottom:6%;translate:-50% 0;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--sun);padding:6px 10px;opacity:0;transition:opacity .3s;z-index:3;pointer-events:none}
 .h3-stage:hover .stack-hint{opacity:1}
+
+/* ===== more motion ===== */
+.hero{position:relative;overflow:hidden}
+.blobs{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;animation:blob 18s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:42vw;height:42vw;left:-8vw;top:-10vw;background:#FFD23E}
+.blobs i:nth-child(2){width:34vw;height:34vw;right:-6vw;top:10vw;background:#FF8AD8;animation-duration:22s;animation-delay:-6s}
+.blobs i:nth-child(3){width:30vw;height:30vw;left:30vw;bottom:-14vw;background:#7CC8FF;animation-duration:26s;animation-delay:-12s}
+@keyframes blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vw) scale(1.15)}100%{transform:translate(-4vw,6vw) scale(.9)}}
+.hero > .wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.blobs i{animation:none}}
 </style>
 </head>
 <body>
@@ -811,6 +822,25 @@ footer{background:var(--night);border-top:1px solid var(--night-2);overflow:hidd
   .dash{transform:none}
   #cur{display:none}
 }
+/* ===== scale: less zoomed in ===== */
+.sec{padding-block:clamp(56px,6.5vw,104px)}
+.sec-head{margin-bottom:32px}
+.sec-head h2{font-size:clamp(42px,5.4vw,92px)}
+.sec-head p{font-size:17px}
+.sec-head::before{font-size:clamp(100px,12vw,190px)}
+.feature h2{font-size:clamp(42px,4.8vw,84px)}
+.contact h2{font-size:clamp(46px,5.8vw,100px)}
+.hero3 h1.kin{font-size:clamp(46px,5.9vw,98px)}
+.fw-row{padding:20px 6px}
+.fw-name{font-size:clamp(28px,3vw,48px)}
+.cap{padding:22px 0}.cap:hover{padding-block:30px}
+.cap h3{font-size:clamp(32px,3.7vw,60px)}
+.closer{padding-block:clamp(70px,10vw,150px)}
+.closer p.big{font-size:clamp(46px,7.8vw,136px)}
+.bigmq-t{font-size:clamp(70px,10vw,176px)}
+.reel-t{font-size:clamp(56px,8.6vw,156px)}
+.kin .rot{overflow:hidden;vertical-align:bottom}
+@media (max-width:620px){.sec-head::before{font-size:96px}}
 </style>
 
 <div id="boot" aria-hidden="true" hidden>
@@ -871,7 +901,7 @@ footer{background:var(--night);border-top:1px solid var(--night-2);overflow:hidd
 </div>
 
 <main id="top">
-<section class="hero light">
+<section class="hero light"><div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="hero3">
       <div class="h3-copy">
@@ -1139,7 +1169,7 @@ footer{background:var(--night);border-top:1px solid var(--night-2);overflow:hidd
       <li class="cap" style="--capc:#7CC8FF"><span class="n mono">02</span><h3>Web apps</h3><div><p>Logins, bookings, payments and dashboards, like Keystone and Joey's Flights.</p><ul><li>Accounts &amp; logins</li><li>Payments</li><li>Dashboards</li><li>Supabase</li></ul></div></li>
       <li class="cap" style="--capc:#B9C4FF"><span class="n mono">03</span><h3>Mac & iPhone apps</h3><div><p>Native apps in SwiftUI, like Life Dashboard and Joey for Mac.</p><ul><li>SwiftUI</li><li>Menu bar apps</li><li>iPhone companion</li></ul></div></li>
       <li class="cap" style="--capc:#FF8AD8"><span class="n mono">04</span><h3>3D & motion</h3><div><p>Scroll-driven 3D and animation that makes a site feel alive, like Aerofare and this page.</p><ul><li>Three.js</li><li>Scroll animation</li><li>WebGL</li></ul></div></li>
-      <li class="cap" style="--capc:#C8F25A"><span class="n mono">05</span><h3>AI features</h3><div><p>Assistants and automations that do the busywork.</p><ul><li>AI assistants</li><li>Assistants</li><li>Automations</li></ul></div></li>
+      <li class="cap" style="--capc:#C8F25A"><span class="n mono">05</span><h3>AI features</h3><div><p>Assistants and automations that do the busywork.</p><ul><li>Chat &amp; voice</li><li>Assistants</li><li>Automations</li></ul></div></li>
       <li class="cap" style="--capc:#FF5B3A"><span class="n mono">06</span><h3>Webcam & smart home</h3><div><p>Interfaces you control with your hands, head or voice, and homes that run themselves.</p><ul><li>Hand tracking</li><li>MediaPipe</li><li>Smart plugs &amp; lights</li></ul></div></li>
     </ol>
   </div>
@@ -1873,6 +1903,20 @@ addEventListener("load",function(){
   kl.forEach((l,i)=>gsap.to(l,{x:(i%2?1:-1)*innerWidth*.06,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}}));
   if(FINE){const hero=$(".hero");const qs=kl.map(l=>gsap.quickTo(l,"y",{duration:.8,ease:"power3"}));
     hero&&hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect(),dy=(e.clientY-r.top)/r.height-.5;qs.forEach((q,i)=>q(dy*(i+1)*-6))});}
+
+
+  /* Life Dashboard demo tilts up into place */
+  const dash=$("#lifedash .dash");
+  if(dash){gsap.fromTo(dash,{rotateX:24,rotateY:-10,scale:.86,y:60,transformPerspective:1400,transformOrigin:"50% 100%"},{rotateX:0,rotateY:0,scale:1,y:0,ease:"none",scrollTrigger:{trigger:"#lifedash",start:"top 90%",end:"top 15%",scrub:.8}});
+    gsap.from($$(".tile",dash),{y:30,opacity:0,scale:.94,duration:.7,ease:"back.out(1.6)",stagger:.08,scrollTrigger:{trigger:dash,start:"top 75%",once:true}})}
+
+  /* sections arrive with rounded corners that open out */
+  $$("section.sec").filter(s=>s.id!=="work"&&s.id!=="lifedash").forEach(sec=>gsap.fromTo(sec,{clipPath:"inset(5% 3% 0% 3% round 44px)"},{clipPath:"inset(0% 0% 0% 0% round 0px)",ease:"none",scrollTrigger:{trigger:sec,start:"top bottom",end:"top 35%",scrub:true}}));
+
+  /* text and buttons fade up as they come into view */
+  const bits=$$(".sec-head p, .feature .lede, .feature .ctas, .f-meta, .chips2, .pk, .contact .lede, .contact-grid > *, .journey .stop, .board, .aboutwin, .cl-cta").filter(el=>!el.matches(".rv, .rv *"));
+  gsap.set(bits,{y:40,opacity:0});
+  ScrollTrigger.batch(bits,{start:"top 90%",once:true,onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:.9,ease:"expo.out",stagger:.08,overwrite:true})});
 
   /* split headings into letters that rise in */
   function split(el){if(el.dataset.split)return;el.dataset.split=1;const txt=el.textContent.trim();el.setAttribute("aria-label",txt);
