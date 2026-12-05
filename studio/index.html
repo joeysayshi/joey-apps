@@ -471,12 +471,13 @@ async function route() {
   const main = $("#main");
   if (parts[0] === "account") return viewAccount(main);
   if (parts[0] === "domains" && isOwner) return viewDomains(main, decodeURIComponent(parts[1] || ""));
-  if (parts[0] === "email" && isOwner) return viewEmail(main, parts[1] || "outbox");
+  if (parts[0] === "email" && isOwner) return viewEmail(main, parts[1] || "inbox");
   if (parts[0] === "p" && parts[1]) return viewProject(main, parts[1], parts[2] || "checklist", parts[3]);
   return isOwner ? viewDashboard(main) : viewProjects(main);
 }
 
 /* ================= OWNER DASHBOARD ================= */
+let inboxNew = [];
 async function viewDashboard(main) {
   crumbs([["Dashboard", "#/"]]);
   main.innerHTML = "";
@@ -486,8 +487,9 @@ async function viewDashboard(main) {
     sb.from("comments").select("id,project_id,body,author,assignee,created_at,review_page_id").eq("status", "open").order("created_at", { ascending: false }).limit(50),
     sb.from("email_messages").select("id,status,subject,to_email,error,created_at,sent_at").order("created_at", { ascending: false }).limit(300),
     sb.from("activity").select("*").order("created_at", { ascending: false }).limit(12),
-    sb.from("profiles").select("id,full_name")
-  ]);
+    sb.from("profiles").select("id,full_name"),
+    sb.from("inbox_messages").select("id,name,kind,created_at").eq("read", false).order("created_at", { ascending: false }).limit(5)
+  ]).then(r => { inboxNew = r[5]?.data || []; return r; });
   stop();
   if (error) { main.innerHTML = `<p class="err">${esc(friendly(error))}</p>`; return; }
   const who = id => (names || []).find(n => n.id === id)?.full_name || "Someone";
@@ -504,6 +506,7 @@ async function viewDashboard(main) {
 
   // what needs Joey
   const todo = [];
+  inboxNew.forEach(m => todo.push({ ic: "📨", t: `New message from ${m.name}`, s: m.kind + " · " + ago(m.created_at), href: "#/email/inbox" }));
   failed.slice(0, 3).forEach(m => todo.push({ ic: "✉️", t: `Email to ${m.to_email} failed`, s: m.error || m.subject, href: "#/email/outbox" }));
   (open || []).filter(c => c.author !== me.id && (!c.assignee || c.assignee === me.id)).slice(0, 6)
     .forEach(c => todo.push({ ic: "💬", t: `${who(c.author)} on ${pn(c.project_id)}`, s: c.body.length > 90 ? c.body.slice(0, 90) + "…" : c.body, href: `#/p/${c.project_id}/feedback/${c.review_page_id}` }));
@@ -1000,14 +1003,45 @@ function statusBanner(st) {
 async function viewEmail(main, tab) {
   clearInterval(mailPoll);
   crumbs([["Dashboard", "#/"], ["Email", ""]]);
-  const tabs = [["outbox", "Sent & queued"], ["compose", "Write an email"], ["automations", "Automations"], ["templates", "Templates"]];
+  const tabs = [["inbox", "Inbox"], ["outbox", "Sent & queued"], ["compose", "Write an email"], ["automations", "Automations"], ["templates", "Templates"]];
   main.innerHTML = `<div class="page-head"><div><p class="mono muted">Owner only</p><h1>Email</h1></div></div>
     <div id="mailBanner">${statusBanner(mailStatus)}</div>
     <nav class="etabs">${tabs.map(([k, v]) => `<a href="#/email/${k}" ${k === tab ? 'aria-current="page"' : ""}>${v}</a>`).join("")}</nav>
     <div id="mailBody"></div>`;
   if (!mailStatus) emailStatus().then(st => { const b = $("#mailBanner"); if (b) b.innerHTML = statusBanner(st); });
   const body = $("#mailBody");
-  ({ outbox: mailOutbox, compose: mailCompose, automations: mailAutomations, templates: mailTemplates }[tab] || mailOutbox)(body);
+  ({ inbox: mailInbox, outbox: mailOutbox, compose: mailCompose, automations: mailAutomations, templates: mailTemplates }[tab] || mailInbox)(body);
+}
+
+
+async function mailInbox(body) {
+  const stop = loading(body, skRows(6));
+  const { data, error } = await sb.from("inbox_messages").select("*").order("created_at", { ascending: false }).limit(200);
+  stop();
+  if (error) { body.innerHTML = `<p class="err">${esc(friendly(error))}</p>`; return; }
+  const msgs = data;
+  function render() {
+    const unread = msgs.filter(m => !m.read).length;
+    body.innerHTML = `<p class="muted" style="margin:0 0 14px">Messages people send from the contact form on your website. Each one is also emailed to you${unread ? ` · <b style="color:var(--paper)">${unread} new</b>` : ""}.</p>
+      ${msgs.map(m => `<details class="mail" data-id="${m.id}"><summary>
+        <span class="chip ${m.read ? "" : "queued"}">${m.read ? "read" : "new"}</span>
+        <span style="min-width:0"><div class="subj">${esc(m.name)} · ${esc(m.kind)}</div><div class="to">${esc(m.email)}</div></span>
+        <span class="muted when tnum" style="font-size:13px" title="${new Date(m.created_at).toLocaleString("en-AU")}">${ago(m.created_at)}</span></summary>
+        <pre>${esc(m.message)}</pre>
+        <div style="padding:0 14px 12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn small primary" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent("Re: " + m.kind)}">Reply by email</a>
+        <button class="btn small" data-toggle="${m.id}">${m.read ? "Mark as new" : "Mark as read"}</button><button class="btn small ghost danger" data-del="${m.id}">Delete</button></div>
+      </details>`).join("") || `<div class="empty">No messages yet. When someone uses the contact form on your site, it shows up here.</div>`}`;
+  }
+  render();
+  async function setRead(m, v) { const prev = m.read; m.read = v; render(); const { error } = await sb.from("inbox_messages").update({ read: v }).eq("id", m.id); if (error) { m.read = prev; render(); toast("Couldn't update that.", true); } }
+  body.onclick = async e => {
+    const t = e.target.closest("[data-toggle]"), d = e.target.closest("[data-del]");
+    if (t) { const m = msgs.find(x => String(x.id) === t.dataset.toggle); return setRead(m, !m.read); }
+    if (d) { const m = msgs.find(x => String(x.id) === d.dataset.del); if (!confirm(`Delete the message from ${m.name}? This can't be undone.`)) return;
+      const { error } = await sb.from("inbox_messages").delete().eq("id", m.id); if (error) return toast(friendly(error), true); msgs.splice(msgs.indexOf(m), 1); render(); toast("Deleted"); }
+  };
+  // opening a new message marks it read
+  body.addEventListener("toggle", e => { const det = e.target; if (det.tagName !== "DETAILS" || !det.open) return; const m = msgs.find(x => String(x.id) === det.dataset.id); if (m && !m.read) { m.read = true; sb.from("inbox_messages").update({ read: true }).eq("id", m.id).then(() => {}); const c = det.querySelector(".chip"); c.textContent = "read"; c.className = "chip"; const tb = det.querySelector("[data-toggle]"); if (tb) tb.textContent = "Mark as new"; } }, true);
 }
 
 async function mailOutbox(body) {

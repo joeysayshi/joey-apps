@@ -1322,6 +1322,7 @@ html.intro .ask-fab{opacity:0;pointer-events:none}
       </div>
     </div>
     <form id="form" class="flow" novalidate>
+      <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="flow-top"><span class="mono" id="stepNum">Step 1 of 4</span><div class="flow-bar"><i id="flowBar"></i></div></div>
       <div class="stepwrap" id="stepwrap">
         <div class="fstep on" data-step="0">
@@ -1644,12 +1645,21 @@ flow.addEventListener("submit",async e=>{
   const d={name:$("#name").value.trim(),kind:$("#kind").value,msg:$("#msg").value.trim(),from:$("#from").value.trim()};
   const btn=$("#fNext");btn.classList.add("loading");btn.textContent="Sending…";
   let ok=false;
+  // 1) Joey's own inbox (emails him from his Gmail and saves it in the Studio)
   try{
+    const ctl=new AbortController();setTimeout(()=>ctl.abort(),12000);
+    const r=await fetch("https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/contact",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name:d.name,email:d.from,kind:d.kind,message:d.msg,website:$("#hp").value})});
+    const j=await r.json().catch(()=>({}));ok=r.ok&&j.ok===true;
+    if(!ok&&j.error&&r.status===429){ferr(j.error);btn.classList.remove("loading");btn.textContent="Send";return}
+  }catch(err){ok=false}
+  // 2) fallback: the form service
+  if(!ok){try{
     const ctl=new AbortController();setTimeout(()=>ctl.abort(),9000);
     const r=await fetch("https://formsubmit.co/ajax/"+TO,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},
       body:JSON.stringify({name:d.name,email:d.from,_replyto:d.from,_subject:`Portfolio: ${d.kind} from ${d.name}`,_template:"table",_captcha:"false","What they need":d.kind,message:d.msg})});
     const j=await r.json().catch(()=>({}));ok=r.ok&&String(j.success)==="true";
-  }catch(err){ok=false}
+  }catch(err){ok=false}}
   btn.classList.remove("loading");
   showSent(d,ok);
 });
@@ -1662,7 +1672,7 @@ function showSent(d,ok){
   const acts=$("#sentActions");acts.innerHTML="";
   if(ok){$("#sentText").textContent=`It's on its way to Joey. He'll reply to ${d.from} soon.`}
   else{
-    $("#sentText").textContent=`This preview can't send messages directly. Open it in your email app, or copy it and send it to ${TO}.`;
+    $("#sentText").textContent=`It couldn't send automatically just now. Open it in your email app, or copy it and send it to ${TO}.`;
     const a=document.createElement("a");a.className="send";a.href=mail;a.textContent="Open in my email app";acts.appendChild(a);
     const c=document.createElement("button");c.type="button";c.className="btn";c.textContent="Copy message";
     c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(`To: ${TO}\n\n${body}`);c.textContent="Copied"}catch{c.textContent="Select and copy below"}});acts.appendChild(c);
