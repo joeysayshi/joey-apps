@@ -378,6 +378,9 @@ a.kpi:hover{border-color:var(--ash);transform:translateY(-2px)}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-cols.three{grid-template-columns:1fr}.seo-top{grid-template-columns:1fr}}
 @media (max-width:560px){.kpi-n{font-size:32px}.kpi .spark{width:56px;top:auto;bottom:34px;right:10px}.seo-score{flex-direction:column;text-align:center}.psi,.vitals{grid-template-columns:repeat(2,1fr)}.tbl2 .th,.tbl2 .tr2{grid-template-columns:minmax(0,1fr) 64px 80px}.pg-meta{display:none}.home-head .quick{width:100%}}
 @media (prefers-reduced-motion:reduce){.kpi,.chart rect,.lb i,.ring-arc,.live-dot{animation:none}}
+.pv-bar{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 20px;padding-top:max(10px,env(safe-area-inset-top));background:var(--pink);color:var(--night);font-size:14px}
+.pv-bar .btn.primary{background:var(--night);color:var(--paper);border-color:var(--night)}
+body.previewing .top{top:var(--pvh,52px)}
 </style>
 </head>
 <body>
@@ -472,7 +475,9 @@ const SUPABASE_KEY = "sb_publishable_M9X94iYpaa8LugPT-MbXOg_0acvP5hw"; // public
 const APP_URL = location.origin + location.pathname;
 
 // Read invite / recovery links before the client consumes them
-const linkType = new URLSearchParams(location.hash.slice(1)).get("type");
+const qs = new URLSearchParams(location.search);
+const otpToken = qs.get("t"), otpType = /^(invite|recovery)$/.test(qs.get("type") || "") ? qs.get("type") : null; // links in Joey's own emails
+const linkType = otpType || new URLSearchParams(location.hash.slice(1)).get("type");
 const linkError = new URLSearchParams(location.hash.slice(1)).get("error_description");
 
 const sb = window.supabase ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "implicit" } }) : null;
@@ -485,7 +490,7 @@ const ago = d => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) retu
 const STATUS = { planning: "Planning", in_progress: "In progress", review: "In review", live: "Live", paused: "Paused" };
 const CATS = { setup: "Setup & hosting", nav: "Navigation", pages: "Pages", content: "Content", seo: "SEO & performance", legal: "Legal & launch" };
 
-let me = null, profile = null, isOwner = false;
+let me = null, profile = null, isOwner = false, previewPid = null;
 
 function toast(msg, bad) { const t = $("#toast"); t.textContent = msg; t.className = "toast show" + (bad ? " bad" : ""); clearTimeout(t._t); t._t = setTimeout(() => t.className = "toast", 3200); }
 
@@ -534,7 +539,8 @@ $("#fForgot").addEventListener("submit", async e => {
   e.preventDefault(); const f = e.target; formErr(f);
   const email = f.email.value.trim(); if (!email) return formErr(f, "Enter your email.");
   busy(f, true);
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: APP_URL });
+  const { data: rd, error: rerr } = await sb.functions.invoke("reset", { body: { email } });
+  let error = null; if (rerr) { let m = "Couldn't send the email. Try again."; try { m = (await rerr.context.json()).error || m; } catch {} error = { message: m }; }
   busy(f, false);
   if (error) return formErr(f, friendly(error));
   $("#checkEmailMsg").textContent = "If there's an account for " + email + ", a reset link is on its way.";
@@ -569,6 +575,9 @@ async function loadMe() {
   const { data } = await sb.from("profiles").select("*").eq("id", user.id).single();
   profile = data || { full_name: "", role: "client" };
   isOwner = profile.role === "owner";
+  // "See what my client sees": the owner can step into a client's view of one project
+  previewPid = null; try { previewPid = isOwner ? sessionStorage.getItem("studio.viewAs") : null; } catch { }
+  if (previewPid) { isOwner = false; showPreviewBar(); }
   $("#avatarBtn").textContent = initials(profile.full_name || user.email);
   $("#meName").textContent = profile.full_name || user.email;
   $("#menuEmail").hidden = !isOwner; $("#menuDomains").hidden = !isOwner; $("#menuNews").hidden = !isOwner; $("#menuSettings").hidden = !isOwner;
@@ -706,9 +715,10 @@ async function viewProjects(main) {
   crumbs(isOwner ? [["Home", "#/"], ["Websites", ""]] : [["Projects", "#/"]]);
   main.innerHTML = "";
   const stop = loading(main, `<div class="sk" style="height:70px;width:320px;margin-bottom:24px"></div>${skCards(3)}`);
-  const { data, error } = await sb.rpc("my_projects");
+  let { data, error } = await sb.rpc("my_projects");
   stop();
   if (error) { main.innerHTML = `<p class="err">${esc(friendly(error))}</p>`; return; }
+  if (previewPid) data = data.filter(p => p.id === previewPid);
   const totalDone = data.reduce((a, p) => a + p.items_done, 0), totalItems = data.reduce((a, p) => a + p.items_total, 0);
   main.innerHTML = `
     <div class="page-head">
@@ -784,11 +794,12 @@ async function viewProject(main, pid, tab, sub) {
       <div><span class="status ${p.status}">${STATUS[p.status]}</span><h1 style="margin-top:10px">${esc(p.name)}</h1>
       ${p.url ? `<a class="muted" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url.replace(/^https?:\/\//, ""))} ↗</a>` : `<span class="muted">No website address yet</span>`}
       ${p.description ? `<p class="muted" style="max-width:60ch;margin:8px 0 0">${esc(p.description)}</p>` : ""}</div>
-      ${isOwner ? `<button class="btn small" id="editProj">Edit project</button>` : ""}
+      ${isOwner ? `<div class="quick" style="margin:0"><button class="btn small" id="viewAsClient">👀 See what my client sees</button><button class="btn small" id="editProj">Edit project</button></div>` : ""}
     </div>
     <nav class="tabs" aria-label="Project sections">${tabs.map(([k, v]) => `<a href="#/p/${pid}/${k}" ${k === tab ? 'aria-current="page"' : ""}>${v}</a>`).join("")}</nav>
     <div id="tabBody"></div>`;
   $("#editProj")?.addEventListener("click", () => projectDialog(p));
+  $("#viewAsClient")?.addEventListener("click", () => { try { sessionStorage.setItem("studio.viewAs", pid); } catch { } location.hash = "#/p/" + pid; location.reload(); });
   const body = $("#tabBody");
   ({ checklist: tabChecklist, feedback: tabFeedback, preview: tabPreview, people: tabPeople, activity: tabActivity }[tab] || tabChecklist)(body, p, sub);
 }
@@ -1461,7 +1472,16 @@ if (!sb) {
   document.body.innerHTML = `<p style="padding:40px">Couldn't load the studio. Check your connection and refresh.</p>`;
 } else {
   let booted = false;
+  let waitOtp = !!(otpToken && otpType);
+  if (waitOtp) { // invite / reset link from an email: sign in with it, then ask for a password
+    history.replaceState(null, "", location.pathname);
+    sb.auth.verifyOtp({ token_hash: otpToken, type: otpType }).then(({ error }) => {
+      waitOtp = false;
+      if (error) { showAuth().then(() => formErr($("#fLogin"), "That link has expired or was already used. Log in, or use Forgot password to get a new one.")); }
+    });
+  }
   sb.auth.onAuthStateChange((ev, session) => {
+    if (waitOtp && ev === "INITIAL_SESSION") return; // wait for the email link to sign the right person in
     if (ev === "PASSWORD_RECOVERY") pendingSetPw = true;
     if (ev === "SIGNED_OUT") { me = null; current = { pid: null, project: null, people: [] }; showAuth(); return; }
     if (session && (ev === "SIGNED_IN" || ev === "INITIAL_SESSION" || ev === "PASSWORD_RECOVERY")) {
@@ -1927,6 +1947,15 @@ async function viewSettings(main) {
 
 /* ---------- service worker (installable app) ---------- */
 if ("serviceWorker" in navigator && location.protocol === "https:") window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
+
+function showPreviewBar() {
+  if ($("#pvBar")) return;
+  const b = document.createElement("div"); b.id = "pvBar"; b.className = "pv-bar";
+  b.innerHTML = `<span>👀 <b>Client preview.</b> This is exactly what your client sees. Nothing you do here is hidden from them.</span><button class="btn small primary" id="pvExit">Exit preview</button>`;
+  document.body.prepend(b); document.body.classList.add("previewing");
+  const setH = () => document.documentElement.style.setProperty("--pvh", b.offsetHeight + "px"); setH(); addEventListener("resize", setH);
+  $("#pvExit").onclick = () => { const pid = previewPid; try { sessionStorage.removeItem("studio.viewAs"); } catch { } location.hash = pid ? "#/p/" + pid + "/people" : "#/"; location.reload(); };
+}
 </script>
 </body>
 </html>
