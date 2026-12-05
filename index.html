@@ -47,8 +47,12 @@
 /* logos */
 .tool i svg{width:14px;height:14px;fill:currentColor}
 /* featured work */
-.fw-list{border-top:2px solid var(--ink);counter-reset:fw}
-.fw{position:relative;border-bottom:2px solid var(--ink)}
+.fw-list{position:relative;counter-reset:fw}
+.fw-list::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ink);transform:scaleX(var(--ln,1));transform-origin:left}
+.fwt{display:inline-block}.fwt .ch{display:inline-block;will-change:transform}
+.fw-name .fwm{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.04em;margin-bottom:-.04em}
+.fw{position:relative}
+.fw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(var(--ln,1));transform-origin:left}
 .fw-row{position:relative;display:grid;grid-template-columns:64px minmax(0,1.15fr) 130px minmax(0,1.3fr) 44px;gap:20px;align-items:center;padding:26px 6px;text-decoration:none;color:var(--ink);isolation:isolate}
 .fw-row::before{content:"";position:absolute;inset:0;background:var(--fwc,var(--sun));transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:-1}
 .fw-row:hover::before,.fw-row:focus-visible::before{transform:scaleY(1)}
@@ -63,7 +67,9 @@
 .fw-row:hover .fw-go{transform:rotate(-45deg);background:var(--ink);color:var(--chalk)}
 .fw-thumb{display:none}
 #fwPeek{position:fixed;left:0;top:0;z-index:35;width:min(420px,32vw);aspect-ratio:16/10;pointer-events:none;border:2px solid var(--ink);background:var(--paper);box-shadow:10px 10px 0 var(--ink);overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
-#fwPeek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+#fwPeek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(calc(-3deg + var(--tilt,0deg)))}
+#fwPeek img{transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+#fwPeek img.wipe{clip-path:inset(0 0 100% 0)}
 #fwPeek img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:900px){.fw-row{grid-template-columns:44px minmax(0,1fr) 40px;gap:8px 14px;padding:22px 2px}.fw-cat{grid-column:2;grid-row:1;align-self:start}.fw-name{grid-column:2}.fw-n{grid-row:1 / span 2}.fw-go{grid-column:3;grid-row:1 / span 2;width:40px;height:40px}.fw-desc{grid-column:2 / -1}
   .fw-thumb{display:block;grid-column:1 / -1;border:2px solid var(--ink);margin-top:6px;aspect-ratio:16/10;overflow:hidden}.fw-thumb img{width:100%;height:100%;object-fit:cover;display:block}}
@@ -1466,12 +1472,13 @@ function render(f){
       </${tag}>
     </article>`}).join("");
   bindCursor(grid);
+  dispatchEvent(new CustomEvent("work:render"));
 }
 /* floating screenshot that follows the cursor over the list */
 (function(){const peek=$("#fwPeek"),img=$("img",peek);if(!FINE||!peek)return;let x=0,y=0,tx=0,ty=0,raf=0;
-  const loop=()=>{x+=(tx-x)*.18;y+=(ty-y)*.18;peek.style.left=x+"px";peek.style.top=y+"px";raf=Math.abs(tx-x)+Math.abs(ty-y)>.5?requestAnimationFrame(loop):0};
+  let tilt=0;const loop=()=>{const vx=(tx-x)*.18;x+=vx;y+=(ty-y)*.18;tilt+=(Math.max(-14,Math.min(14,vx*.6))-tilt)*.2;peek.style.left=x+"px";peek.style.top=y+"px";peek.style.setProperty("--tilt",tilt.toFixed(2)+"deg");raf=Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(tilt)>.3?requestAnimationFrame(loop):0};
   grid.addEventListener("pointermove",e=>{tx=e.clientX+(innerWidth-e.clientX>480?230:-230);ty=e.clientY;if(!raf)raf=requestAnimationFrame(loop)});
-  grid.addEventListener("pointerover",e=>{const a=e.target.closest(".fw");if(!a)return;const k=a.dataset.img;if(k){if(img.dataset.k!==k){img.src="art/"+k+".jpg";img.dataset.k=k}peek.classList.add("on")}else peek.classList.remove("on")});
+  grid.addEventListener("pointerover",e=>{const a=e.target.closest(".fw");if(!a)return;const k=a.dataset.img;if(k){if(img.dataset.k!==k){img.classList.add("wipe");img.src="art/"+k+".jpg";img.dataset.k=k;requestAnimationFrame(()=>requestAnimationFrame(()=>img.classList.remove("wipe")))}peek.classList.add("on")}else peek.classList.remove("on")});
   grid.addEventListener("pointerleave",()=>peek.classList.remove("on"));
 })();
 $$(".filters button").forEach(b=>b.addEventListener("click",()=>{
@@ -1918,6 +1925,29 @@ addEventListener("load",function(){
   gsap.set(bits,{y:40,opacity:0});
   ScrollTrigger.batch(bits,{start:"top 90%",once:true,onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:.9,ease:"expo.out",stagger:.08,overwrite:true})});
 
+
+  /* featured work: lines draw, names rise letter by letter, arrows spin in */
+  const list=$("#projects");
+  function prepRow(row){const n=$(".fw-name",row);if(!n||n.dataset.prep)return;n.dataset.prep=1;const t=n.firstChild;if(!t||t.nodeType!==3)return;
+    const wrap=document.createElement("span");wrap.className="fwm";const inner=document.createElement("span");inner.className="fwt";inner.setAttribute("aria-hidden","true");
+    [...t.textContent].forEach(c=>{const sp=document.createElement("span");sp.className="ch";sp.textContent=c===" "?" ":c;inner.appendChild(sp)});
+    n.setAttribute("aria-label",t.textContent.trim());wrap.appendChild(inner);n.replaceChild(wrap,t)}
+  function rowIn(row,delay=0){const tl=gsap.timeline({delay});
+    tl.fromTo(row,{"--ln":0},{"--ln":1,duration:.9,ease:"expo.inOut"},0)
+      .from($(".fw-n",row),{x:-20,opacity:0,duration:.6,ease:"expo.out"},.15)
+      .from($$(".fwt .ch",row),{yPercent:110,rotate:8,duration:.8,ease:"expo.out",stagger:.018},.2)
+      .from([$(".fw-cat",row),$(".fw-desc",row)],{y:24,opacity:0,duration:.7,ease:"expo.out",stagger:.08},.35)
+      .from($(".fw-go",row),{scale:0,rotate:-180,duration:.8,ease:"back.out(1.8)"},.45);
+    const th=$(".fw-thumb",row);if(th&&th.offsetParent)tl.fromTo(th,{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)",duration:.9,ease:"expo.inOut",clearProps:"clipPath"},.3);
+    return tl}
+  let firstRender=true;
+  function animateList(){const rows=$$(".fw",list);rows.forEach(prepRow);
+    if(firstRender){firstRender=false;gsap.fromTo(list,{"--ln":0},{"--ln":1,duration:1.1,ease:"expo.inOut",scrollTrigger:{trigger:list,start:"top 85%",once:true}});
+      rows.forEach(r=>{gsap.set(r,{"--ln":0});ScrollTrigger.create({trigger:r,start:"top 92%",once:true,onEnter:()=>rowIn(r)})})}
+    else{gsap.fromTo(list,{"--ln":0},{"--ln":1,duration:.8,ease:"expo.inOut"});rows.forEach((r,i)=>rowIn(r,i*.07))}
+    ScrollTrigger.refresh()}
+  if(list){animateList();addEventListener("work:render",animateList)}
+
   /* split headings into letters that rise in */
   function split(el){if(el.dataset.split)return;el.dataset.split=1;const txt=el.textContent.trim();el.setAttribute("aria-label",txt);
     const kids=[...el.childNodes];el.innerHTML="";el.classList.add("split-mask");
@@ -2028,9 +2058,10 @@ const stage=$("#h3Stage");if(stage)stage.addEventListener("click",e=>{window.__s
 
 /* --- scramble text on the work list --- */
 const GL="ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=<>/";
+const gsapBusy=el=>window.gsap&&gsap.isTweening&&[...el.children].some(c=>gsap.isTweening(c));
 function scramble(node){if(RM||node._s)return;const orig=node.textContent;node._s=1;let f=0;const total=orig.length*2+6;
   (function step(){node.textContent=[...orig].map((c,i)=>c===" "?" ":i<f/2?c:GL[Math.random()*GL.length|0]).join("");if(++f<=total)requestAnimationFrame(step);else{node.textContent=orig;node._s=0}})()}
-document.addEventListener("pointerover",e=>{const row=e.target.closest(".fw-row");if(!row||!FINE)return;if(e.relatedTarget&&row.contains(e.relatedTarget))return;const n=row.querySelector(".fw-name");if(n&&n.firstChild&&n.firstChild.nodeType===3){const t=document.createElement("span");t.textContent=n.firstChild.textContent;n.replaceChild(t,n.firstChild)}const t=n&&n.firstElementChild&&n.firstElementChild.tagName==="SPAN"?n.firstElementChild:null;if(t)scramble(t)});
+document.addEventListener("pointerover",e=>{const row=e.target.closest(".fw-row");if(!row||!FINE)return;if(e.relatedTarget&&row.contains(e.relatedTarget))return;const n=row.querySelector(".fw-name");if(n&&n.querySelector(".fwt")){const w=n.querySelector(".fwt");if(!w._s&&!gsapBusy(w))scramble(w);return}if(n&&n.firstChild&&n.firstChild.nodeType===3){const t=document.createElement("span");t.textContent=n.firstChild.textContent;n.replaceChild(t,n.firstChild)}const t=n&&n.firstElementChild&&n.firstElementChild.tagName==="SPAN"?n.firstElementChild:null;if(t)scramble(t)});
 
 /* --- spotlight on the closing statement --- */
 const closer=$("#closer");if(closer&&FINE){const p=$(".big",closer),r=p.cloneNode(true);r.classList.add("reveal");r.setAttribute("aria-hidden","true");p.after(r);
