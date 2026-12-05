@@ -928,6 +928,29 @@ html.intro .ask-fab{opacity:0;pointer-events:none}
 .pcard.on .pc-body > *:nth-child(2){transition-delay:.06s}.pcard.on .pc-body > *:nth-child(3){transition-delay:.12s}.pcard.on .pc-body > *:nth-child(4){transition-delay:.18s}.pcard.on .pc-body > *:nth-child(5){transition-delay:.24s}.pcard.on .pc-body > *:nth-child(6){transition-delay:.3s}
 @media (max-width:620px){.pcard{top:auto;height:92dvh;width:100vw;border-left:0;border-top:2px solid var(--ink);border-radius:22px 22px 0 0;transform:translateY(105%)}.pc-facts{grid-template-columns:1fr 1fr}.pc-facts div:nth-child(2){border-right:0}.pc-facts div:nth-child(3){grid-column:1/-1;border-top:2px solid var(--ink)}}
 @media (prefers-reduced-motion:reduce){.pcard,.pc-body > *{transition:none}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* The Weekly sign-up */
+.nl-band{display:grid;grid-template-columns:1.1fr 1fr;gap:28px 48px;align-items:center;margin-block:34px 30px;padding:28px;border:1px solid var(--night-2);border-radius:22px;background:linear-gradient(135deg,#1B1C24,#14151B)}
+.nl-tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:0 0 8px}
+.nl-h{font:800 clamp(26px,3.2vw,38px)/1 var(--cond);text-transform:uppercase;color:#fff;margin:0 0 10px}
+.nl-p{color:#A9ACB6;margin:0 0 14px;max-width:46ch;font-size:15px;line-height:1.5}
+.nl-days{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.nl-days li{font:700 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:99px;background:var(--c);color:var(--ink);transform:translateY(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.nl-band:hover .nl-days li{transform:translateY(-3px)}
+.nl-band:hover .nl-days li:nth-child(2n){transform:translateY(2px) rotate(-3deg)}
+.nl-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.nl-in{font:500 16px var(--body);color:#fff;background:#0E0F14;border:1px solid #2E313C;border-radius:14px;padding:14px 16px;min-width:0;transition:border-color .2s}
+.nl-in:focus{outline:none;border-color:var(--sun)}
+.nl-go{grid-column:1/-1;font:800 15px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;background:var(--sun);color:var(--ink);border:0;border-radius:99px;padding:16px;cursor:pointer;transition:transform .2s,background .2s}
+.nl-go:hover{transform:translateY(-2px)}.nl-go:active{transform:scale(.97)}.nl-go:disabled{opacity:.6;cursor:default;transform:none}
+.nl-msg{grid-column:1/-1;margin:2px 0 0;font-size:12px;min-height:1.4em;color:#A9ACB6}
+.nl-msg.ok{color:var(--lime)}.nl-msg.err{color:var(--coral)}
+.nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.nl-form.done .nl-in,.nl-form.done .nl-go{display:none}
+.nl-form.done .nl-msg{font:700 15px/1.45 var(--body);color:#fff}
+@media (max-width:760px){.nl-band{grid-template-columns:1fr;padding:22px}.nl-form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.nl-days li,.nl-go{transition:none}}
 </style>
 
 <div id="boot" aria-hidden="true" hidden>
@@ -1377,6 +1400,23 @@ html.intro .ask-fab{opacity:0;pointer-events:none}
     <nav class="fm-links" aria-label="Footer">
       <a href="#work" data-scr><span class="roll"><span>Work</span><span aria-hidden="true">Work</span></span></a><a href="#apps" data-scr><span class="roll"><span>Apps</span><span aria-hidden="true">Apps</span></span></a><a href="#capabilities" data-scr><span class="roll"><span>Services</span><span aria-hidden="true">Services</span></span></a><a href="#contact" data-scr><span class="roll"><span>Contact</span><span aria-hidden="true">Contact</span></span></a><a href="https://github.com/joeysayshi" target="_blank" rel="noopener"><span class="roll"><span>GitHub</span><span aria-hidden="true">GitHub</span></span></a><a href="studio/"><span class="roll"><span>Client login</span><span aria-hidden="true">Client login</span></span></a>
     </nav>
+  </div>
+  <div class="wrap nl-band" id="weekly">
+    <div class="nl-copy">
+      <p class="mono nl-tag">The Weekly · every Monday</p>
+      <h3 class="nl-h">Seven fun days in your inbox.</h3>
+      <p class="nl-p">One short email a week: a project in 3D, a web tip, what I shipped, a throwback, a feature, a fun fact and a sneak peek. No spam, unsubscribe any time.</p>
+      <ul class="nl-days" aria-hidden="true"><li style="--c:var(--pink)">Mon</li><li style="--c:var(--cobalt)">Tue</li><li style="--c:var(--lime)">Wed</li><li style="--c:var(--sun)">Thu</li><li style="--c:var(--sky)">Fri</li><li style="--c:var(--coral)">Sat</li><li style="--c:#fff">Sun</li></ul>
+    </div>
+    <form class="nl-form" id="nlForm" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="nl-hp">
+      <label class="sr-only" for="nlName">First name (optional)</label>
+      <input class="nl-in" id="nlName" autocomplete="given-name" placeholder="First name (optional)">
+      <label class="sr-only" for="nlEmail">Email</label>
+      <input class="nl-in" id="nlEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+      <button class="nl-go" type="submit" id="nlGo">Sign me up →</button>
+      <p class="nl-msg mono" id="nlMsg" aria-live="polite"></p>
+    </form>
   </div>
   <div class="wrap ai-row">
     <p><b>Ask AI for a summary</b> of joeysbarmitzvah.com</p>
@@ -2390,6 +2430,30 @@ document.addEventListener("click",e=>{const row=e.target.closest(".fw-row");if(!
   e.preventDefault();e.stopPropagation();const rows=[...document.querySelectorAll("#projects .fw-row")];const name=row.querySelector(".fw-name")?.getAttribute("aria-label")||row.querySelector(".fw-name")?.textContent.trim();
   const i=(window.__projects||[]).findIndex(p=>p.name===name);open(i<0?rows.indexOf(row):i)},true);
 window.joeyProject=open;
+})();
+</script>
+
+<script>
+/* The Weekly sign-up: double opt-in via the newsletter function */
+(function(){
+  var f=document.getElementById('nlForm'); if(!f) return;
+  var msg=document.getElementById('nlMsg'), go=document.getElementById('nlGo'), em=document.getElementById('nlEmail'), nm=document.getElementById('nlName');
+  function say(t,c){msg.textContent=t;msg.className='nl-msg mono'+(c?' '+c:'');}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say("That email doesn't look right.","err");em.focus();return;}
+    go.disabled=true; var t=setTimeout(function(){go.textContent='Signing you up…';},1000);
+    fetch('https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'subscribe',email:email,name:nm.value.trim(),website:f.website.value})})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+    .then(function(x){
+      clearTimeout(t);
+      if(!x.ok) throw new Error(x.j.error||'Something went wrong.');
+      f.classList.add('done');
+      say(x.j.already?"You're already on the list. See you Monday!":"Nearly there! Check your inbox and tap the link to confirm.","ok");
+    }).catch(function(err){clearTimeout(t);go.disabled=false;go.textContent='Sign me up →';say(err.message||"Couldn't sign you up. Try again?","err");});
+  });
 })();
 </script>
 </body>

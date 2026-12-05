@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Weekly</title><meta name="robots" content="noindex">
+<style>body{margin:0;background:#F4F2EC;font:15px Arial,sans-serif;color:#14151B}iframe{border:0;width:100%;display:block}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:600px;margin:0 auto;padding:14px 12px 0}.bar a{color:#14151B;font-weight:700}.msg{text-align:center;padding:80px 20px}
+.sk{max-width:600px;margin:20px auto;height:70vh;border-radius:18px;background:linear-gradient(90deg,#E8E5DC,#F4F2EC,#E8E5DC);background-size:200% 100%;animation:sh 1.2s linear infinite}@keyframes sh{to{background-position:-200% 0}}</style></head>
+<body><div class="bar"><a href="/">← joeysbarmitzvah.com</a><a href="/newsletter/">Get The Weekly</a></div><div id="out"></div>
+<script>
+var out=document.getElementById("out"),id=new URLSearchParams(location.search).get("id");
+var slow=setTimeout(function(){out.innerHTML='<div class="sk"></div>';},1000);
+fetch("https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/newsletter",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"view",id:Number(id)})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});}).then(function(x){clearTimeout(slow);
+ if(!x.ok){out.innerHTML="<p class='msg'>That issue isn't available.</p>";return;}
+ document.title=x.j.subject;var f=document.createElement("iframe");f.setAttribute("sandbox","allow-popups allow-popups-to-escape-sandbox allow-same-origin");f.title=x.j.subject;
+ f.srcdoc=x.j.html.replace("<head>",'<head><base target="_blank">');f.onload=function(){f.style.height=f.contentDocument.documentElement.scrollHeight+"px";};out.innerHTML="";out.appendChild(f);
+}).catch(function(){clearTimeout(slow);out.innerHTML="<p class='msg'>Couldn't load this issue. Check your connection.</p>";});
+</script></body></html>

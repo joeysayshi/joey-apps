@@ -241,6 +241,16 @@ dialog h2{font-size:34px;margin-bottom:16px}
 
 @media (max-width:1080px){.fb{grid-template-columns:1fr}.cl-top{grid-template-columns:1fr}}
 @media (max-width:720px){.two{grid-template-columns:1fr}.item-body{grid-template-columns:1fr;padding-left:12px}.top .hide-sm{display:none}.top .in-top{gap:10px;padding:10px 14px}.crumbs{font-size:15px}}
+.nl-day{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--night-2)}
+.nl-day>span{border-left:4px solid var(--c);padding-left:12px}.nl-day small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.nl-day .in,.nl-day textarea{width:100%}
+.nl-pv{margin-top:22px;border:1px solid var(--night-2);border-radius:18px;overflow:hidden;background:#F4F2EC}
+.nl-pv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:var(--night-3);border-bottom:1px solid var(--night-2)}
+.nl-pv iframe{border:0;width:100%;display:block;min-height:400px}
+.tbl{border:1px solid var(--night-2);border-radius:16px;overflow:hidden}
+.tbl .tr{display:grid;grid-template-columns:1fr auto auto auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--night-2)}
+.tbl .tr:last-child{border-bottom:0}
+@media (max-width:700px){.nl-day{grid-template-columns:1fr;gap:8px}.tbl .tr{grid-template-columns:1fr auto;}.tbl .tr>:nth-child(3){display:none}}
 </style>
 </head>
 <body>
@@ -315,6 +325,7 @@ dialog h2{font-size:34px;margin-bottom:16px}
       <div class="menu" id="menu" hidden>
         <div class="who"><b id="meName"></b><div class="muted" style="font-size:13px" id="meRole"></div></div>
         <a href="#/email" id="menuEmail" hidden>Email</a>
+        <a href="#/newsletter" id="menuNews" hidden>The Weekly</a>
         <a href="#/domains" id="menuDomains" hidden>Domain finder</a>
         <a href="#/account">Account</a>
         <button id="logoutBtn">Log out</button>
@@ -432,7 +443,7 @@ async function loadMe() {
   isOwner = profile.role === "owner";
   $("#avatarBtn").textContent = initials(profile.full_name || user.email);
   $("#meName").textContent = profile.full_name || user.email;
-  $("#menuEmail").hidden = !isOwner; $("#menuDomains").hidden = !isOwner;
+  $("#menuEmail").hidden = !isOwner; $("#menuDomains").hidden = !isOwner; $("#menuNews").hidden = !isOwner;
   $("#meRole").textContent = (isOwner ? "Owner · " : "Client · ") + user.email;
 }
 
@@ -472,6 +483,7 @@ async function route() {
   if (parts[0] === "account") return viewAccount(main);
   if (parts[0] === "domains" && isOwner) return viewDomains(main, decodeURIComponent(parts[1] || ""));
   if (parts[0] === "email" && isOwner) return viewEmail(main, parts[1] || "inbox");
+  if (parts[0] === "newsletter" && isOwner) return viewNewsletter(main, parts[1] || "plan");
   if (parts[0] === "p" && parts[1]) return viewProject(main, parts[1], parts[2] || "checklist", parts[3]);
   return isOwner ? viewDashboard(main) : viewProjects(main);
 }
@@ -516,7 +528,7 @@ async function viewDashboard(main) {
   main.innerHTML = `
     <p class="mono muted">${new Date().toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", timeZone: "Australia/Sydney" })}</p>
     <h1 class="dash-hello">${hi}, ${esc(first)}</h1>
-    <div class="quick" style="margin-top:20px"><button class="btn primary" id="newProj">+ New website</button><a class="btn" href="#/email/compose">Write an email</a><a class="btn" href="#/domains">Find a domain</a><a class="btn" href="#/email/automations">Automations</a></div>
+    <div class="quick" style="margin-top:20px"><button class="btn primary" id="newProj">+ New website</button><a class="btn" href="#/email/compose">Write an email</a><a class="btn" href="#/newsletter">The Weekly</a><a class="btn" href="#/domains">Find a domain</a><a class="btn" href="#/email/automations">Automations</a></div>
     <div id="gmailNote"></div>
     <div class="stats">
       <a class="stat" href="#projects"><div class="n tnum">${projects.length}</div><div class="l">websites · ${live} live</div></a>
@@ -1319,6 +1331,118 @@ if (!sb) {
       booted = true; setTimeout(enterApp, 0);
     } else if (ev === "INITIAL_SESSION" && !session) { booted = true; showAuth(); }
   });
+}
+
+/* ================= THE WEEKLY (newsletter) ================= */
+const NL_DAYS = [["Motion Monday", "var(--pink)", "A project spotlight with its 3D render"], ["Tech Tuesday", "var(--cobalt)", "One useful web tip for small businesses"], ["Win Wednesday", "var(--lime)", "What you shipped this week (from your site updates)"], ["Throwback Thursday", "var(--sun)", "A moment from your coding journey"], ["Feature Friday", "var(--sky)", "Another project in the spotlight"], ["Snap Saturday", "var(--coral)", "A fun fact about you"], ["Sneak-peek Sunday", "#fff", "A teaser for what's next"]];
+function nextSendLabel() {
+  const now = new Date(), syd = new Date(now.toLocaleString("en-US", { timeZone: "Australia/Sydney" }));
+  const d = new Date(syd); const add = (8 - d.getDay()) % 7 || (d.getHours() >= 9 ? 7 : 0); d.setDate(d.getDate() + add);
+  return d.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" }) + " at about 8am";
+}
+async function viewNewsletter(main, tab) {
+  crumbs([["Dashboard", "#/"], ["The Weekly", ""]]);
+  const tabs = [["plan", "This week"], ["subscribers", "Subscribers"], ["issues", "Past issues"]];
+  main.innerHTML = `<div class="page-head"><div><p class="mono muted">Owner only · newsletter</p><h1>The Weekly</h1></div><a class="btn small ghost" href="../newsletter/" target="_blank" rel="noopener">Sign-up page ↗</a></div>
+    <nav class="etabs">${tabs.map(([k, v]) => `<a href="#/newsletter/${k}" ${k === tab ? 'aria-current="page"' : ""}>${v}</a>`).join("")}</nav><div id="nlBody"></div>`;
+  const body = $("#nlBody");
+  ({ plan: nlPlan, subscribers: nlSubs, issues: nlIssues }[tab] || nlPlan)(body);
+}
+async function nlPlan(body) {
+  const stop = loading(body, `<div class="sk" style="height:110px;margin-bottom:16px"></div>${skRows(7)}`);
+  const [{ data: plan, error }, { data: st }, { count: active }] = await Promise.all([
+    sb.from("weekly_plan").select("day,note").order("day"),
+    sb.from("newsletter_settings").select("enabled,intro_note").maybeSingle(),
+    sb.from("subscribers").select("id", { count: "exact", head: true }).eq("status", "active")
+  ]);
+  stop();
+  if (error) { body.innerHTML = `<p class="err">${esc(friendly(error))}</p>`; return; }
+  const on = st?.enabled !== false;
+  const note = d => (plan || []).find(p => p.day === d)?.note || "";
+  body.innerHTML = `
+    <div class="card nl-status" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px">
+      <button class="switch" id="nlOn" role="switch" aria-checked="${on}" aria-label="Send The Weekly automatically"></button>
+      <div style="flex:1;min-width:220px"><b id="nlOnTxt">${on ? "Sending automatically" : "Paused"}</b>
+        <div class="muted" style="font-size:14px" id="nlOnSub">${on ? `Next issue: <b style="color:var(--paper)">${nextSendLabel()}</b> to ${active ?? 0} confirmed subscriber${active === 1 ? "" : "s"}.` : "Nothing will be sent until you switch this back on."}</div></div>
+      <div class="quick" style="margin:0"><button class="btn" id="nlPrev">Preview this week</button><button class="btn primary" id="nlTest">Send me a test</button></div>
+    </div>
+    <p class="muted" style="margin:0 0 14px;max-width:70ch">Every Monday the issue is written for you from your website, your project notes and this week's updates. Add anything you're up to below and it shows up under that day as <b style="color:var(--paper)">On the schedule</b>. Leave a day blank and it just won't have one. The planner clears after each send.</p>
+    <form id="nlForm">
+      <label class="nl-day" style="--c:var(--sun)"><span><b>Intro note</b><small>Optional. A line to open the email with.</small></span><textarea class="in" name="intro" rows="2" maxlength="300" placeholder="e.g. Big week! I finally finished the new Studio.">${esc(st?.intro_note || "")}</textarea></label>
+      ${NL_DAYS.map(([n, c, what], i) => `<label class="nl-day" style="--c:${c}"><span><b>${n}</b><small>${what}</small></span><input class="in" name="d${i + 1}" maxlength="140" value="${esc(note(i + 1))}" placeholder="On the schedule (optional)"></label>`).join("")}
+      <div style="display:flex;gap:10px;align-items:center;margin-top:14px"><button class="btn primary">Save plan</button><span class="muted" id="nlSaved" style="font-size:14px"></span></div>
+    </form>
+    <div id="nlPreview"></div>`;
+  $("#nlOn").onclick = async e => {
+    const b = e.currentTarget, v = b.getAttribute("aria-checked") !== "true";
+    b.setAttribute("aria-checked", v); $("#nlOnTxt").textContent = v ? "Sending automatically" : "Paused";
+    $("#nlOnSub").innerHTML = v ? `Next issue: <b style="color:var(--paper)">${nextSendLabel()}</b>.` : "Nothing will be sent until you switch this back on.";
+    const { error } = await sb.from("newsletter_settings").update({ enabled: v, updated_at: new Date().toISOString() }).eq("id", true);
+    if (error) { b.setAttribute("aria-checked", !v); $("#nlOnTxt").textContent = !v ? "Sending automatically" : "Paused"; toast("Couldn't change that. Try again.", true); }
+  };
+  const save = async () => {
+    const f = $("#nlForm");
+    const rows = NL_DAYS.map((_, i) => ({ day: i + 1, note: f["d" + (i + 1)].value.trim(), updated_at: new Date().toISOString() }));
+    const [a, b2] = await Promise.all([sb.from("weekly_plan").upsert(rows), sb.from("newsletter_settings").update({ intro_note: f.intro.value.trim() }).eq("id", true)]);
+    if (a.error || b2.error) { toast(friendly(a.error || b2.error), true); return false; }
+    return true;
+  };
+  $("#nlForm").onsubmit = async e => { e.preventDefault(); $("#nlSaved").textContent = "Saved ✓"; if (!(await save())) $("#nlSaved").textContent = ""; else setTimeout(() => { const s = $("#nlSaved"); if (s) s.textContent = ""; }, 2500); };
+  // writing an issue takes ~15-25s, so show a skeleton, then progress with time left
+  async function build(action, btn) {
+    if (!(await save())) return;
+    const box = $("#nlPreview"), label = btn.textContent; btn.disabled = true;
+    const t0 = Date.now(), EST = 22;
+    const tick = setInterval(() => {
+      const s = (Date.now() - t0) / 1000;
+      if (s < 1) return;
+      if (s < 10) { box.innerHTML = `<div class="sk" style="height:420px;margin-top:22px;border-radius:18px"></div>`; return; }
+      const left = Math.max(2, Math.round(EST - s)), pct = Math.min(95, Math.round(s / EST * 100));
+      box.innerHTML = `<div class="card" style="margin-top:22px"><b>Writing this week's issue…</b><div class="muted" style="font-size:14px;margin:4px 0 10px">Reading your projects and updates, then writing each day · about ${left}s left</div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+    }, 250);
+    const { data, error } = await sb.functions.invoke("newsletter", { body: { action } });
+    clearInterval(tick); btn.disabled = false; btn.textContent = label;
+    if (error || data?.error) { box.innerHTML = ""; toast(data?.error || "Couldn't build the issue. Try again.", true); return; }
+    if (action === "test") { box.innerHTML = ""; toast("Test sent to your inbox: " + data.subject); return; }
+    box.innerHTML = `<div class="nl-pv"><div class="nl-pv-head"><div><p class="mono muted" style="margin:0">Preview · not sent</p><b>${esc(data.subject)}</b></div><button class="btn small" id="nlClose">Close</button></div><iframe id="nlFrame" title="Newsletter preview" sandbox="allow-same-origin allow-popups"></iframe></div>`;
+    const fr = $("#nlFrame"); fr.srcdoc = data.html.replace("<head>", '<head><base target="_blank">'); fr.onload = () => fr.style.height = fr.contentDocument.documentElement.scrollHeight + "px";
+    $("#nlClose").onclick = () => box.innerHTML = "";
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("#nlPrev").onclick = e => build("preview", e.currentTarget);
+  $("#nlTest").onclick = e => build("test", e.currentTarget);
+}
+async function nlSubs(body) {
+  const stop = loading(body, skRows(8));
+  const { data, error } = await sb.from("subscribers").select("id,email,name,status,created_at,confirmed_at,unsubscribed_at").order("created_at", { ascending: false }).limit(1000);
+  stop();
+  if (error) { body.innerHTML = `<p class="err">${esc(friendly(error))}</p>`; return; }
+  let rows = data, filter = "active";
+  const counts = s => rows.filter(r => r.status === s).length;
+  function render() {
+    const list = rows.filter(r => filter === "all" || r.status === filter);
+    body.innerHTML = `<div class="stats" style="margin-top:0"><div class="stat"><div class="n tnum">${counts("active")}</div><div class="l">Confirmed</div></div><div class="stat"><div class="n tnum">${counts("pending")}</div><div class="l">Waiting to confirm</div></div><div class="stat"><div class="n tnum">${counts("unsubscribed")}</div><div class="l">Unsubscribed</div></div><div class="stat"><div class="n tnum">${rows.filter(r => Date.now() - new Date(r.created_at) < 7 * 864e5).length}</div><div class="l">Joined this week</div></div></div>
+      <div class="quick" style="margin:0 0 14px">${[["active", "Confirmed"], ["pending", "Waiting"], ["unsubscribed", "Unsubscribed"], ["all", "Everyone"]].map(([k, v]) => `<button class="btn small ${filter === k ? "primary" : "ghost"}" data-f="${k}">${v}</button>`).join("")}<button class="btn small ghost" id="nlCsv">Download CSV</button></div>
+      ${list.length ? `<div class="tbl">${list.map(r => `<div class="tr" data-id="${r.id}"><span style="min-width:0"><b>${esc(r.name || "—")}</b><div class="muted" style="font-size:13px;overflow-wrap:anywhere">${esc(r.email)}</div></span><span class="chip ${r.status === "active" ? "sent" : r.status === "pending" ? "queued" : ""}">${r.status === "active" ? "confirmed" : r.status === "pending" ? "waiting" : "left"}</span><span class="muted tnum" style="font-size:13px">${ago(r.created_at)}</span><button class="linkbtn" data-del="${r.id}" aria-label="Remove ${esc(r.email)}">Remove</button></div>`).join("")}</div>`
+        : `<div class="empty card"><b>No one here yet</b><p class="muted">People join from the box at the bottom of your website or the sign-up page. They confirm by email before they get anything.</p></div>`}`;
+    body.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
+    $("#nlCsv").onclick = () => { const csv = "email,name,status,joined\n" + rows.map(r => [r.email, r.name || "", r.status, r.created_at].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "the-weekly-subscribers.csv"; a.click(); };
+    body.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+      const r = rows.find(x => x.id == b.dataset.del); if (!confirm(`Remove ${r.email} from The Weekly? They'd have to sign up again.`)) return;
+      const before = rows; rows = rows.filter(x => x !== r); render();
+      const { error } = await sb.from("subscribers").delete().eq("id", r.id);
+      if (error) { rows = before; render(); toast(friendly(error), true); } else toast("Removed");
+    });
+  }
+  render();
+}
+async function nlIssues(body) {
+  const stop = loading(body, skRows(5));
+  const { data, error } = await sb.from("newsletter_issues").select("id,number,week_of,subject,status,recipients,sent_at,created_at").neq("status", "draft").order("created_at", { ascending: false }).limit(100);
+  stop();
+  if (error) { body.innerHTML = `<p class="err">${esc(friendly(error))}</p>`; return; }
+  body.innerHTML = data.length ? `<div class="tbl">${data.map(i => `<div class="tr"><span style="min-width:0"><b>${esc(i.subject)}</b><div class="muted" style="font-size:13px">Week of ${new Date(i.week_of + "T00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}${i.status === "sent" ? ` · ${i.recipients} recipient${i.recipients === 1 ? "" : "s"}` : ""}</div></span><span class="chip ${i.status === "sent" ? "sent" : "queued"}">${i.status}</span><span class="muted tnum" style="font-size:13px">${ago(i.sent_at || i.created_at)}</span>${i.status === "sent" ? `<a class="linkbtn" href="../newsletter/view.html?id=${i.id}" target="_blank" rel="noopener">View ↗</a>` : "<span></span>"}</div>`).join("")}</div>`
+    : `<div class="empty card"><b>No issues yet</b><p class="muted">Your first issue goes out ${nextSendLabel()}, once someone has confirmed their sign-up. Test sends show up here too.</p></div>`;
 }
 </script>
 </body>

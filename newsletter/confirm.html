@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confirm · The Weekly</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#14151B"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314151B'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23FFD23E'%3EJS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14151B;--sun:#FFD23E;--lime:#C8F25A;--coral:#FF5B3A;--pink:#FF8AD8;--cobalt:#3D5AFE;--sky:#7CC8FF}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#F4F2EC;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;display:grid;place-items:center;padding:24px}
+.card{width:100%;max-width:560px;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:var(--ink);color:#fff;box-shadow:8px 8px 0 var(--ink);animation:pop .6s cubic-bezier(.3,1.5,.5,1) both}
+.card img{display:block;width:100%;height:auto}
+.in{padding:26px 26px 28px}
+.tag{font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:0 0 12px}
+h1{font:800 clamp(30px,6vw,42px)/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:0 0 12px;color:var(--sun)}
+p{margin:0 0 16px;color:#D5D7DE}
+.btn{display:inline-block;font:800 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--sun);color:var(--ink);border:0;border-radius:99px;padding:15px 22px;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.6;transform:none}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #3A3D49}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.sk{height:14px;border-radius:7px;background:linear-gradient(90deg,#262833,#33364A,#262833);background-size:200% 100%;animation:sh 1.2s linear infinite;margin:0 0 10px}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}.days li{font:700 11px/1 'JetBrains Mono',monospace;padding:6px 9px;border-radius:99px;background:var(--c);color:var(--ink);animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*60ms + .3s)}
+form{display:grid;gap:10px}input{font:500 16px Barlow,sans-serif;color:#fff;background:#0E0F14;border:1px solid #2E313C;border-radius:14px;padding:14px 16px}input:focus{outline:none;border-color:var(--sun)}
+.msg{font:700 12px 'JetBrains Mono',monospace;min-height:1.4em;margin:4px 0 0}.ok{color:var(--lime)}.err{color:var(--coral)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.foot{font-size:13px;color:#8C8F9A;margin:18px 0 0}.foot a{color:#C7C9D1}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main class="card"><img src="img/masthead.jpg" alt="The Weekly by Joey Summers" width="1200" height="480"><div class="in"><p class="tag">The Weekly</p><div id="out" aria-live="polite"></div></div></main>
+<script>function post(b){return fetch("https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/newsletter",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});});}
+var t=new URLSearchParams(location.search).get("t")||"";var out=document.getElementById("out");function show(h){out.innerHTML=h;}
+var slow=setTimeout(function(){show('<div class="sk" style="width:70%"></div><div class="sk"></div><div class="sk" style="width:55%"></div>');},1000);
+if(!t){clearTimeout(slow);show('<h1>Link missing</h1><p>That link is missing its code. Open it straight from the email.</p><a class="btn" href="/">Back to the site</a>');}
+else post({action:"confirm",token:t}).then(function(x){clearTimeout(slow);
+ if(x.ok){var n=x.j.name?(", "+String(x.j.name).split(" ")[0].replace(/[<>&"']/g,"")):"";show("<h1>You're in"+n+"!</h1><ul class=\"days\" aria-hidden=\"true\"><li style=\"--c:var(--pink);--i:0\">Mon</li><li style=\"--c:var(--sky);--i:1\">Tue</li><li style=\"--c:var(--lime);--i:2\">Wed</li><li style=\"--c:var(--sun);--i:3\">Thu</li><li style=\"--c:var(--sky);--i:4\">Fri</li><li style=\"--c:var(--coral);--i:5\">Sat</li><li style=\"--c:#fff;--i:6\">Sun</li></ul><p>The Weekly lands every Monday morning: seven fun days of builds, tips and sneak peeks.</p><a class=\"btn\" href=\"/\">Back to the site →</a>");}
+ else show('<h1>Hmm.</h1><p>'+(x.j.error||"That link didn't work.")+'</p><a class="btn" href="/#weekly">Sign up again</a>');
+}).catch(function(){clearTimeout(slow);show("<h1>No connection</h1><p>Couldn't reach the server. Check your internet and reload this page.</p>");});
+</script></body></html>
