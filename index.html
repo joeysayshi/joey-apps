@@ -1650,7 +1650,7 @@ flow.addEventListener("submit",async e=>{
     const ctl=new AbortController();setTimeout(()=>ctl.abort(),12000);
     const r=await fetch("https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/contact",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json"},
       body:JSON.stringify({name:d.name,email:d.from,kind:d.kind,message:d.msg,website:$("#hp").value})});
-    const j=await r.json().catch(()=>({}));ok=r.ok&&j.ok===true;
+    const j=await r.json().catch(()=>({}));ok=r.ok&&j.ok===true;d.confirmed=!!j.confirmed;
     if(!ok&&j.error&&r.status===429){ferr(j.error);btn.classList.remove("loading");btn.textContent="Send";return}
   }catch(err){ok=false}
   // 2) fallback: the form service
@@ -1670,7 +1670,7 @@ function showSent(d,ok){
   const body=`${d.msg}\n\n— ${d.name}\nReply to: ${d.from}\nAbout: ${d.kind}`;
   const mail=`mailto:${TO}?subject=${encodeURIComponent("Portfolio: "+d.kind+" from "+d.name)}&body=${encodeURIComponent(body)}`;
   const acts=$("#sentActions");acts.innerHTML="";
-  if(ok){$("#sentText").textContent=`It's on its way to Joey. He'll reply to ${d.from} soon.`}
+  if(ok){$("#sentText").textContent=d.confirmed?`It's on its way to Joey, and a confirmation is heading to ${d.from}. Check your inbox (and spam, just in case).`:`It's on its way to Joey. He'll reply to ${d.from} soon.`}
   else{
     $("#sentText").textContent=`It couldn't send automatically just now. Open it in your email app, or copy it and send it to ${TO}.`;
     const a=document.createElement("a");a.className="send";a.href=mail;a.textContent="Open in my email app";acts.appendChild(a);
