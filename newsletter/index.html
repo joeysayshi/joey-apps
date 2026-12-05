@@ -1,4 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="The Weekly: a fun email from Joey Summers every Monday. Seven themed days of builds, web tips, sneak peeks and more."><title>The Weekly · Joey Summers</title>
+<link rel="canonical" href="https://www.joeysbarmitzvah.com/newsletter/">
+<meta property="og:url" content="https://www.joeysbarmitzvah.com/newsletter/">
+<meta property="og:image" content="https://www.joeysbarmitzvah.com/og/weekly.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Joey Summers">
+<meta property="og:title" content="The Weekly by Joey Summers">
+<meta property="og:description" content="Seven fun days in your inbox, every Monday: builds, web tips and sneak peeks.">
+
 <meta name="robots" content="index,follow"><meta name="theme-color" content="#14151B"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314151B'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23FFD23E'%3EJS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -33,4 +42,5 @@ b.disabled=true;var t=setTimeout(function(){b.textContent="Signing you up…";},
 fetch("https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/newsletter",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"subscribe",email:e,name:document.getElementById("n").value.trim(),website:f.website.value})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
 .then(function(x){clearTimeout(t);if(!x.ok)throw new Error(x.j.error);f.innerHTML='<p class="msg ok" style="font-size:15px">'+(x.j.already?"You're already on the list. See you Monday!":"Nearly there! Check your inbox and tap the link to confirm.")+'</p>';})
 .catch(function(err){clearTimeout(t);b.disabled=false;b.textContent="Sign me up →";m.className="msg err";m.textContent=err.message||"Couldn't sign you up. Try again?";});};
-</script></body></html>
+</script><script>!function(){try{if(localStorage.getItem("js.notrack"))return}catch(e){}if(!/joeysbarmitzvah\.com$|github\.io$/.test(location.hostname))return;var u="https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/track",d=JSON.stringify({u:location.href,r:document.referrer,t:document.title,w:innerWidth,z:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")});try{navigator.sendBeacon?navigator.sendBeacon(u,new Blob([d],{type:"text/plain"})):fetch(u,{method:"POST",body:d,keepalive:true})}catch(e){}}()</script>
+</body></html>

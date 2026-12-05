@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Studio · Joey Summers</title>
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14151B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Studio">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFD23E'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='900' font-size='32' text-anchor='middle' fill='%2314151B'%3EJS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -251,6 +258,126 @@ dialog h2{font-size:34px;margin-bottom:16px}
 .tbl .tr{display:grid;grid-template-columns:1fr auto auto auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--night-2)}
 .tbl .tr:last-child{border-bottom:0}
 @media (max-width:700px){.nl-day{grid-template-columns:1fr;gap:8px}.tbl .tr{grid-template-columns:1fr auto;}.tbl .tr>:nth-child(3){display:none}}
+/* ===== Admin shell: sidebar + phone tab bar ===== */
+.side,.tabbar,.burger,.scrim{display:none}
+#appView.with-side{display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh;background:linear-gradient(90deg,#101116 247px,var(--night-2) 247px,var(--night-2) 248px,transparent 248px)}
+#appView.with-side .side{display:block;grid-row:1/3;position:sticky;top:0;height:100vh;overflow-y:auto;background:#101116;border-right:1px solid var(--night-2);z-index:30}
+#appView.with-side .top .logo{display:none}
+#appView.with-side main{width:100%;max-width:1240px;padding:26px 32px 80px}
+#appView.with-side .top .in-top{max-width:none;padding:12px 32px}
+.side-in{padding:18px 12px 24px;display:flex;flex-direction:column;gap:6px;min-height:100%}
+.side-logo{display:flex;align-items:center;gap:10px;padding:4px 10px 14px;text-decoration:none;font:800 22px var(--cond);text-transform:uppercase}
+.side-h{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--ash);margin:14px 10px 6px}
+.side-a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;position:relative;transition:background .15s,color .15s}
+.side-a:hover{background:var(--night-2);color:var(--paper)}
+.side-a[aria-current]{background:var(--night-2);color:var(--paper)}
+.side-a[aria-current]::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--sun)}
+.side-a svg{flex:none}
+.side-a span{flex:1}
+.side-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--night-2)}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--night-2);color:var(--paper);font:700 11px/20px var(--mono);text-align:center}
+.side-a[aria-current] .badge{background:var(--night)}
+.badge.hot{background:var(--sun);color:var(--night)}
+@media (max-width:900px){
+  #appView.with-side{display:block;background:none}
+  #appView.with-side .side{position:fixed;left:0;top:0;bottom:0;height:100%;width:min(300px,84vw);transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-top:env(safe-area-inset-top)}
+  #appView.with-side .side.open{transform:none;box-shadow:20px 0 60px #000a}
+  #appView.with-side .scrim{display:block;position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .25s;z-index:25}
+  #appView.with-side .scrim.on{opacity:1;pointer-events:auto}
+  #appView.with-side .burger{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:0;background:var(--night-2);cursor:pointer;flex:none}
+  #appView.with-side .top .in-top{padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+  #appView.with-side main{padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
+  #appView.with-side .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:24;background:rgba(16,17,22,.94);backdrop-filter:blur(14px);border-top:1px solid var(--night-2);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border:0;background:none;color:var(--ash);text-decoration:none;font:600 11px var(--body);position:relative;cursor:pointer}
+  .tabbar [aria-current]{color:var(--sun)}
+  .tabbar .badge{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;height:18px;line-height:18px;font-size:10px}
+}
+/* ===== Dashboard pieces ===== */
+.help{color:var(--mute);font-size:14px;line-height:1.5;margin:6px 0 14px;max-width:72ch}
+.help a{color:var(--paper)}
+.home-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.home-head .quick{margin:0}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);margin-right:6px;vertical-align:1px;box-shadow:0 0 0 0 var(--lime);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px transparent}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{display:flex;flex-direction:column;gap:4px;background:var(--night-3);border:1px solid var(--night-2);border-radius:16px;padding:16px 16px 14px;text-decoration:none;position:relative;overflow:hidden;transition:border-color .15s,transform .2s;animation:kin .5s cubic-bezier(.2,.8,.2,1) both}
+.kpi:nth-child(2){animation-delay:40ms}.kpi:nth-child(3){animation-delay:80ms}.kpi:nth-child(4){animation-delay:120ms}.kpi:nth-child(5){animation-delay:160ms}.kpi:nth-child(6){animation-delay:200ms}.kpi:nth-child(7){animation-delay:240ms}.kpi:nth-child(8){animation-delay:280ms}
+@keyframes kin{from{opacity:0;transform:translateY(10px)}}
+a.kpi:hover{border-color:var(--ash);transform:translateY(-2px)}
+.kpi.hot{border-color:#5c4a12;background:linear-gradient(180deg,#2a2412,var(--night-3))}
+.kpi-l{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.kpi-n{font:800 40px/1 var(--cond);margin-top:6px}
+.kpi-n small{font-size:18px;color:var(--mute)}
+.kpi-s{font-size:13px;color:var(--mute)}
+.kpi .spark{position:absolute;right:14px;top:44px;width:84px;height:30px;opacity:.9}
+.panel{background:var(--night-3);border:1px solid var(--night-2);border-radius:18px;padding:20px 20px 18px;margin-bottom:18px;min-width:0}
+.panel h2{font-size:24px}
+.panel-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.dash-cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .gl{stroke:var(--night-2);stroke-width:1}
+.chart .ax{fill:var(--ash);font:500 11px var(--mono)}
+.chart .ax.mid{text-anchor:middle}
+.chart .vl{fill:var(--paper);font:600 12px var(--body);text-anchor:middle}
+.chart rect{fill:var(--sun);transform-origin:50% 100%;transform-box:fill-box;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.chart .sky rect{fill:var(--sky)}
+.chart rect:hover{fill:#fff}
+@keyframes grow{from{transform:scaleY(0)}}
+.lbars{display:grid;gap:6px}
+.lb{position:relative;display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;font-size:14px;overflow:hidden;isolation:isolate}
+.lb i{position:absolute;left:0;top:0;bottom:0;background:var(--night-2);border-radius:8px;z-index:-1;animation:wide .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wide{from{width:0}}
+.lb-k{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl2{display:grid}
+.tbl2 .th,.tbl2 .tr2{display:grid;grid-template-columns:minmax(0,1fr) 90px 110px;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--night-2);font-size:14px}
+.tbl2 .th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ash)}
+.tbl2 .tr2:last-child{border-bottom:0}
+.tbl2 small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dev{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--night-2);font-size:15px}
+.seg{display:flex;background:var(--night-3);border:1px solid var(--night-2);border-radius:12px;padding:4px}
+.seg a{padding:8px 14px;border-radius:9px;text-decoration:none;color:var(--mute);font-weight:600;font-size:14px}
+.seg a[aria-current]{background:var(--sun);color:var(--night)}
+.seo-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+.seo-score{display:flex;gap:22px;align-items:center}
+.ring-arc{animation:ringin 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ringin{from{stroke-dashoffset:var(--c)}}
+.ring-n{fill:var(--paper);font-family:var(--cond);font-weight:800}
+.psi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:6px 0 14px}
+.psi span{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.vitals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vitals div{background:var(--night-2);border-radius:10px;padding:8px 10px}
+.vitals small{display:block;font-size:11px;color:var(--mute)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--night-2);font-size:15px}
+.chk:last-child{border-bottom:0}
+.chk.ok,.chk.bad,.chk.warn{color:var(--paper)}
+.help code{overflow-wrap:anywhere}
+.chk>span:nth-child(2){flex:1;min-width:0}
+.chk small{display:block;color:var(--mute);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.chk small.val{color:var(--ash);font-family:var(--mono);font-size:12px}
+.chk-i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--body);background:var(--night-2)}
+.chk.ok .chk-i{background:var(--lime);color:var(--night)}
+.chk.bad .chk-i{background:var(--coral);color:#fff}
+.chk.warn .chk-i{background:var(--sun);color:var(--night)}
+.lvl{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ash);white-space:nowrap}
+.pg{border-bottom:1px solid var(--night-2)}
+.pg summary{display:flex;align-items:center;gap:12px;padding:14px 0;cursor:pointer;list-style:none}
+.pg summary::-webkit-details-marker{display:none}
+.pg summary::after{content:"›";color:var(--ash);font-size:22px;transition:transform .2s}
+.pg[open] summary::after{transform:rotate(90deg)}
+.pg-path{flex:1;min-width:0}.pg-path small{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-meta{font-size:13px;color:var(--mute)}
+.pg[open]{padding-bottom:10px}
+.chip.ok{background:var(--lime);color:var(--night)}.chip.warn{background:var(--sun);color:var(--night)}.chip.bad{background:var(--coral);color:#fff}
+.ok-t{color:var(--lime);font-size:14px}
+.steps{margin:14px 0;padding-left:20px;line-height:1.8}
+.qr-row{display:flex;gap:16px;align-items:center;margin-top:12px}
+.qr-row img{border-radius:12px;background:#fff}
+.row-switch{display:flex;gap:14px;align-items:center;cursor:pointer}
+.row-switch small{display:block}
+.tbl .tr{display:grid;grid-template-columns:1fr auto auto auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--night-2)}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-cols.three{grid-template-columns:1fr}.seo-top{grid-template-columns:1fr}}
+@media (max-width:560px){.kpi-n{font-size:32px}.kpi .spark{width:56px;top:auto;bottom:34px;right:10px}.seo-score{flex-direction:column;text-align:center}.psi,.vitals{grid-template-columns:repeat(2,1fr)}.tbl2 .th,.tbl2 .tr2{grid-template-columns:minmax(0,1fr) 64px 80px}.pg-meta{display:none}.home-head .quick{width:100%}}
+@media (prefers-reduced-motion:reduce){.kpi,.chart rect,.lb i,.ring-arc,.live-dot{animation:none}}
 </style>
 </head>
 <body>
@@ -326,6 +453,7 @@ dialog h2{font-size:34px;margin-bottom:16px}
         <div class="who"><b id="meName"></b><div class="muted" style="font-size:13px" id="meRole"></div></div>
         <a href="#/email" id="menuEmail" hidden>Email</a>
         <a href="#/newsletter" id="menuNews" hidden>The Weekly</a>
+        <a href="#/settings" id="menuSettings" hidden>Settings & phone app</a>
         <a href="#/domains" id="menuDomains" hidden>Domain finder</a>
         <a href="#/account">Account</a>
         <button id="logoutBtn">Log out</button>
@@ -443,8 +571,10 @@ async function loadMe() {
   isOwner = profile.role === "owner";
   $("#avatarBtn").textContent = initials(profile.full_name || user.email);
   $("#meName").textContent = profile.full_name || user.email;
-  $("#menuEmail").hidden = !isOwner; $("#menuDomains").hidden = !isOwner; $("#menuNews").hidden = !isOwner;
+  $("#menuEmail").hidden = !isOwner; $("#menuDomains").hidden = !isOwner; $("#menuNews").hidden = !isOwner; $("#menuSettings").hidden = !isOwner;
   $("#meRole").textContent = (isOwner ? "Owner · " : "Client · ") + user.email;
+  if (isOwner) { try { if (!localStorage.getItem("js.notrack.set")) { localStorage.setItem("js.notrack", "1"); localStorage.setItem("js.notrack.set", "1"); } } catch { } }
+  else { $("#appView").classList.remove("with-side"); }
 }
 
 async function enterApp() {
@@ -480,18 +610,26 @@ async function route() {
   const h = location.hash.replace(/^#\/?/, "");
   const parts = h.split("/").filter(Boolean);
   const main = $("#main");
+  if (isOwner) { buildShell(); markNav(); }
+  window.scrollTo(0, 0);
   if (parts[0] === "account") return viewAccount(main);
   if (parts[0] === "domains" && isOwner) return viewDomains(main, decodeURIComponent(parts[1] || ""));
   if (parts[0] === "email" && isOwner) return viewEmail(main, parts[1] || "inbox");
   if (parts[0] === "newsletter" && isOwner) return viewNewsletter(main, parts[1] || "plan");
+  if (isOwner) { markNav(); refreshBadges(); $("#appView").classList.add("with-side"); }
+  if (isOwner && parts[0] === "analytics") return viewAnalytics(main, parts[1]);
+  if (isOwner && parts[0] === "seo") return viewSeo(main);
+  if (isOwner && parts[0] === "ask") return viewAsk(main);
+  if (isOwner && parts[0] === "settings") return viewSettings(main);
+  if (isOwner && parts[0] === "projects") return viewProjects(main);
   if (parts[0] === "p" && parts[1]) return viewProject(main, parts[1], parts[2] || "checklist", parts[3]);
-  return isOwner ? viewDashboard(main) : viewProjects(main);
+  return isOwner ? viewHome(main) : viewProjects(main);
 }
 
 /* ================= OWNER DASHBOARD ================= */
 let inboxNew = [];
 async function viewDashboard(main) {
-  crumbs([["Dashboard", "#/"]]);
+  crumbs([["Home", "#/"]]);
   main.innerHTML = "";
   const stop = loading(main, `<div class="sk" style="height:90px;width:60%;margin-bottom:24px"></div><div class="stats">${Array.from({ length: 4 }, () => `<div class="sk" style="height:120px"></div>`).join("")}</div><div class="dash-cols"><div class="sk" style="height:320px"></div><div class="sk" style="height:320px"></div></div>`);
   const [{ data: projects, error }, { data: open }, { data: mails }, { data: acts }, { data: names }] = await Promise.all([
@@ -565,7 +703,7 @@ function projectCard(p) {
 
 /* ================= PROJECTS ================= */
 async function viewProjects(main) {
-  crumbs([["Projects", "#/"]]);
+  crumbs(isOwner ? [["Home", "#/"], ["Websites", ""]] : [["Projects", "#/"]]);
   main.innerHTML = "";
   const stop = loading(main, `<div class="sk" style="height:70px;width:320px;margin-bottom:24px"></div>${skCards(3)}`);
   const { data, error } = await sb.rpc("my_projects");
@@ -574,7 +712,7 @@ async function viewProjects(main) {
   const totalDone = data.reduce((a, p) => a + p.items_done, 0), totalItems = data.reduce((a, p) => a + p.items_total, 0);
   main.innerHTML = `
     <div class="page-head">
-      <div><p class="mono muted">${isOwner ? "Your studio" : "Shared with you"}</p><h1>Projects</h1></div>
+      <div><p class="mono muted">${isOwner ? "Your studio" : "Shared with you"}</p><h1>${isOwner ? "Websites" : "Projects"}</h1></div>
       ${isOwner ? `<div style="display:flex;gap:8px"><a class="btn" href="#/email">Email</a><button class="btn primary" id="newProj">+ New project</button></div>` : ""}
     </div>
     ${data.length ? `<p class="muted" style="margin:-8px 0 20px">${data.length} project${data.length > 1 ? "s" : ""} · ${totalDone} of ${totalItems} checklist items done · ${data.reduce((a, p) => a + p.open_feedback, 0)} open comments</p>` : ""}
@@ -1014,7 +1152,7 @@ function statusBanner(st) {
 
 async function viewEmail(main, tab) {
   clearInterval(mailPoll);
-  crumbs([["Dashboard", "#/"], ["Email", ""]]);
+  crumbs([["Home", "#/"], ["Email", ""]]);
   const tabs = [["inbox", "Inbox"], ["outbox", "Sent & queued"], ["compose", "Write an email"], ["automations", "Automations"], ["templates", "Templates"]];
   main.innerHTML = `<div class="page-head"><div><p class="mono muted">Owner only</p><h1>Email</h1></div></div>
     <div id="mailBanner">${statusBanner(mailStatus)}</div>
@@ -1245,7 +1383,7 @@ function autoDialog(a, tpls, projects, done) {
 const TLD_PRICES = { com: [12.03, 12.03], net: [13.5, 13.5], app: [9.99, 15], dev: [9.99, 13], studio: [21.99, 45], io: [14.99, 46], co: [2.99, 24.8], site: [1.49, 27], xyz: [1.99, 14.29], design: [19.99, 56.25] };
 const PRICES_CHECKED = "4 Dec 2026";
 function viewDomains(main, q) {
-  crumbs([["Dashboard", "#/"], ["Domain finder", ""]]);
+  crumbs([["Home", "#/"], ["Domain finder", ""]]);
   let recent = []; try { recent = JSON.parse(localStorage.getItem("studio.domainSearches") || "[]"); } catch {}
   main.innerHTML = `<div class="page-head"><div><p class="mono muted">Owner only</p><h1>Domain finder</h1></div></div>
     <form class="dsearch" id="dForm"><input class="in" name="q" placeholder="A name or idea, e.g. fresh4services or bakery.com.au" value="${esc(q)}" autocomplete="off" aria-label="Domain name or idea" maxlength="80"><button class="btn primary">Search</button></form>
@@ -1341,7 +1479,7 @@ function nextSendLabel() {
   return d.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" }) + " at about 8am";
 }
 async function viewNewsletter(main, tab) {
-  crumbs([["Dashboard", "#/"], ["The Weekly", ""]]);
+  crumbs([["Home", "#/"], ["The Weekly", ""]]);
   const tabs = [["plan", "This week"], ["subscribers", "Subscribers"], ["issues", "Past issues"]];
   main.innerHTML = `<div class="page-head"><div><p class="mono muted">Owner only · newsletter</p><h1>The Weekly</h1></div><a class="btn small ghost" href="../newsletter/" target="_blank" rel="noopener">Sign-up page ↗</a></div>
     <nav class="etabs">${tabs.map(([k, v]) => `<a href="#/newsletter/${k}" ${k === tab ? 'aria-current="page"' : ""}>${v}</a>`).join("")}</nav><div id="nlBody"></div>`;
@@ -1444,6 +1582,351 @@ async function nlIssues(body) {
   body.innerHTML = data.length ? `<div class="tbl">${data.map(i => `<div class="tr"><span style="min-width:0"><b>${esc(i.subject)}</b><div class="muted" style="font-size:13px">Week of ${new Date(i.week_of + "T00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}${i.status === "sent" ? ` · ${i.recipients} recipient${i.recipients === 1 ? "" : "s"}` : ""}</div></span><span class="chip ${i.status === "sent" ? "sent" : "queued"}">${i.status}</span><span class="muted tnum" style="font-size:13px">${ago(i.sent_at || i.created_at)}</span>${i.status === "sent" ? `<a class="linkbtn" href="../newsletter/view.html?id=${i.id}" target="_blank" rel="noopener">View ↗</a>` : "<span></span>"}</div>`).join("")}</div>`
     : `<div class="empty card"><b>No issues yet</b><p class="muted">Your first issue goes out ${nextSendLabel()}, once someone has confirmed their sign-up. Test sends show up here too.</p></div>`;
 }
+
+/* ================= ADMIN SHELL (owner): sidebar, phone tab bar, badges ================= */
+const NAV = [
+  ["Overview", [["", "Home", "home"], ["analytics", "Analytics", "chart"], ["seo", "SEO & health", "search"]]],
+  ["People", [["email/inbox", "Inbox", "inbox", "inbox"], ["newsletter", "The Weekly", "news", "subs"], ["ask", "Ask AI", "spark"]]],
+  ["Work", [["projects", "Websites", "grid"], ["email/outbox", "Email", "mail", "mail"], ["domains", "Domains", "globe"]]],
+  ["You", [["settings", "Settings & app", "gear"]]]
+];
+const ICONS = {
+  home: '<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  inbox: '<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/>',
+  news: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  grid: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+
+function buildShell() {
+  if ($("#side")) return;
+  const side = document.createElement("aside");
+  side.className = "side"; side.id = "side"; side.setAttribute("aria-label", "Main menu");
+  side.innerHTML = `<div class="side-in">
+    <a class="logo side-logo" href="#/"><span class="mark">JS</span><span>Studio</span></a>
+    ${NAV.map(([g, items]) => `<div class="side-g"><p class="side-h">${g}</p>${items.map(([h, l, ic, badge]) => `<a class="side-a" href="#/${h}" data-nav="${h}">${icon(ic)}<span>${l}</span>${badge ? `<b class="badge" data-badge="${badge}" hidden></b>` : ""}</a>`).join("")}</div>`).join("")}
+    <div class="side-foot"><a class="side-a" href="../" target="_blank" rel="noopener">${icon("globe")}<span>View my website ↗</span></a></div>
+  </div>`;
+  $("#appView").prepend(side);
+  const scrim = document.createElement("div"); scrim.className = "scrim"; scrim.id = "scrim"; $("#appView").append(scrim);
+  const tab = document.createElement("nav"); tab.className = "tabbar"; tab.id = "tabbar"; tab.setAttribute("aria-label", "Quick menu");
+  tab.innerHTML = [["", "Home", "home"], ["analytics", "Analytics", "chart"], ["email/inbox", "Inbox", "inbox", "inbox"], ["seo", "SEO", "search"]]
+    .map(([h, l, ic, b]) => `<a href="#/${h}" data-nav="${h}">${icon(ic)}<span>${l}</span>${b ? `<b class="badge" data-badge="${b}" hidden></b>` : ""}</a>`).join("") + `<button id="moreBtn" aria-controls="side" aria-expanded="false">${icon("menu")}<span>More</span></button>`;
+  $("#appView").append(tab);
+  const burger = document.createElement("button"); burger.className = "burger"; burger.id = "burger"; burger.setAttribute("aria-label", "Open menu"); burger.innerHTML = icon("menu");
+  $(".top .in-top").prepend(burger);
+  const open = v => { side.classList.toggle("open", v); scrim.classList.toggle("on", v); $("#moreBtn").setAttribute("aria-expanded", v); };
+  burger.onclick = () => open(true); $("#moreBtn").onclick = () => open(!side.classList.contains("open")); scrim.onclick = () => open(false);
+  side.addEventListener("click", e => { if (e.target.closest("a")) open(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
+}
+function markNav() {
+  const h = location.hash.replace(/^#\/?/, "");
+  const key = h.startsWith("email/inbox") || h === "email" ? "email/inbox" : h.startsWith("email") ? "email/outbox" : h.startsWith("p/") ? "projects" : h.split("/")[0];
+  $$("[data-nav]").forEach(a => a.dataset.nav === key ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+}
+async function refreshBadges() {
+  const [inb, failed, subs] = await Promise.all([
+    sb.from("inbox_messages").select("id", { count: "exact", head: true }).eq("read", false),
+    sb.from("email_messages").select("id", { count: "exact", head: true }).eq("status", "failed"),
+    sb.from("subscribers").select("id", { count: "exact", head: true }).eq("status", "active")
+  ]);
+  const set = (k, n, hot) => $$(`[data-badge="${k}"]`).forEach(b => { b.hidden = !n; b.textContent = n > 99 ? "99+" : n; b.classList.toggle("hot", !!hot); });
+  set("inbox", inb.count || 0, true); set("mail", failed.count || 0, true); set("subs", subs.count || 0);
+}
+
+/* ---------- small chart + format helpers ---------- */
+const fmt = n => (n ?? 0).toLocaleString("en-AU");
+const pctChange = (a, b) => !b ? (a ? "new" : "") : `${a >= b ? "▲" : "▼"} ${Math.abs(Math.round((a - b) / b * 100))}%`;
+const dayLabel = d => new Date(d + "T00:00").toLocaleDateString("en-AU", { weekday: "short", day: "numeric" });
+const flag = cc => cc && cc.length === 2 && cc !== "??" ? String.fromCodePoint(...[...cc.toUpperCase()].map(c => 127397 + c.charCodeAt(0))) : "🌐";
+const COUNTRY = { AU: "Australia", NZ: "New Zealand", US: "United States", GB: "United Kingdom", CA: "Canada", IE: "Ireland", IN: "India", SG: "Singapore", DE: "Germany", FR: "France", JP: "Japan", IL: "Israel", ZA: "South Africa", "??": "Unknown" };
+function barChart(rows, key, opts = {}) {
+  const W = Math.round(Math.min(700, Math.max(300, ($("#main")?.clientWidth || 700) - 70))), H = Math.round((opts.h || 220) * (W < 500 ? .8 : 1)), pad = 28, n = rows.length || 1, max = Math.max(1, ...rows.map(r => r[key] || 0));
+  const bw = (W - pad) / n, step = Math.max(1, Math.ceil(n / 10));
+  const ticks = [0, Math.ceil(max / 2), max];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H + 26}" role="img" aria-label="${esc(opts.label || "Chart")}">
+    ${ticks.map(t => { const y = H - (t / max) * (H - 14); return `<line x1="${pad}" x2="${W}" y1="${y}" y2="${y}" class="gl"/><text x="0" y="${y + 4}" class="ax">${fmt(t)}</text>`; }).join("")}
+    ${rows.map((r, i) => { const v = r[key] || 0, h = (v / max) * (H - 14), x = pad + i * bw + bw * .18, w = bw * .64;
+      return `<g class="b"><rect x="${x}" y="${H - h}" width="${w}" height="${Math.max(h, v ? 2 : 0)}" rx="${Math.min(6, w / 3)}" style="--d:${i * 30}ms"><title>${dayLabel(r.d)}: ${fmt(v)} ${opts.unit || ""}</title></rect>${v && n <= 14 ? `<text x="${x + w / 2}" y="${H - h - 6}" class="vl">${fmt(v)}</text>` : ""}${i % step === 0 ? `<text x="${x + w / 2}" y="${H + 18}" class="ax mid">${n > 14 ? new Date(r.d + "T00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short" }) : dayLabel(r.d)}</text>` : ""}</g>`; }).join("")}
+  </svg>`;
+}
+function spark(vals, color = "var(--sun)") {
+  if (!vals.length) return "";
+  const W = 120, H = 34, max = Math.max(1, ...vals), st = vals.length > 1 ? W / (vals.length - 1) : W;
+  const pts = vals.map((v, i) => `${(i * st).toFixed(1)},${(H - 3 - (v / max) * (H - 6)).toFixed(1)}`).join(" ");
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+function ring(score, size = 120, label = "") {
+  const r = size / 2 - 9, c = 2 * Math.PI * r, col = score >= 90 ? "var(--lime)" : score >= 70 ? "var(--sun)" : "var(--coral)";
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${label} ${score} out of 100"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="var(--night-2)" stroke-width="9" fill="none"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - score / 100)}" transform="rotate(-90 ${size / 2} ${size / 2})" class="ring-arc" style="--c:${c}"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" class="ring-n" style="font-size:${size * .3}px">${score}</text></svg>`;
+}
+const help = t => `<p class="help">${t}</p>`;
+const kpi = (href, label, value, sub, extra = "", hot) => `<a class="kpi ${hot ? "hot" : ""}" href="${href}"><span class="kpi-l">${label}</span><span class="kpi-n tnum">${value}</span><span class="kpi-s">${sub}</span>${extra}</a>`;
+function listBars(rows, k, n, fmtK = x => esc(x)) {
+  const max = Math.max(1, ...rows.map(r => r[n]));
+  return rows.length ? `<div class="lbars">${rows.map(r => `<div class="lb"><span class="lb-k">${fmtK(r[k], r)}</span><span class="lb-n tnum">${fmt(r[n])}</span><i style="width:${Math.round(r[n] / max * 100)}%"></i></div>`).join("")}</div>` : `<p class="muted">Nothing yet.</p>`;
+}
+
+/* ================= HOME ================= */
+async function viewHome(main) {
+  crumbs([["Home", "#/"]]);
+  main.innerHTML = "";
+  const stop = loading(main, `<div class="sk" style="height:80px;width:50%;margin-bottom:24px"></div><div class="kpis">${Array.from({ length: 8 }, () => `<div class="sk" style="height:132px"></div>`).join("")}</div><div class="sk" style="height:300px;margin:18px 0"></div><div class="dash-cols"><div class="sk" style="height:300px"></div><div class="sk" style="height:300px"></div></div>`);
+  const wk = new Date(Date.now() - 7 * 864e5).toISOString();
+  const [an, seo, subs, subsNew, inbox, asks, mails, projects, open, acts, names] = await Promise.all([
+    sb.rpc("analytics_summary", { days: 7 }),
+    sb.from("seo_checks").select("score,ran_at,pages,site").order("ran_at", { ascending: false }).limit(1).maybeSingle(),
+    sb.from("subscribers").select("id", { count: "exact", head: true }).eq("status", "active"),
+    sb.from("subscribers").select("id", { count: "exact", head: true }).eq("status", "active").gte("confirmed_at", wk),
+    sb.from("inbox_messages").select("id,name,kind,message,created_at").eq("read", false).order("created_at", { ascending: false }).limit(5),
+    sb.from("ask_log").select("id", { count: "exact", head: true }).gte("created_at", wk),
+    sb.from("email_messages").select("id,status,subject,to_email,error,sent_at,created_at").gte("created_at", new Date(Date.now() - 30 * 864e5).toISOString()).order("created_at", { ascending: false }).limit(500),
+    sb.rpc("my_projects"),
+    sb.from("comments").select("id,project_id,body,author,assignee,review_page_id").eq("status", "open").limit(50),
+    sb.from("activity").select("*").order("created_at", { ascending: false }).limit(8),
+    sb.from("profiles").select("id,full_name")
+  ]);
+  stop();
+  if (an.error) { main.innerHTML = `<p class="err">${esc(friendly(an.error))}</p>`; return; }
+  const A = an.data, days = A.by_day || [], today = days.at(-1) || { visitors: 0, views: 0 }, yest = days.at(-2) || { visitors: 0 };
+  const P = projects.data || [], who = id => (names.data || []).find(n => n.id === id)?.full_name || "Someone", pn = id => P.find(p => p.id === id)?.name || "";
+  const M = mails.data || [], failed = M.filter(m => m.status === "failed"), sentWk = M.filter(m => m.status === "sent" && m.sent_at > wk).length;
+  const S = seo.data, seoErrs = S ? S.pages.flatMap(p => p.checks.filter(c => !c.ok && c.level === "error").map(c => ({ ...c, path: p.path }))) : [];
+  const hour = Number(new Date().toLocaleString("en-AU", { hour: "numeric", hour12: false, timeZone: "Australia/Sydney" }));
+  const first = (profile.full_name || "Joey").split(" ")[0];
+
+  const todo = [];
+  (inbox.data || []).forEach(m => todo.push({ ic: "📨", t: `Reply to ${m.name}`, s: `${m.kind || "Message"} · ${ago(m.created_at)}`, href: "#/email/inbox" }));
+  failed.slice(0, 3).forEach(m => todo.push({ ic: "✉️", t: `Email to ${m.to_email} failed`, s: m.error || m.subject, href: "#/email/outbox" }));
+  seoErrs.slice(0, 3).forEach(c => todo.push({ ic: "🔎", t: `${c.label} on ${c.path}`, s: c.fix || "See SEO & health", href: "#/seo" }));
+  if (S && S.site && !S.site.sitemap.ok) todo.push({ ic: "🗺️", t: "Google can't find a sitemap", s: "Fix shows in SEO & health", href: "#/seo" });
+  if (!S) todo.push({ ic: "🔎", t: "Run your first SEO check", s: "It checks every page Google sees", href: "#/seo" });
+  (open.data || []).filter(c => c.author !== me.id && (!c.assignee || c.assignee === me.id)).slice(0, 4)
+    .forEach(c => todo.push({ ic: "💬", t: `${who(c.author)} left feedback on ${pn(c.project_id)}`, s: c.body.slice(0, 90), href: `#/p/${c.project_id}/feedback/${c.review_page_id}` }));
+
+  main.innerHTML = `
+    <div class="home-head"><div><p class="mono muted">${new Date().toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", timeZone: "Australia/Sydney" })}</p>
+      <h1 class="dash-hello">${hour < 12 ? "Morning" : hour < 18 ? "Afternoon" : "Evening"}, ${esc(first)}</h1>
+      <p class="muted" style="margin:8px 0 0;max-width:60ch">${A.live ? `<span class="live-dot"></span><b style="color:var(--paper)">${A.live} ${A.live === 1 ? "person is" : "people are"} on your site right now.</b> ` : ""}Here's everything happening across your website, inbox, newsletter and projects.</p></div>
+      <div class="quick"><button class="btn primary" id="newProj">+ New website</button><a class="btn" href="#/email/compose">Write an email</a></div></div>
+    <div id="gmailNote"></div>
+    <div class="kpis">
+      ${kpi("#/analytics", "Visitors today", fmt(today.visitors), `${pctChange(today.visitors, yest.visitors) || "—"} vs yesterday`)}
+      ${kpi("#/analytics", "Visitors · 7 days", fmt(A.visitors), `${pctChange(A.visitors, A.prev_visitors) || "first week"} vs last week`, spark(days.map(d => d.visitors)))}
+      ${kpi("#/analytics", "Page views · 7 days", fmt(A.views), A.visitors ? `${(A.views / A.visitors).toFixed(1)} pages per visitor` : "Counting since today", spark(days.map(d => d.views), "var(--sky)"))}
+      ${kpi("#/seo", "SEO score", S ? `${S.score}<small>/100</small>` : "—", S ? `${seoErrs.length ? seoErrs.length + " urgent fix" + (seoErrs.length === 1 ? "" : "es") : "No urgent fixes"} · checked ${ago(S.ran_at)}` : "Not checked yet", "", S && S.score < 70)}
+      ${kpi("#/email/inbox", "Unread messages", fmt((inbox.data || []).length), (inbox.data || []).length ? "From your contact form" : "Inbox zero", "", (inbox.data || []).length)}
+      ${kpi("#/newsletter/subscribers", "Newsletter subscribers", fmt(subs.count), `${subsNew.count ? "+" + subsNew.count + " this week" : "No new sign-ups this week"}`)}
+      ${kpi("#/ask", "Ask AI questions", fmt(asks.count), "asked about you in 7 days")}
+      ${kpi("#/email/outbox", "Emails sent · 7 days", fmt(sentWk), failed.length ? `${failed.length} failed. Check them` : "None failed", "", failed.length)}
+    </div>
+    <section class="panel chart-panel"><div class="panel-h"><div><h2>Visitors this week</h2>${help("Different people who opened your website each day (Sydney time). Each person counts once a day. No cookies are used, and your own visits aren't counted.")}</div><a class="btn small" href="#/analytics">Full analytics →</a></div>
+      ${A.views ? barChart(days, "visitors", { label: "Visitors per day", unit: "visitors" }) : `<div class="empty" style="padding:28px">No visits counted yet. Counting started ${A.first_view ? ago(A.first_view) : "today"}, so numbers fill in as people visit your website.</div>`}
+    </section>
+    <div class="dash-cols">
+      <section class="panel"><h2>Needs you</h2>${help("Things waiting on you, most urgent first.")}
+        ${todo.length ? todo.slice(0, 9).map(x => `<a class="todo" href="${x.href}"><span class="ic">${x.ic}</span><span style="min-width:0"><span class="tt">${esc(x.t)}</span><small>${esc(x.s)}</small></span></a>`).join("") : `<p class="muted">All clear. Nothing's waiting on you. 🎉</p>`}
+      </section>
+      <section class="panel"><h2>Top pages this week</h2>${help("Which pages people look at most.")}
+        ${listBars((A.pages || []).slice(0, 6), "path", "visitors", (k, r) => `<span title="${esc(r.title || "")}">${esc(k)}</span>`)}
+        <h2 style="margin-top:22px">Where they came from</h2>${help("The website that sent them. “Direct” means they typed your address or tapped a saved link.")}
+        ${listBars((A.refs || []).slice(0, 5), "src", "visitors")}
+      </section>
+    </div>
+    <div class="dash-cols">
+      <section class="panel"><h2>Latest activity</h2>
+        ${(acts.data || []).length ? acts.data.map(a => `<div class="todo" style="cursor:default"><span class="ic" style="background:none">•</span><span style="min-width:0"><span>${esc(a.actor ? who(a.actor) : "Studio")} ${esc(a.summary)}</span><small>${esc(pn(a.project_id))} · ${ago(a.created_at)}</small></span></div>`).join("") : `<p class="muted">Updates from your websites show up here.</p>`}
+      </section>
+      <section class="panel"><h2>Your websites</h2>${help("Client sites you're building, and how far through launch each one is.")}
+        ${P.length ? P.map(p => { const pct = p.items_total ? Math.round(p.items_done / p.items_total * 100) : 0; return `<a class="todo" href="#/p/${p.id}"><span class="ic">${pct}%</span><span style="min-width:0;flex:1"><span class="tt">${esc(p.name)}</span><small>${STATUS[p.status] || p.status} · ${p.open_feedback} open comment${p.open_feedback === 1 ? "" : "s"}</small><span class="bar" style="margin-top:8px;display:block"><i style="width:${pct}%"></i></span></span></a>`; }).join("") : `<p class="muted">No websites yet.</p>`}
+      </section>
+    </div>`;
+  $("#newProj").onclick = () => projectDialog();
+  emailStatus().then(st => { const n = $("#gmailNote"); if (n && st && !st.unreachable && (!st.configured || st.ok === false)) n.innerHTML = `<a class="banner warn" href="#/email" style="text-decoration:none;margin:0 0 18px">✉️ ${st.configured ? "Gmail login is failing, so emails aren't sending." : "Gmail isn't connected yet, so emails wait in the queue."} Fix it in Email →</a>`; });
+}
+
+/* ================= ANALYTICS ================= */
+async function viewAnalytics(main, range) {
+  const days = [7, 30, 90].includes(+range) ? +range : 7;
+  crumbs([["Home", "#/"], ["Analytics", ""]]);
+  main.innerHTML = `<div class="page-head"><div><p class="mono muted">Your website · joeysbarmitzvah.com</p><h1>Analytics</h1></div>
+    <nav class="seg" aria-label="Date range">${[7, 30, 90].map(d => `<a href="#/analytics/${d}" ${d === days ? 'aria-current="page"' : ""}>${d} days</a>`).join("")}</nav></div><div id="anBody"></div>`;
+  const body = $("#anBody");
+  const stop = loading(body, `<div class="kpis">${Array.from({ length: 4 }, () => `<div class="sk" style="height:120px"></div>`).join("")}</div><div class="sk" style="height:300px;margin:18px 0"></div>`);
+  const { data: A, error } = await sb.rpc("analytics_summary", { days });
+  stop();
+  if (error) { body.innerHTML = `<p class="err">${esc(friendly(error))}</p>`; return; }
+  const total = (A.devices || []).reduce((a, d) => a + d.n, 0) || 1;
+  body.innerHTML = `
+    <div class="kpis k4">
+      ${kpi("#/analytics/" + days, "Visitors", fmt(A.visitors), `${pctChange(A.visitors, A.prev_visitors) || "—"} vs the ${days} days before`)}
+      ${kpi("#/analytics/" + days, "Page views", fmt(A.views), `${pctChange(A.views, A.prev_views) || "—"} vs the ${days} days before`)}
+      ${kpi("#/analytics/" + days, "Pages per visitor", A.visitors ? (A.views / A.visitors).toFixed(1) : "—", "Higher means people explore more")}
+      ${kpi("#/analytics/" + days, "On your site now", `${A.live ? '<span class="live-dot"></span>' : ""}${fmt(A.live)}`, "Active in the last 5 minutes")}
+    </div>
+    <section class="panel chart-panel"><div class="panel-h"><div><h2>Visitors per day</h2>${help("Each person counts once per day. Hover or tap a bar for the exact number.")}</div></div>
+      ${barChart(A.by_day || [], "visitors", { label: "Visitors per day", unit: "visitors" })}</section>
+    <section class="panel chart-panel"><div class="panel-h"><div><h2>Page views per day</h2>${help("Every page opened, including people looking at several pages.")}</div></div>
+      ${barChart(A.by_day || [], "views", { label: "Page views per day", unit: "views", h: 160 }).replace(/class="b"/g, 'class="b sky"')}</section>
+    <div class="dash-cols">
+      <section class="panel"><h2>Top pages</h2>${help("Which pages get the most visitors. “/” is your home page.")}
+        ${(A.pages || []).length ? `<div class="tbl2"><div class="th"><span>Page</span><span>Visitors</span><span>Views</span></div>${A.pages.map(p => `<div class="tr2"><span style="min-width:0"><b>${esc(p.path)}</b><small>${esc(p.title || "")}</small></span><span class="tnum">${fmt(p.visitors)}</span><span class="tnum muted">${fmt(p.views)}</span></div>`).join("")}</div>` : `<p class="muted">Nothing yet.</p>`}</section>
+      <section class="panel"><h2>Traffic sources</h2>${help("Where visitors clicked from. Google and Bing mean search. Instagram, Facebook and similar mean social media. “Direct” means a typed address, a saved link or a link in an app or email.")}
+        ${listBars(A.refs || [], "src", "visitors")}</section>
+    </div>
+    <div class="dash-cols three">
+      <section class="panel"><h2>Devices</h2>${help("How people browse your site. Most small-business customers are on phones.")}
+        ${(A.devices || []).map(d => `<div class="dev"><span>${d.k === "Phone" ? "📱" : d.k === "Tablet" ? "📲" : "💻"} ${esc(d.k)}</span><b class="tnum">${Math.round(d.n / total * 100)}%</b></div>`).join("") || `<p class="muted">Nothing yet.</p>`}</section>
+      <section class="panel"><h2>Browsers</h2>${listBars(A.browsers || [], "k", "n")}</section>
+      <section class="panel"><h2>Countries</h2>${help("Worked out from each visitor's time zone, not their location.")}${listBars(A.countries || [], "k", "n", k => `${flag(k)} ${esc(COUNTRY[k] || k)}`)}</section>
+    </div>
+    <p class="help" style="margin-top:18px">Counting started ${A.first_view ? new Date(A.first_view).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" }) : "today"}. Your own visits from this phone or computer aren't counted (switch that in Settings). Bots and search crawlers are filtered out.</p>`;
+}
+
+/* ================= SEO & HEALTH ================= */
+const LEVEL = { error: ["✕", "Urgent"], warn: ["!", "Should fix"], info: ["i", "Nice to have"] };
+async function viewSeo(main) {
+  crumbs([["Home", "#/"], ["SEO & health", ""]]);
+  main.innerHTML = `<div class="page-head"><div><p class="mono muted">Google, speed & site health</p><h1>SEO & health</h1></div><button class="btn primary" id="runSeo">Run a check now</button></div>
+    ${help("SEO (search engine optimisation) is how easily Google can find, understand and show your website. This page checks every page of your site each morning at about 5am, and you can run it any time.")}
+    <div id="seoProg"></div><div id="seoBody"></div>`;
+  const body = $("#seoBody");
+  const stop = loading(body, `<div class="sk" style="height:200px;margin-bottom:18px"></div>${skRows(6)}`);
+  const { data: hist, error } = await sb.from("seo_checks").select("id,score,ran_at,site,pages,psi").order("ran_at", { ascending: false }).limit(30);
+  stop();
+  if (error) { body.innerHTML = `<p class="err">${esc(friendly(error))}</p>`; return; }
+  $("#runSeo").onclick = e => runSeo(e.currentTarget);
+  if (!hist.length) { body.innerHTML = `<div class="empty">No checks yet. Tap <b>Run a check now</b>. It takes about a minute.</div>`; return; }
+  renderSeo(body, hist);
+}
+function renderSeo(body, hist) {
+  const S = hist[0], all = S.pages.flatMap(p => p.checks.map(c => ({ ...c, path: p.path })));
+  const bad = all.filter(c => !c.ok), urgent = bad.filter(c => c.level === "error"), should = bad.filter(c => c.level === "warn");
+  const psi = S.psi || {};
+  const site = S.site || {};
+  const siteRow = (ok, good, badT, fix) => `<div class="chk ${ok ? "ok" : "bad"}"><span class="chk-i">${ok ? "✓" : "✕"}</span><span><b>${ok ? good : badT}</b>${ok ? "" : `<small>${fix}</small>`}</span></div>`;
+  body.innerHTML = `
+    <div class="seo-top">
+      <section class="panel seo-score">${ring(S.score, 150, "SEO score")}<div><h2>${S.score >= 90 ? "Looking great" : S.score >= 70 ? "Good, with some fixes" : "Needs work"}</h2>
+        <p class="muted" style="margin:6px 0 10px">Checked ${ago(S.ran_at)} across ${S.pages.length} pages. ${urgent.length} urgent, ${should.length} should-fix.</p>
+        ${hist.length > 1 ? `<div class="muted" style="font-size:13px;display:flex;align-items:center;gap:10px">Score over time ${spark(hist.slice().reverse().map(h => h.score), "var(--lime)")}</div>` : ""}</div></section>
+      <section class="panel"><h2>Google PageSpeed</h2>${help("Google's own test of your home page on a phone. These scores feed into where you rank.")}
+        ${psi.performance != null ? `<div class="psi">${[["Speed", psi.performance], ["Accessibility", psi.accessibility], ["Best practices", psi.bestPractices], ["SEO", psi.seo]].map(([l, v]) => `<div>${ring(v, 84, l)}<span>${l}</span></div>`).join("")}</div>
+          <div class="vitals">${[["Largest paint", psi.lcp, "How long until the main content shows. Under 2.5 s is good."], ["First paint", psi.fcp, "When the first thing appears."], ["Layout shift", psi.cls, "How much things jump around while loading. Under 0.1 is good."], ["Blocking time", psi.tbt, "How long the page is frozen while loading."]].map(([l, v, t]) => `<div title="${t}"><small>${l}</small><b class="tnum">${esc(v || "—")}</b></div>`).join("")}</div>`
+        : `<div class="banner warn" style="margin:8px 0 0">Google didn't give scores this time: ${esc(psi.error || "no answer")}.</div>
+           <p class="help">Google's free PageSpeed test is shared by everyone, so it often runs out. To get your scores every day, make a free key: go to <a href="https://developers.google.com/speed/docs/insights/v5/get-started#APIKey" target="_blank" rel="noopener">Google's PageSpeed page</a> → <b>Get a Key</b>. Then add it in Supabase → Edge Functions → Secrets as <code>PSI_API_KEY</code>.</p>`}
+      </section>
+    </div>
+    <section class="panel"><h2>Whole site</h2>
+      ${siteRow(site.sitemap?.ok, `Sitemap found (${site.sitemap?.urls} pages listed)`, "No sitemap", "A sitemap lists your pages so Google finds all of them. Add sitemap.xml to the site.")}
+      ${siteRow(site.robots?.ok && !site.robots?.blocksAll, "robots.txt is set up", site.robots?.blocksAll ? "robots.txt blocks Google from everything" : "No robots.txt", "robots.txt tells search engines what they may look at and where your sitemap is.")}
+      ${siteRow(site.redirect?.ok, "joeysbarmitzvah.com sends people to the right address", "The address without www doesn't redirect", "Make one address send people to the other so Google sees one site.")}
+      <p class="help" style="margin-top:12px">Next step for more Google traffic: add your site to <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> (free) and submit <code>https://www.joeysbarmitzvah.com/sitemap.xml</code>. It shows which searches you appear for.</p>
+    </section>
+    ${psi.fails?.length ? `<section class="panel"><h2>Google's suggestions</h2>${help("The biggest things PageSpeed thinks would help your home page.")}${psi.fails.map(f => `<div class="chk bad"><span class="chk-i">!</span><span><b>${esc(f.title)}</b>${f.value ? `<small>${esc(f.value)}</small>` : ""}</span></div>`).join("")}</section>` : ""}
+    <section class="panel"><div class="panel-h"><div><h2>Page by page</h2>${help("Tap a page to see every check, what it found, and how to fix it.")}</div></div>
+      ${S.pages.map(p => { const f = p.checks.filter(c => !c.ok), u = f.filter(c => c.level === "error").length;
+        return `<details class="pg"><summary><span class="pg-path"><b>${esc(p.path)}</b><small>${esc(p.title || "")}</small></span><span class="pg-meta tnum">${p.status === 200 ? `${p.ms} ms · ${p.kb} KB` : "Error " + p.status}</span><span class="chip ${u ? "bad" : f.length ? "warn" : "ok"}">${u ? u + " urgent" : f.length ? f.length + " to fix" : "All good"}</span></summary>
+          ${p.checks.slice().sort((a, b) => a.ok - b.ok).map(c => `<div class="chk ${c.ok ? "ok" : c.level === "error" ? "bad" : "warn"}"><span class="chk-i">${c.ok ? "✓" : LEVEL[c.level][0]}</span><span><b>${esc(c.label)}</b>${c.value ? `<small class="val">${esc(c.value)}</small>` : ""}${!c.ok && c.fix ? `<small>${esc(c.fix)}</small>` : ""}</span>${c.ok ? "" : `<span class="lvl">${LEVEL[c.level][1]}</span>`}</div>`).join("")}
+        </details>`; }).join("")}
+    </section>
+    <section class="panel"><h2>Uptime & speed</h2>${help("How quickly each page answered on recent checks. If a page stops loading, it shows here and in Needs you.")}
+      <div class="tbl2"><div class="th"><span>Check</span><span>Pages up</span><span>Avg response</span></div>${hist.slice(0, 10).map(h => { const up = h.pages.filter(p => p.status === 200).length, avg = Math.round(h.pages.reduce((a, p) => a + p.ms, 0) / Math.max(1, h.pages.length)); return `<div class="tr2"><span>${new Date(h.ran_at).toLocaleString("en-AU", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</span><span class="tnum ${up < h.pages.length ? "err" : ""}">${up}/${h.pages.length}</span><span class="tnum muted">${avg} ms</span></div>`; }).join("")}</div>
+    </section>`;
+}
+async function runSeo(btn) {
+  btn.disabled = true; const label = btn.textContent, box = $("#seoProg"), t0 = Date.now(), EST = 60;
+  const tick = setInterval(() => {
+    const s = (Date.now() - t0) / 1000; if (s < 1) return;
+    btn.textContent = "Checking…";
+    if (s < 10) { box.innerHTML = `<div class="sk" style="height:76px;margin-bottom:18px"></div>`; return; }
+    const step = s < 15 ? "Loading each page of your site" : s < 25 ? "Checking titles, descriptions and headings" : "Waiting for Google's speed test";
+    box.innerHTML = `<div class="panel" style="margin-bottom:18px"><b>${step}…</b><div class="muted" style="font-size:14px;margin:4px 0 10px">about ${Math.max(3, Math.round(EST - s))}s left</div><div class="bar"><i style="width:${Math.min(95, s / EST * 100)}%"></i></div></div>`;
+  }, 300);
+  const { data, error } = await sb.functions.invoke("seo", { body: {} });
+  clearInterval(tick); btn.disabled = false; btn.textContent = label; box.innerHTML = "";
+  if (error || data?.error) { toast(data?.error || "The check didn't finish. Try again.", true); return; }
+  toast(`Done. Score ${data.score}/100`);
+  if (location.hash.startsWith("#/seo")) viewSeo($("#main"));
+}
+
+/* ================= ASK AI LOG ================= */
+async function viewAsk(main) {
+  crumbs([["Home", "#/"], ["Ask AI", ""]]);
+  main.innerHTML = `<div class="page-head"><div><p class="mono muted">The chat bubble on your website</p><h1>Ask AI</h1></div><a class="btn small" href="../#ask" target="_blank" rel="noopener">Try it ↗</a></div>
+    ${help("Every question visitors ask the Ask AI chat on your site. Use it to see what people want to know, then add answers to your wiki so it gets even better. Questions are kept for 30 days.")}<div id="askBody"></div>`;
+  const body = $("#askBody");
+  const stop = loading(body, `<div class="kpis k4">${Array.from({ length: 4 }, () => `<div class="sk" style="height:110px"></div>`).join("")}</div>${skRows(8)}`);
+  const { data, error } = await sb.from("ask_log").select("id,question,mode,matched,created_at").order("created_at", { ascending: false }).limit(300);
+  stop();
+  if (error) { body.innerHTML = `<p class="err">${esc(friendly(error))}</p>`; return; }
+  const wk = Date.now() - 7 * 864e5, recent = data.filter(q => new Date(q.created_at) > wk);
+  const MODE = { ai: ["AI answer", "sent"], search: ["From your wiki", "queued"], private: ["Kept private", "bad"] };
+  let filter = "all";
+  const render = () => {
+    const list = data.filter(q => filter === "all" || q.mode === filter);
+    body.innerHTML = `<div class="kpis k4">
+      ${kpi("#/ask", "Questions · 7 days", fmt(recent.length), `${fmt(data.length)} in the last 30 days`)}
+      ${kpi("#/ask", "Answered by AI", fmt(data.filter(q => q.mode === "ai").length), "Written fresh from your wiki and site")}
+      ${kpi("#/ask", "Answered from wiki", fmt(data.filter(q => q.mode === "search").length), "Straight from a wiki entry")}
+      ${kpi("#/ask", "Kept private", fmt(data.filter(q => q.mode === "private").length), "Personal questions it politely refused")}</div>
+      <div class="quick" style="margin:0 0 14px">${[["all", "All"], ["ai", "AI answers"], ["search", "From wiki"], ["private", "Kept private"]].map(([k, v]) => `<button class="btn small ${filter === k ? "primary" : "ghost"}" data-f="${k}">${v}</button>`).join("")}</div>
+      ${list.length ? `<div class="tbl">${list.map(q => `<div class="tr" style="grid-template-columns:1fr auto auto"><span style="min-width:0"><b style="font-weight:600">${esc(q.question)}</b>${q.matched ? `<div class="muted" style="font-size:13px">Used: ${esc(Array.isArray(q.matched) ? q.matched.join(", ") : String(q.matched)).slice(0, 120)}</div>` : ""}</span><span class="chip ${MODE[q.mode]?.[1] || ""}">${MODE[q.mode]?.[0] || q.mode}</span><span class="muted tnum" style="font-size:13px">${ago(q.created_at)}</span></div>`).join("")}</div>` : `<div class="empty">No questions yet.</div>`}`;
+    $$("[data-f]", body).forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
+  };
+  render();
+}
+
+/* ================= SETTINGS & APP ================= */
+let deferredInstall = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; const b = $("#installBtn"); if (b) b.hidden = false; });
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+async function viewSettings(main) {
+  crumbs([["Home", "#/"], ["Settings & app", ""]]);
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), noTrack = (() => { try { return !!localStorage.getItem("js.notrack"); } catch { return false; } })();
+  main.innerHTML = `<div class="page-head"><div><p class="mono muted">Owner</p><h1>Settings & app</h1></div></div>
+    <div class="dash-cols">
+      <section class="panel"><h2>Phone app</h2>
+        ${standalone() ? `<p>✅ You're using Studio as an app. It opens full screen from your home screen.</p>`
+          : `<p class="muted">Put Studio on your home screen and it opens like a normal app: full screen, with its own icon.</p>
+          <button class="btn primary" id="installBtn" ${deferredInstall ? "" : "hidden"}>Install Studio app</button>
+          <ol class="steps">${ios ? `<li>Open this page in <b>Safari</b> on your iPhone.</li><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>`
+            : `<li>On your phone, open <b>joeysbarmitzvah.com/studio</b> in Chrome or Safari.</li><li><b>iPhone:</b> Share → Add to Home Screen.</li><li><b>Android:</b> tap the ⋮ menu → Install app (or the Install button above).</li>`}</ol>`}
+        <div class="qr-row"><img alt="QR code to open Studio on your phone" width="132" height="132" src="https://api.qrserver.com/v1/create-qr-code/?size=264x264&margin=8&data=${encodeURIComponent("https://www.joeysbarmitzvah.com/studio/")}" loading="lazy"><p class="muted" style="margin:0">Scan with your phone's camera to open Studio there.</p></div>
+      </section>
+      <section class="panel"><h2>Your visits</h2>
+        <label class="row-switch"><button class="switch" id="ntSw" role="switch" aria-checked="${noTrack}" aria-label="Don't count my visits"></button><span><b>Don't count my own visits</b><small class="muted">On this device, so your analytics only show real visitors.</small></span></label>
+        <h2 style="margin-top:22px">Account</h2><p class="muted" style="margin:6px 0 12px">${esc(me.email)}</p>
+        <div class="quick" style="margin:0"><a class="btn small" href="#/account">Name & password</a><button class="btn small danger" id="out2">Log out</button></div>
+      </section>
+    </div>
+    <section class="panel"><h2>What runs automatically</h2>${help("Studio's robots. They run on their own, even when your computer is off.")}
+      <div class="tbl2"><div class="th"><span>Job</span><span>When (Sydney)</span><span>Status</span></div>
+        <div class="tr2"><span><b>Send emails</b><small>Sends anything waiting in the outbox and retries failures</small></span><span>Every minute</span><span id="stMail" class="muted">Checking…</span></div>
+        <div class="tr2"><span><b>The Weekly newsletter</b><small>Writes and sends to confirmed subscribers</small></span><span>Mondays ~8am</span><span id="stNl" class="muted">…</span></div>
+        <div class="tr2"><span><b>SEO & health check</b><small>Checks every page and asks Google for speed scores</small></span><span>Daily ~5am</span><span id="stSeo" class="muted">…</span></div>
+        <div class="tr2"><span><b>Weekly digest</b><small>Your automations' weekly summary emails</small></span><span>Mondays ~8am</span><span class="muted">Only if switched on</span></div>
+        <div class="tr2"><span><b>Tidy-up</b><small>Clears old Ask AI questions and visit data</small></span><span>Daily</span><span class="ok-t">On</span></div>
+      </div></section>`;
+  const ib = $("#installBtn"); if (ib) ib.onclick = async () => { deferredInstall?.prompt(); await deferredInstall?.userChoice; deferredInstall = null; ib.hidden = true; };
+  $("#ntSw").onclick = e => { const v = e.currentTarget.getAttribute("aria-checked") !== "true"; e.currentTarget.setAttribute("aria-checked", v); try { v ? localStorage.setItem("js.notrack", "1") : localStorage.removeItem("js.notrack"); } catch { } toast(v ? "Your visits won't be counted on this device" : "Your visits will be counted on this device"); };
+  $("#out2").onclick = async () => { await sb.auth.signOut(); location.hash = ""; };
+  emailStatus().then(st => { const e = $("#stMail"); if (!e) return; e.className = st && st.configured && st.ok !== false ? "ok-t" : "err"; e.textContent = !st || st.unreachable ? "Couldn't check" : !st.configured ? "Gmail not connected" : st.ok === false ? "Gmail login failing" : "Working"; });
+  const [{ data: nl }, { data: seo }] = await Promise.all([sb.from("newsletter_settings").select("enabled").maybeSingle(), sb.from("seo_checks").select("ran_at").order("ran_at", { ascending: false }).limit(1).maybeSingle()]);
+  if ($("#stNl")) { $("#stNl").className = nl?.enabled === false ? "muted" : "ok-t"; $("#stNl").textContent = nl?.enabled === false ? "Paused" : "On"; }
+  if ($("#stSeo")) { $("#stSeo").className = seo ? "ok-t" : "muted"; $("#stSeo").textContent = seo ? "Last ran " + ago(seo.ran_at) : "Not run yet"; }
+}
+
+/* ---------- service worker (installable app) ---------- */
+if ("serviceWorker" in navigator && location.protocol === "https:") window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
 </script>
 </body>
 </html>
