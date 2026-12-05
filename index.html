@@ -969,7 +969,7 @@ html.intro .ask-fab{opacity:0;pointer-events:none}
   <div class="bt-ui">
     <div class="bt-top mono"><span>Joey Summers</span><span class="hide-sm">Websites, apps &amp; odd little machines</span><span>Sydney, AU</span></div>
     <div class="bt-words"><span>Websites</span><span>Web apps</span><span>Mac apps</span><span>3D &amp; motion</span><span>Odd machines</span></div>
-    <div class="bt-bottom"><div class="bt-num"><span id="bootNum">0</span><small>%</small></div><button class="boot-skip" id="bootSkip" type="button">Skip intro →</button></div>
+    <div class="bt-bottom"><div class="bt-num"><span id="bootNum">0</span><small>%</small><span id="bootPad" aria-hidden="true">  </span></div><button class="boot-skip" id="bootSkip" type="button">Skip intro →</button></div>
     <div class="bt-line"><i id="bootBar"></i></div>
   </div>
 </div>
@@ -1441,7 +1441,11 @@ html.intro .ask-fab{opacity:0;pointer-events:none}
   <div class="wrap fm-bottom mono"><span>© 2026 Joey Summers · Sydney</span><span>Built from scratch, no templates</span><a href="#top" data-scr style="color:inherit;text-decoration:none">Back to top ↑</a></div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script>
+/* 3D library loads after the page is ready, so it never slows the first paint */
+(function(){function go(){if(window.THREE||document.getElementById("threeJs"))return;var s=document.createElement("script");s.id="threeJs";s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";s.onload=function(){dispatchEvent(new Event("three:ready"))};document.head.appendChild(s)}
+if(document.readyState==="complete")go();else addEventListener("load",function(){setTimeout(go,0)})})();
+</script>
 <script>
 (function(){
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1804,13 +1808,13 @@ if(!below($("#board")))flipped=true;
   if(!root.classList.contains("intro")){window.__heroAt=0;return}
   try{sessionStorage.setItem("joeyBooted","1")}catch(e){}
   boot.hidden=false;
-  const num=$("#bootNum"),bar=$("#bootBar"),words=$$(".bt-words span");
+  const num=$("#bootNum"),bootPad=$("#bootPad"),bar=$("#bootBar"),words=$$(".bt-words span");
   // jumps like a real loader, not a smooth count
   const steps=[[0,0],[160,5],[330,12],[470,19],[640,27],[760,34],[900,41],[1120,58],[1230,66],[1380,73],[1560,86],[1700,94],[1880,100]];
   let done=false,wi=-1;window.__heroAt=performance.now()+1e9;
   function showWord(i){if(i===wi||i>=words.length)return;words.forEach((w,k)=>{w.classList.toggle("on",k===i);w.classList.toggle("gone",k<i)});wi=i}
-  steps.forEach(([t,v])=>setTimeout(()=>{if(done)return;num.textContent=v;bar.style.transform=`scaleX(${v/100})`;showWord(Math.min(words.length-1,Math.floor(v/100*words.length)))},t));
-  function end(){if(done)return;done=true;num.textContent=100;bar.style.transform="scaleX(1)";
+  steps.forEach(([t,v])=>setTimeout(()=>{if(done)return;num.textContent=v;bootPad.textContent="\u2007".repeat(3-String(v).length);bar.style.transform=`scaleX(${v/100})`;showWord(Math.min(words.length-1,Math.floor(v/100*words.length)))},t));
+  function end(){if(done)return;done=true;num.textContent=100;bootPad.textContent="";bar.style.transform="scaleX(1)";
     boot.classList.add("out");window.__heroAt=performance.now()+380;
     setTimeout(()=>{root.classList.remove("intro");dispatchEvent(new Event("introdone"))},320);
     setTimeout(()=>boot.hidden=true,1500)}
@@ -1958,7 +1962,8 @@ function egg(t){const el=$("#eggToast");el.textContent=t;el.classList.add("show"
     requestAnimationFrame(frame);
   }
   function tryBoot(n){if(window.THREE)boot();else if(n>0)setTimeout(()=>tryBoot(n-1),100);else fallback()}
-  if(document.readyState==="complete")tryBoot(30);else addEventListener("load",()=>tryBoot(30));
+  addEventListener("three:ready",()=>{if(!started)boot()});
+  if(document.readyState==="complete")tryBoot(80);else addEventListener("load",()=>tryBoot(80));
 })();
 
 /* ---------- scroll loop ---------- */
@@ -2291,7 +2296,8 @@ window.joeyAsk=open;
 </script>
 <script>
 /* ===== 3D objects for each project (one shared renderer feeds every view) ===== */
-addEventListener("load",function(){
+(function(start){let ran=false;const go=()=>{if(ran||!window.THREE)return;ran=true;start()};
+  if(window.THREE)addEventListener("load",go);addEventListener("three:ready",go);if(document.readyState==="complete")go()})(function(){
   const THREE=window.THREE;if(!THREE)return;
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:false})}catch(e){return}
