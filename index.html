@@ -968,6 +968,33 @@ html.intro .ask-fab{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.nl-days li,.nl-go{transition:none}}
 .pc-live{position:absolute;right:16px;top:16px;z-index:3;border:0;border-radius:99px;padding:11px 18px;background:var(--sun,#FFD23E);color:#14151B;font:700 14px/1 var(--body,system-ui);box-shadow:0 8px 24px rgb(0 0 0 / .35);cursor:pointer}
 .pc-live[hidden]{display:none}
+
+/* ===== Editorial wipe (layered panels, letters rise) ===== */
+#wipe{clip-path:none!important;background:none;transition:none!important;overflow:hidden;visibility:hidden}
+#wipe.in{visibility:visible}
+#wipe .wp{position:absolute;inset:0;transform:translateY(101%);transition:transform .55s cubic-bezier(.76,0,.24,1)}
+#wipe .wp1{background:var(--ink)}#wipe .wp2{background:var(--wc,var(--cobalt));transition-delay:.07s}#wipe .wp3{background:var(--sun);transition-delay:.14s}
+#wipe.in .wp{transform:translateY(0)}
+#wipe.in.out .wp{transform:translateY(-101%);transition-duration:.6s}
+#wipe.in.out .wp3{transition-delay:0s}#wipe.in.out .wp2{transition-delay:.06s}#wipe.in.out .wp1{transition-delay:.12s}
+#wipe span{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;overflow:hidden;line-height:.95}
+#wipe span em{font-style:normal;display:inline-block;transform:translateY(110%) rotate(6deg);transition:transform .5s cubic-bezier(.2,.9,.2,1);transition-delay:calc(.28s + var(--d)*28ms)}
+#wipe.in span em{transform:none}
+#wipe.in.out span em{transform:translateY(-110%) rotate(-4deg);transition-delay:calc(var(--d)*14ms);transition-duration:.35s}
+#wipe .wp-n{position:absolute;z-index:2;left:clamp(18px,4vw,48px);bottom:clamp(18px,4vw,40px);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .3s .35s}
+#wipe.in .wp-n{opacity:.7}#wipe.in.out .wp-n{opacity:0;transition-delay:0s}
+
+/* ===== Liquid cursor reveal on the hero (our take on reactive blob overlays) ===== */
+.goo{position:absolute;inset:0;pointer-events:none;z-index:5;mix-blend-mode:difference;filter:url(#gooF);opacity:0;transition:opacity .4s}
+.goo.on{opacity:1}
+.goo i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:#fff;will-change:transform}
+.hero{isolation:isolate}
+
+/* ===== Project trail in the closer ===== */
+.trail{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.closer .wrap{z-index:1}
+.trail img{position:absolute;left:0;top:0;width:clamp(140px,14vw,210px);aspect-ratio:1116/768;object-fit:cover;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){#wipe .wp,#wipe span em{transition:none!important}.goo,.trail{display:none}}
 </style>
 
 <div id="boot" aria-hidden="true" hidden>
@@ -988,7 +1015,7 @@ html.intro .ask-fab{opacity:0;pointer-events:none}
 </div>
 <div id="eggToast" role="status"></div>
 <div id="prog" aria-hidden="true"></div>
-<div id="wipe" aria-hidden="true"><span id="wipeTxt">Joey</span></div>
+<div id="wipe" aria-hidden="true"><i class="wp wp1"></i><i class="wp wp2"></i><i class="wp wp3"></i><b class="wp-n mono" id="wipeNum">01</b><span id="wipeTxt">Joey</span></div>
 <div id="cur" aria-hidden="true"><b></b></div>
 
 <header class="top" id="hdr">
@@ -1761,9 +1788,12 @@ document.addEventListener("click",e=>{
   const go=()=>{const y=id==="#top"?0:t.getBoundingClientRect().top+scrollY-60;window.__lenis?window.__lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)};
   if(RM){go();return}
   const label={"#lifedash":"Life Dashboard","#work":"The work","#apps":"Boarding","#hire":"Let's build","#contact":"Say hi","#journey":"The route","#about":"Hi, I'm Joey","#top":"Joey","#capabilities":"What I make"}[id]||"Joey";
-  wipeTxt.textContent=label;
+  const order=["#top","#work","#capabilities","#lifedash","#apps","#journey","#about","#hire","#contact"],col={"#work":"var(--cobalt)","#lifedash":"var(--lime)","#apps":"var(--sky)","#hire":"var(--pink)","#contact":"var(--coral)","#journey":"var(--sky)","#about":"var(--pink)","#capabilities":"var(--lime)"}[id]||"var(--cobalt)";
+  wipe.style.setProperty("--wc",col);
+  $("#wipeNum").textContent=String(Math.max(1,order.indexOf(id)+1)).padStart(2,"0")+" / "+label;
+  wipeTxt.innerHTML=[...label].map((c,i)=>`<em style="--d:${i}">${c===" "?"&nbsp;":c.replace(/[<>&]/g,"")}</em>`).join("");
   wipe.className="in";
-  setTimeout(()=>{go();wipe.className="out";setTimeout(()=>wipe.className="",600)},520);
+  setTimeout(()=>{go();wipe.className="in out";setTimeout(()=>wipe.className="",900)},720);
 });
 
 /* ---------- googly eyes ---------- */
@@ -2503,6 +2533,53 @@ window.joeyProject=open;
     setTimeout(()=>{window.__pcardReattach&&window.__pcardReattach();const r=document.getElementById("reel3d");if(r)delete r.dataset.still},60)});
   addEventListener("DOMContentLoaded",()=>{const st=document.querySelector(".pc-stage");if(!st)return;const b=document.createElement("button");b.type="button";b.id="pcLive";b.className="pc-live";b.textContent="View in 3D ↻";b.hidden=true;b.onclick=e=>{e.stopPropagation();goLive(b)};st.appendChild(b);
     const reel=document.getElementById("reelFrame");if(reel)reel.addEventListener("click",()=>goLive(null),{once:true,passive:true})});
+})();
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="gooF"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>
+<script>
+/* A. Hero: a gooey blob chases the mouse and inverts whatever it passes over */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  const hero=document.querySelector(".hero");if(!hero)return;
+  const g=document.createElement("div");g.className="goo";g.setAttribute("aria-hidden","true");
+  const N=9,dots=[];for(let i=0;i<N;i++){const d=document.createElement("i");d.style.setProperty("--s",Math.round(150-i*11)+"px");g.appendChild(d);dots.push({el:d,x:0,y:0})}
+  hero.appendChild(g);
+  let tx=0,ty=0,inside=false,raf=0,idle=0;
+  hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;
+    if(!inside){inside=true;dots.forEach(d=>{d.x=tx;d.y=ty});g.classList.add("on")}idle=0;if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+  hero.addEventListener("pointerleave",()=>{inside=false;g.classList.remove("on")});
+  function tick(t){
+    let x=tx,y=ty;
+    dots.forEach((d,i)=>{const k=i?.32:.38;d.x+=(x-d.x)*k;d.y+=(y-d.y)*k;
+      const wob=Math.sin(t/260+i)*4;d.el.style.transform=`translate(${d.x+wob}px,${d.y-wob}px)`;x=d.x;y=d.y});
+    const settled=Math.hypot(dots[N-1].x-tx,dots[N-1].y-ty)<.5;idle=settled?idle+1:0;
+    raf=(inside||!settled)&&idle<240?requestAnimationFrame(tick):0;
+  }
+})();
+
+/* C. Closer: moving fast leaves a trail of the project pictures */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  const sec=document.getElementById("closer");if(!sec)return;
+  const keys=["ld","keystone","flights","aerofare","omf","rigged"],pics=keys.map(k=>{const i=new Image();i.src="/newsletter/img/p-"+k+".jpg";i.alt="";return i});
+  const box=document.createElement("div");box.className="trail";box.setAttribute("aria-hidden","true");sec.prepend(box);
+  let lx=null,ly=null,n=0,live=0;
+  sec.addEventListener("pointermove",e=>{
+    const r=sec.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(lx===null){lx=x;ly=y;return}
+    if(Math.hypot(x-lx,y-ly)<90||live>10)return;
+    const dx=x-lx,dy=y-ly;lx=x;ly=y;live++;
+    const im=pics[n++%pics.length].cloneNode();box.appendChild(im);
+    const rot=(Math.random()*16-8).toFixed(1),w=im.offsetWidth||180,h=w*768/1116;
+    const a=im.animate([
+      {transform:`translate(${x-w/2}px,${y-h/2}px) rotate(${rot}deg) scale(.4)`,opacity:0},
+      {transform:`translate(${x-w/2}px,${y-h/2}px) rotate(${rot}deg) scale(1)`,opacity:1,offset:.18},
+      {transform:`translate(${x-w/2+dx*.6}px,${y-h/2+dy*.6+40}px) rotate(${rot*2}deg) scale(.85)`,opacity:1,offset:.7},
+      {transform:`translate(${x-w/2+dx*.9}px,${y-h/2+dy*.9+140}px) rotate(${rot*3}deg) scale(.6)`,opacity:0}],{duration:1100,easing:"cubic-bezier(.2,.7,.3,1)"});
+    a.onfinish=()=>{im.remove();live--};
+  },{passive:true});
+  sec.addEventListener("pointerleave",()=>{lx=null});
 })();
 </script>
 </body>
