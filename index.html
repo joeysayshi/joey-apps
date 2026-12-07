@@ -1110,6 +1110,11 @@ html.dz-open{overflow:hidden}
 .lay-poster .s-hero{grid-template-columns:1fr;background:var(--ac);color:var(--aci)}.lay-poster .s-hero h3{font-size:clamp(44px,7vw,110px)}.lay-poster .s-art{display:none}.lay-poster .s-btns em{background:var(--ink);color:var(--bg)}.lay-poster .s-tag{background:color-mix(in srgb,var(--aci) 15%,transparent)}
 @media (max-width:640px){.s-hero{grid-template-columns:1fr}.s-art{max-height:180px;width:180px}.s-svc>div{grid-template-columns:1fr}.s-nav span{display:none}}
 @media (prefers-reduced-motion:reduce){#dzFull{transition:none}.dz-site .s-l{opacity:1;transform:none}.dz-stack i,.s-art *,.dz::before{animation:none}}
+.dz-import{margin-top:18px;padding:14px 16px;border:2px dashed #3A3D49;border-radius:16px;display:grid;gap:8px}
+.dz-import label{font-size:14px;color:#C7C9D1}.dz-import b{color:var(--paper)}
+.dz-import input{border:0;background:#1E2029;color:var(--paper);border-radius:10px;padding:12px 14px;font:500 16px var(--body);outline:2px solid transparent}.dz-import input:focus{outline-color:var(--sun)}
+.dz-extra{display:block;margin-top:22px}.dz-extra textarea{width:100%;border:2px solid #3A3D49;background:#1E2029;color:var(--paper);border-radius:14px;padding:12px 16px;font:500 16px var(--body);outline:none;resize:vertical}.dz-extra textarea:focus{border-color:var(--sun)}
+.dz-src{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin:0 0 10px}
 </style>
 
 <div id="boot" aria-hidden="true" hidden>
@@ -1491,7 +1496,7 @@ html.dz-open{overflow:hidden}
   <div class="wrap dz-wrap">
     <div><p class="mono kick">New · try it now</p><h2 id="dzTitle">Design my<br>business in<br><em>10 seconds.</em></h2><p class="lede">Type your business name and watch a homepage concept build itself, made for you by AI in my style. Like it? I'll build the real one.</p></div>
     <div><form class="dz-mini" id="dzMini" novalidate><label class="sr-only" for="dzName">Your business name</label><input id="dzName" maxlength="60" autocomplete="organization" placeholder="Your business name"><button type="submit" id="dzOpen">Design it ✦</button></form>
-    <p class="dz-try mono">Free · takes about 10 seconds · no sign-up</p></div>
+    <p class="dz-try mono">Free · about 10 seconds · already online? Import your current website</p></div>
   </div>
 </section>
 
@@ -2712,8 +2717,8 @@ window.joeyProject=open;
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const btn=document.getElementById("wreckBtn");if(!btn)return;
   let busy=false,state=null;
-  const SEL="header .logo, header .navl, header .btn, .top .btn, h1, h2, h3, .kick, .lede, .btn, .fw-row, .chip, .closer .w, .h3-stage, .cap, .stat, .tag, .eyebrow, .mono, footer a, figure, img, .card, li";
-  const SKIP="#wreckBtn, #wreckLayer, #wreckLayer *, .goo, .goo *, #cur, #cur *, #wipe, #wipe *, #askPanel, #askPanel *, #pcard, #pcard *, .trail, .trail *, script, style, #boot, #boot *";
+  const SEL="header .logo, header .navl, header .btn, .top .btn, h1, h2, h3, .kick, .lede, .btn, .chip, p, .fw-row > *, .closer .w, .h3-stage, .cap, .stat, .tag, .eyebrow, .mono, footer a, figure, img, .card, li";
+  const SKIP=".h3-stage, .h3-stage *, #wreckBtn, #wreckLayer, #wreckLayer *, .goo, .goo *, #cur, #cur *, #wipe, #wipe *, #askPanel, #askPanel *, #pcard, #pcard *, .trail, .trail *, script, style, #boot, #boot *";
   function pick(){
     const vw=innerWidth,vh=innerHeight,out=[];
     for(const el of document.querySelectorAll(SEL)){
@@ -2760,12 +2765,12 @@ window.joeyProject=open;
     Composite.add(engine.world,[Bodies.rectangle(vw/2,vh+T/2,vw*3,T,{isStatic:true}),Bodies.rectangle(-T/2,vh/2,T,vh*4,{isStatic:true}),Bodies.rectangle(vw+T/2,vh/2,T,vh*4,{isStatic:true}),Bodies.rectangle(vw/2,-vh*1.5,vw*3,T,{isStatic:true})]);
     const pieces=els.map(el=>{const r=el.getBoundingClientRect(),c=snapshot(el,r);layer.appendChild(c);
       const cx=r.left+r.width/2,cy=r.top+r.height/2;
-      const body=Bodies.rectangle(cx,cy,r.width,r.height,{chamfer:{radius:Math.min(14,r.width/4,r.height/4)},restitution:.35,friction:.5,frictionAir:.012,density:.0012,isStatic:true});
-      Composite.add(engine.world,body);el.style.visibility="hidden";return{el,c,body,cx,cy}});
+      const body=Bodies.rectangle(cx,cy,r.width,r.height,{chamfer:{radius:Math.min(14,r.width/4,r.height/4)},restitution:.35,friction:.5,frictionAir:.012,density:.0012});
+      el.style.visibility="hidden";return{el,c,body,cx,cy}});
     document.getElementById("wkN").textContent=pieces.length;
     // crumble: pieces nearest the click let go first and get knocked away from it
     pieces.map(p=>({p,d:Math.hypot(p.cx-ox,p.cy-oy)})).sort((a,b)=>a.d-b.d).forEach(({p,d},i)=>setTimeout(()=>{
-      Body.setStatic(p.body,false);const a=Math.atan2(p.cy-oy,p.cx-ox),f=Math.max(2,14-d/90);
+      if(!state)return;Composite.add(engine.world,p.body);const a=Math.atan2(p.cy-oy,p.cx-ox),f=Math.max(2,14-d/90);
       Body.setVelocity(p.body,{x:Math.cos(a)*f+(Math.random()-.5)*3,y:Math.sin(a)*f-4-Math.random()*4});Body.setAngularVelocity(p.body,(Math.random()-.5)*.25)},RM?0:i*22));
     const mouse=Mouse.create(layer);mouse.pixelRatio=1;
     const mc=MouseConstraint.create(engine,{mouse,constraint:{stiffness:.18,damping:.08,render:{visible:false}}});Composite.add(engine.world,mc);
@@ -2825,10 +2830,12 @@ window.joeyProject=open;
     <div class="dz-form">
       <p class="mono dz-kick">Step 1 of 2 · tell me about it</p>
       <label class="dz-big"><span class="sr-only">Business name</span><input id="dzBiz" maxlength="60" autocomplete="organization" placeholder="Your business name"></label>
+      <div class="dz-import"><label for="dzLink"><b>🔗 Already online?</b> <span id="dzLinkHint">Paste your current website and I'll use your real services and colours.</span></label><input id="dzLink" inputmode="url" autocomplete="url" maxlength="300" placeholder="yourbusiness.com.au"></div>
       <p class="dz-q">What kind of business?</p>
       <div class="dz-chips" id="dzKinds">${KINDS.map(k=>`<button type="button" class="dz-chip" data-k="${esc(k)}">${esc(k)}</button>`).join("")}</div>
       <p class="dz-q">What vibe?</p>
       <div class="dz-chips" id="dzVibes">${VIBES.map(([v,c])=>`<button type="button" class="dz-chip vibe" data-v="${esc(v)}" style="--vc:${c}">${esc(v)}</button>`).join("")}</div>
+      <label class="dz-sub dz-extra"><span>Anything else? Paste your Instagram bio, or tell me what makes you different (optional)</span><textarea id="dzExtra" maxlength="500" rows="2" placeholder="e.g. Family-run since day one, famous for our banana bread"></textarea></label>
       <div class="dz-row"><label class="dz-sub"><span>Suburb (optional)</span><input id="dzSuburb" maxlength="40" placeholder="e.g. Bondi"></label>
       <input type="text" name="website" id="dzHp" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
       <button type="button" class="dz-go" id="dzGo">Design it ✦</button></div>
@@ -2842,6 +2849,7 @@ window.joeyProject=open;
       <aside class="dz-side">
         <p class="mono dz-kick">Step 2 of 2 · your concept</p>
         <h2 class="dz-h">Like it? Let's make it real.</h2>
+        <p class="dz-src mono" id="dzSrc" hidden></p>
         <p class="dz-note">This is a concept I made with AI in a few seconds. The real website is designed and built by me from scratch, with your photos, your words and online bookings if you want them.</p>
         <div class="dz-acts"><button type="button" class="dz-go" id="dzReal">Make it real →</button><button type="button" class="dz-ghost" id="dzShuffle">↻ Try another vibe</button><button type="button" class="dz-ghost" id="dzEdit">✎ Change details</button></div>
         <form class="dz-real" id="dzRealForm" hidden novalidate>
@@ -2862,6 +2870,7 @@ window.joeyProject=open;
     fs.hidden=false;document.documentElement.classList.add("dz-open");window.__lenis&&window.__lenis.stop();
     requestAnimationFrame(()=>fs.classList.add("on"));
     $("#dzBiz").value=mini.value||st.business;showStep(1);
+    if(st.maps===undefined){st.maps=false;fetch(FN+"design",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"caps"})}).then(r=>r.json()).then(j=>{st.maps=!!j.maps;if(st.maps){$("#dzLink").placeholder="yourbusiness.com.au or a Google Maps link";$("#dzLinkHint").textContent="Paste your website or Google Maps link and I'll use your real details."}}).catch(()=>{})}
     setTimeout(()=>{const b=$("#dzBiz");b.focus({preventScroll:true});b.setSelectionRange(b.value.length,b.value.length)},420);
   }
   function close(){fs.classList.remove("on");setTimeout(()=>{fs.hidden=true;document.documentElement.classList.remove("dz-open");window.__lenis&&window.__lenis.start();st.lastFocus&&st.lastFocus.focus&&st.lastFocus.focus({preventScroll:true})},500)}
@@ -2875,7 +2884,7 @@ window.joeyProject=open;
     if(e.key==="Tab"){const f=[...fs.querySelectorAll("button,input,a[href]")].filter(x=>x.offsetParent&&!x.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];
       if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
   const pickOne=(box,attr,val)=>box.querySelectorAll(".dz-chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===val));
-  $("#dzKinds").onclick=e=>{const b=e.target.closest(".dz-chip");if(!b)return;st.kind=b.dataset.k;pickOne($("#dzKinds"),"k",st.kind)};
+  $("#dzKinds").onclick=e=>{const b=e.target.closest(".dz-chip");if(!b)return;$("#dzErr").textContent="";st.kind=b.dataset.k;pickOne($("#dzKinds"),"k",st.kind)};
   $("#dzVibes").onclick=e=>{const b=e.target.closest(".dz-chip");if(!b)return;st.vibe=b.dataset.v;pickOne($("#dzVibes"),"v",st.vibe)};
   pickOne($("#dzVibes"),"v",st.vibe);
   $("#dzBiz").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go()}});
@@ -2885,25 +2894,26 @@ window.joeyProject=open;
 
   async function go(){
     const err=$("#dzErr");err.textContent="";
-    st.business=$("#dzBiz").value.trim();st.suburb=$("#dzSuburb").value.trim();
-    if(st.business.length<2){err.textContent="Type your business name first.";$("#dzBiz").focus();return}
-    if(!st.kind){err.textContent="Pick what kind of business it is.";$("#dzKinds .dz-chip").focus();return}
+    st.business=$("#dzBiz").value.trim();st.suburb=$("#dzSuburb").value.trim();st.link=$("#dzLink").value.trim();st.extra=$("#dzExtra").value.trim();
+    if(st.business.length<2&&!st.link){err.textContent="Type your business name, or paste your website link.";$("#dzBiz").focus();return}
+    if(!st.kind&&!st.link){err.textContent="Pick what kind of business it is.";$("#dzKinds .dz-chip").focus();return}
     mini.value=st.business;showStep(2);$("#dzResult").hidden=true;$("#dzBuilding").hidden=false;$("#dzRealForm").hidden=true;
-    const lines=["Picking your colours…","Writing your headline…","Choosing fonts…","Laying out the page…","Adding the finishing touches…"];let li=0;
+    const lines=(st.link?["Reading your current site…","Picking out your services…"]:[]).concat(["Picking your colours…","Writing your headline…","Choosing fonts…","Laying out the page…","Adding the finishing touches…"]);
     const t0=Date.now(),EST=12;
     const tick=setInterval(()=>{const s=(Date.now()-t0)/1000;$("#dzStatus").textContent=lines[Math.min(lines.length-1,Math.floor(s/2))];
       if(s>10){$("#dzProg").hidden=false;$("#dzProg i").style.width=Math.min(96,s/EST*80+10)+"%";$("#dzStatus").textContent="Almost there · about "+Math.max(2,Math.round(EST+4-s))+"s left"}},400);
     try{
-      const r=await fetch(FN+"design",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({business:st.business,kind:st.kind,vibe:st.vibe,suburb:st.suburb,website:$("#dzHp").value})});
+      const r=await fetch(FN+"design",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({business:st.business,kind:st.kind,vibe:st.vibe,suburb:st.suburb,link:st.link,extra:st.extra,website:$("#dzHp").value})});
       const j=await r.json();clearInterval(tick);$("#dzProg").hidden=true;
       if(!r.ok||!j.design)throw new Error(j.error||"Something went wrong. Try again?");
-      st.design=j.design;st.id=j.id;render(j.design);
+      st.design=j.design;st.id=j.id;if(!st.business){st.business=j.design.business;$("#dzBiz").value=j.design.business}
+      if(!st.kind&&j.design.kind){st.kind=j.design.kind;pickOne($("#dzKinds"),"k",st.kind)}render(j.design);
     }catch(e){clearInterval(tick);showStep(1);err.textContent=e.message||"Couldn't reach the design machine. Check your connection and try again."}
   }
 
   function render(d){
     const p=d.palette,f=FONT[d.font]||FONT.condensed,up=d.font==="condensed";
-    $("#dzTab").textContent=d.business;
+    $("#dzTab").textContent=d.business;const src=$("#dzSrc");src.hidden=!d.source;src.textContent=d.source?"✓ Built from your info on "+d.source:"";
     const site=$("#dzSite");
     site.style.cssText=`--bg:${p.bg};--ink:${p.ink};--ac:${p.accent};--aci:${p.accentInk};--soft:${p.soft};--hf:${f};--tt:${up?"uppercase":"none"}`;
     site.className="dz-site lay-"+d.layout;
@@ -2928,7 +2938,7 @@ window.joeyProject=open;
     if(!name){msg.textContent="Add your name.";f.elements.fullname.focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="That email doesn't look right.";f.elements.email.focus();return}
     const d=st.design;btn.disabled=true;const slow=setTimeout(()=>btn.textContent="Sending…",1000);
-    const message=`I made a concept on your site with "Design my business" and I'd like the real thing.\n\nBusiness: ${d.business}${d.suburb?` (${d.suburb})`:""}\nType: ${d.kind} · Vibe: ${d.vibe}\nHeadline: ${d.headline}\nColours: ${d.palette.bg} / ${d.palette.ink} / ${d.palette.accent}\nServices: ${d.services.map(s=>s.name).join(", ")}${st.id?`\n(Design #${st.id})`:""}`;
+    const message=`I made a concept on your site with "Design my business" and I'd like the real thing.\n\nBusiness: ${d.business}${d.suburb?` (${d.suburb})`:""}${st.link?`\nCurrent site: ${st.link}`:""}\nType: ${d.kind} · Vibe: ${d.vibe}\nHeadline: ${d.headline}\nColours: ${d.palette.bg} / ${d.palette.ink} / ${d.palette.accent}\nServices: ${d.services.map(s=>s.name).join(", ")}${st.id?`\n(Design #${st.id})`:""}`;
     try{const r=await fetch(FN+"contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,kind:"A new website",message,website:f.elements.website.value})});
       const j=await r.json();clearTimeout(slow);if(!r.ok)throw new Error(j.error||"Couldn't send it.");
       f.innerHTML=`<p class="dz-sent">🎉 Sent! I'll get back to you within 2 to 3 business days${j.confirmed?`, and a confirmation is on its way to ${esc(email)}`:""}.</p>`;
