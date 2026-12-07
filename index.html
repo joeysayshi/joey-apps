@@ -995,6 +995,121 @@ html.intro .ask-fab{opacity:0;pointer-events:none}
 .closer .wrap{z-index:1}
 .trail img{position:absolute;left:0;top:0;width:clamp(140px,14vw,210px);aspect-ratio:1116/768;object-fit:cover;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){#wipe .wp,#wipe span em{transition:none!important}.goo,.trail{display:none}}
+/* ===== Wreck my website ===== */
+.wreck-btn{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;padding:11px 16px 11px 12px;border:2px solid var(--ink);border-radius:99px;background:var(--paper);color:var(--ink);font:700 14px/1 var(--body);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,1.4,.4,1),box-shadow .2s}
+.wreck-btn.on{transform:none}.wreck-btn:hover{transform:translateY(-2px) rotate(-2deg);box-shadow:6px 6px 0 var(--ink)}.wreck-btn:active{transform:scale(.96)}
+.wreck-btn b{font-size:18px;display:inline-block}.wreck-btn:hover b{animation:shake .4s infinite}
+.wreck-btn.loading span::after{content:"…"}
+@keyframes shake{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+html.wrecked{overflow:hidden}html.wrecked .wreck-btn{opacity:0;pointer-events:none}
+#wreckLayer{position:fixed;inset:0;z-index:95;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#wreckLayer:active{cursor:grabbing}
+.wk-bar{position:absolute;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;border-radius:99px;background:var(--ink);color:var(--paper);box-shadow:0 10px 30px rgb(0 0 0 / .3);animation:wkin .5s .3s cubic-bezier(.2,1.4,.4,1) both;white-space:nowrap}
+.wk-bar .mono{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#C7C9D1}.wk-bar b{color:var(--sun)}
+.wk-bar button{border:0;border-radius:99px;padding:12px 18px;background:var(--sun);color:var(--ink);font:800 15px/1 var(--body);cursor:pointer}
+#wreckLayer.rebuilding .wk-bar{opacity:0;transition:opacity .3s}
+@keyframes wkin{from{transform:translate(-50%,-140%)}}
+@media (max-width:560px){.wreck-btn{left:12px;bottom:12px;padding:10px 12px}.wreck-btn span{display:none}.wk-bar .mono{display:none}}
+
+/* ===== Design my business: the section ===== */
+.dz{background:var(--ink);color:var(--paper);padding-block:clamp(70px,9vw,130px);position:relative;overflow:hidden}
+.dz::before{content:"";position:absolute;inset:-30%;background:radial-gradient(40% 50% at 15% 30%,rgb(61 90 254 / .35),transparent 70%),radial-gradient(35% 45% at 85% 70%,rgb(255 138 216 / .28),transparent 70%);animation:dzbg 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes dzbg{to{transform:translate(4%,-3%) rotate(6deg)}}
+.dz-wrap{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,80px);align-items:end}
+.dz h2{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(46px,6.6vw,112px);line-height:.86;margin:10px 0 18px}
+.dz h2 em{font-style:normal;color:var(--sun)}
+.dz .lede{color:#C7C9D1;max-width:44ch;margin:0}
+.dz .kick{color:var(--sun)}
+.dz-mini{display:flex;gap:10px;background:#1E2029;border:2px solid #2E313C;border-radius:22px;padding:10px;transition:border-color .2s,transform .3s}
+.dz-mini:hover{border-color:var(--sun);transform:translateY(-3px)}
+.dz-mini input{flex:1;min-width:0;border:0;background:transparent;color:var(--paper);font:600 clamp(18px,2vw,24px) var(--body);padding:12px 14px;outline:none}
+.dz-mini button{border:0;border-radius:14px;background:var(--sun);color:var(--ink);font:800 16px/1 var(--body);padding:0 22px;cursor:pointer;white-space:nowrap}
+.dz-try{margin:12px 2px 0;font-size:13px;color:#8C8F9A}
+@media (max-width:820px){.dz-wrap{grid-template-columns:1fr}.dz-mini{flex-direction:column}.dz-mini button{padding:16px}}
+
+/* ===== Design my business: full screen ===== */
+html.dz-open{overflow:hidden}
+#dzFull{position:fixed;inset:0;z-index:96;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;clip-path:circle(0 at var(--ox,50%) var(--oy,50%));transition:clip-path .6s cubic-bezier(.7,0,.2,1);overflow:hidden}
+#dzFull.on{clip-path:circle(150vmax at var(--ox,50%) var(--oy,50%))}
+#dzFull[hidden]{display:none}
+.dz-top{display:flex;justify-content:space-between;align-items:center;padding:max(16px,env(safe-area-inset-top)) clamp(16px,3vw,32px) 12px;flex:none}
+.dz-brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C7C9D1}.dz-brand b{color:var(--sun)}
+.dz-x{width:46px;height:46px;border-radius:50%;border:2px solid #3A3D49;background:none;color:var(--paper);font-size:18px;cursor:pointer;transition:transform .3s,border-color .2s}.dz-x:hover{transform:rotate(90deg);border-color:var(--paper)}
+.dz-step{flex:1;min-height:0;overflow:auto;padding:0 clamp(16px,3vw,32px) 28px}
+.dz-form{max-width:900px;margin:clamp(10px,4vh,60px) auto 0}
+#dzFull.on .dz-form>*{animation:dzup .6s cubic-bezier(.2,.9,.2,1) both}
+#dzFull.on .dz-form>*:nth-child(2){animation-delay:.08s}#dzFull.on .dz-form>*:nth-child(3){animation-delay:.14s}#dzFull.on .dz-form>*:nth-child(4){animation-delay:.18s}#dzFull.on .dz-form>*:nth-child(5){animation-delay:.22s}#dzFull.on .dz-form>*:nth-child(6){animation-delay:.26s}#dzFull.on .dz-form>*:nth-child(7){animation-delay:.3s}
+@keyframes dzup{from{opacity:0;transform:translateY(24px)}}
+.dz-kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:0 0 10px}
+.dz-big input{width:100%;border:0;border-bottom:3px solid #3A3D49;background:none;color:var(--paper);font:800 clamp(40px,7vw,96px)/1.05 var(--cond);text-transform:uppercase;padding:4px 0 10px;outline:none;transition:border-color .2s}
+.dz-big input:focus{border-color:var(--sun)}.dz-big input::placeholder{color:#3A3D49}
+.dz-q{margin:26px 0 10px;font-weight:700;color:#C7C9D1}
+.dz-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dz-chip{border:2px solid #3A3D49;background:none;color:var(--paper);border-radius:99px;padding:10px 16px;font:600 15px/1 var(--body);cursor:pointer;transition:all .2s}
+.dz-chip:hover{border-color:var(--paper);transform:translateY(-2px)}
+.dz-chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.dz-chip.vibe::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--vc);margin-right:8px;vertical-align:-1px;box-shadow:0 0 0 2px #fff3}
+.dz-row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-top:26px}
+.dz-sub{flex:1;min-width:200px}.dz-sub span{display:block;font-size:13px;color:#8C8F9A;margin-bottom:6px}
+.dz-sub input,.dz-real input{width:100%;border:2px solid #3A3D49;background:#1E2029;color:var(--paper);border-radius:14px;padding:14px 16px;font:500 16px var(--body);outline:none}
+.dz-sub input:focus,.dz-real input:focus{border-color:var(--sun)}
+.dz-go{border:0;border-radius:99px;background:var(--sun);color:var(--ink);font:800 17px/1 var(--body);padding:18px 28px;cursor:pointer;transition:transform .2s}
+.dz-go:hover{transform:translateY(-2px)}.dz-go:disabled{opacity:.6}
+.dz-ghost{border:2px solid #3A3D49;border-radius:99px;background:none;color:var(--paper);font:700 15px/1 var(--body);padding:14px 18px;cursor:pointer}
+.dz-ghost:hover{border-color:var(--paper)}
+.dz-err{color:var(--coral);min-height:1.4em;margin:12px 0 0;font-weight:600}
+/* building animation (a stack of layers, like the rest of the site) */
+.dz-building{height:100%;display:grid;place-content:center;justify-items:center;gap:26px;text-align:center}
+.dz-stack{position:relative;width:180px;height:180px}
+.dz-stack i{position:absolute;left:0;right:0;height:30px;border-radius:12px;border:3px solid var(--paper);animation:dzdrop 1.8s cubic-bezier(.3,1.4,.5,1) infinite}
+.dz-stack i:nth-child(1){bottom:0;background:var(--lime)}.dz-stack i:nth-child(2){bottom:34px;background:var(--pink);animation-delay:.15s}.dz-stack i:nth-child(3){bottom:68px;background:var(--cobalt);animation-delay:.3s}.dz-stack i:nth-child(4){bottom:102px;background:var(--sun);animation-delay:.45s}.dz-stack i:nth-child(5){bottom:136px;background:var(--paper);animation-delay:.6s}
+@keyframes dzdrop{0%{transform:translateY(-120px);opacity:0}25%{transform:none;opacity:1}80%{transform:none;opacity:1}100%{transform:translateY(20px);opacity:0}}
+.dz-status{font:800 clamp(26px,3.4vw,44px)/1 var(--cond);text-transform:uppercase;margin:0}
+.dz-prog{width:min(360px,70vw);height:8px;border-radius:99px;background:#2E313C;overflow:hidden}.dz-prog i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+/* result */
+.dz-result{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(16px,2.5vw,32px);height:100%;min-height:0}
+.dz-browser{display:flex;flex-direction:column;min-height:0;border:3px solid var(--paper);border-radius:18px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 var(--sun);animation:dzpop .7s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes dzpop{from{transform:translateY(40px) scale(.94);opacity:0}}
+.dz-chrome{flex:none;display:flex;align-items:center;gap:7px;padding:10px 14px;background:#E9E7E1;color:#5B5E68;font:600 13px var(--body)}
+.dz-chrome i{width:11px;height:11px;border-radius:50%;background:#FF5B3A}.dz-chrome i:nth-child(2){background:#FFD23E}.dz-chrome i:nth-child(3){background:#C8F25A}
+.dz-chrome span{margin-left:10px;background:#fff;border-radius:8px;padding:5px 12px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dz-side{overflow:auto;padding-bottom:10px}
+.dz-h{font:800 clamp(34px,3.2vw,48px)/.92 var(--cond);text-transform:uppercase;margin:0 0 12px}
+.dz-note{color:#C7C9D1;margin:0 0 18px;font-size:15px}
+.dz-acts{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.dz-real{display:grid;gap:12px;margin-top:20px;animation:dzup .5s both}.dz-real span{display:block;font-size:13px;color:#8C8F9A;margin-bottom:6px}
+.dz-sent{font-size:17px;font-weight:700;line-height:1.5;margin:0}
+@media (max-width:900px){.dz-result{grid-template-columns:1fr;height:auto}.dz-browser{height:72vh}}
+/* the concept website itself */
+.dz-site{flex:1;min-height:0;overflow:auto;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.dz-site .s-l{opacity:0;transform:translateY(40px)}
+.dz-site.in .s-l{opacity:1;transform:none;transition:opacity .6s,transform .8s cubic-bezier(.2,1.2,.3,1);transition-delay:calc(var(--l)*.16s)}
+.s-nav{display:flex;align-items:center;gap:16px;padding:16px clamp(16px,3vw,36px);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.s-nav b{font-family:var(--hf);text-transform:var(--tt);font-size:20px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-nav span{display:flex;gap:18px;font-size:14px;opacity:.75}.s-nav i{font-style:normal}
+.s-nav em,.s-btns em{font-style:normal;background:var(--ac);color:var(--aci);border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px;white-space:nowrap}
+.s-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:clamp(28px,5vw,64px) clamp(16px,3vw,36px)}
+.s-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--soft);border-radius:99px;padding:6px 12px;margin:0 0 14px}
+.s-hero h3{font-family:var(--hf);text-transform:var(--tt);font-size:clamp(34px,4.6vw,72px);line-height:.95;margin:0 0 14px;letter-spacing:-.01em}
+.s-sub{font-size:17px;line-height:1.5;opacity:.8;margin:0 0 22px;max-width:44ch}
+.s-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.s-btns em{padding:14px 22px;font-size:15px}.s-btns i{font-style:normal;font-weight:700;border-bottom:2px solid currentColor}
+.s-art{position:relative;aspect-ratio:1;max-height:340px}
+.s-art .b1,.s-art .b2{position:absolute;border-radius:42% 58% 63% 37%/41% 44% 56% 59%;animation:morph 9s ease-in-out infinite alternate}
+.s-art .b1{inset:6%;background:var(--ac)}.s-art .b2{inset:22% 0 0 26%;background:var(--soft);mix-blend-mode:multiply;animation-duration:12s}
+.s-art .b3{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(70px,9vw,130px);animation:bob 4s ease-in-out infinite}
+@keyframes morph{to{border-radius:63% 37% 38% 62%/57% 59% 41% 43%;transform:rotate(18deg)}}@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+.s-hl{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;padding:16px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+.s-svc,.s-about{padding:clamp(28px,4vw,56px) clamp(16px,3vw,36px)}
+.s-svc h4,.s-about h4{font-family:var(--hf);text-transform:var(--tt);font-size:clamp(26px,3vw,40px);margin:0 0 18px}
+.s-svc>div{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.s-svc article{background:var(--soft);border-radius:18px;padding:20px;transition:transform .3s}.s-svc article:hover{transform:translateY(-4px) rotate(-1deg)}
+.s-svc article b{font-size:34px}.s-svc h5{font-size:18px;margin:10px 0 6px}.s-svc p{margin:0;opacity:.8;font-size:15px;line-height:1.45}
+.s-about{background:var(--soft)}.s-about p{font-size:18px;line-height:1.6;max-width:60ch;margin:0}
+.s-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:18px clamp(16px,3vw,36px);font-size:13px;opacity:.7}
+.lay-centered .s-hero{grid-template-columns:1fr;text-align:center;justify-items:center}.lay-centered .s-sub{margin-inline:auto}.lay-centered .s-btns{justify-content:center}.lay-centered .s-art{max-height:200px;width:200px;order:-1}
+.lay-poster .s-hero{grid-template-columns:1fr;background:var(--ac);color:var(--aci)}.lay-poster .s-hero h3{font-size:clamp(44px,7vw,110px)}.lay-poster .s-art{display:none}.lay-poster .s-btns em{background:var(--ink);color:var(--bg)}.lay-poster .s-tag{background:color-mix(in srgb,var(--aci) 15%,transparent)}
+@media (max-width:640px){.s-hero{grid-template-columns:1fr}.s-art{max-height:180px;width:180px}.s-svc>div{grid-template-columns:1fr}.s-nav span{display:none}}
+@media (prefers-reduced-motion:reduce){#dzFull{transition:none}.dz-site .s-l{opacity:1;transform:none}.dz-stack i,.s-art *,.dz::before{animation:none}}
 </style>
 
 <div id="boot" aria-hidden="true" hidden>
@@ -1015,6 +1130,7 @@ html.intro .ask-fab{opacity:0;pointer-events:none}
 </div>
 <div id="eggToast" role="status"></div>
 <div id="prog" aria-hidden="true"></div>
+<button type="button" class="wreck-btn" id="wreckBtn" aria-label="Wreck this page: knock everything on screen down with physics, then rebuild it"><b aria-hidden="true">💥</b><span>Wreck this page</span></button>
 <div id="wipe" aria-hidden="true"><i class="wp wp1"></i><i class="wp wp2"></i><i class="wp wp3"></i><b class="wp-n mono" id="wipeNum">01</b><span id="wipeTxt">Joey</span></div>
 <div id="cur" aria-hidden="true"><b></b></div>
 
@@ -1368,6 +1484,14 @@ html.intro .ask-fab{opacity:0;pointer-events:none}
       <div class="like c-sun"><span class="mono">Layer by layer</span><h3>3D printing</h3><p>When I need a part that doesn't exist yet, I design it and print it on my Bambu Lab.</p></div>
       <div class="like c-pink"><span class="mono">Webcam + AI</span><h3>Weird interfaces</h3><p>Hand tracking, head-tilt games and voice assistants.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="dz" id="designer" aria-labelledby="dzTitle">
+  <div class="wrap dz-wrap">
+    <div><p class="mono kick">New · try it now</p><h2 id="dzTitle">Design my<br>business in<br><em>10 seconds.</em></h2><p class="lede">Type your business name and watch a homepage concept build itself, made for you by AI in my style. Like it? I'll build the real one.</p></div>
+    <div><form class="dz-mini" id="dzMini" novalidate><label class="sr-only" for="dzName">Your business name</label><input id="dzName" maxlength="60" autocomplete="organization" placeholder="Your business name"><button type="submit" id="dzOpen">Design it ✦</button></form>
+    <p class="dz-try mono">Free · takes about 10 seconds · no sign-up</p></div>
   </div>
 </section>
 
@@ -2580,6 +2704,236 @@ window.joeyProject=open;
     a.onfinish=()=>{im.remove();live--};
   },{passive:true});
   sec.addEventListener("pointerleave",()=>{lx=null});
+})();
+</script>
+<script>
+/* ===== Wreck my website: the page falls apart into real physics, then rebuilds itself layer by layer ===== */
+(function(){
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const btn=document.getElementById("wreckBtn");if(!btn)return;
+  let busy=false,state=null;
+  const SEL="header .logo, header .navl, header .btn, .top .btn, h1, h2, h3, .kick, .lede, .btn, .fw-row, .chip, .closer .w, .h3-stage, .cap, .stat, .tag, .eyebrow, .mono, footer a, figure, img, .card, li";
+  const SKIP="#wreckBtn, #wreckLayer, #wreckLayer *, .goo, .goo *, #cur, #cur *, #wipe, #wipe *, #askPanel, #askPanel *, #pcard, #pcard *, .trail, .trail *, script, style, #boot, #boot *";
+  function pick(){
+    const vw=innerWidth,vh=innerHeight,out=[];
+    for(const el of document.querySelectorAll(SEL)){
+      if(el.matches(SKIP))continue;
+      if(out.some(o=>o.contains(el)))continue;
+      const r=el.getBoundingClientRect();
+      if(r.width<10||r.height<8||r.bottom<0||r.top>vh||r.right<0||r.left>vw)continue;
+      if(r.width*r.height>vw*vh*.55)continue;
+      const cs=getComputedStyle(el);if(cs.visibility==="hidden"||cs.display==="none"||+cs.opacity<.05)continue;
+      if(el.getElementsByTagName("*").length>80)continue;
+      for(let i=out.length-1;i>=0;i--)if(el.contains(out[i]))out.splice(i,1);
+      out.push(el);if(out.length>=60)break;
+    }
+    return out;
+  }
+  // copy an element with all of its computed styles, so it looks identical outside its normal place
+  function snapshot(el,r){
+    const c=el.cloneNode(true);
+    const a=[el,...el.querySelectorAll("*")],b=[c,...c.querySelectorAll("*")];
+    a.forEach((src,i)=>{const dst=b[i];if(!dst||!dst.style)return;const cs=getComputedStyle(src);
+      for(let k=0;k<cs.length;k++){const p=cs[k];dst.style.setProperty(p,cs.getPropertyValue(p))}
+      dst.style.transition="none";dst.style.animation="none";dst.removeAttribute("id");dst.removeAttribute("data-scr");
+      if(src.tagName==="CANVAS"){try{dst.width=src.width;dst.height=src.height;dst.getContext("2d").drawImage(src,0,0)}catch(e){}}
+    });
+    Object.assign(c.style,{position:"absolute",left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",margin:"0",transform:"none",transformOrigin:"50% 50%",boxSizing:"border-box",pointerEvents:"none",zIndex:"1"});
+    c.setAttribute("aria-hidden","true");c.tabIndex=-1;
+    return c;
+  }
+  function loadMatter(){return window.Matter?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+
+  async function wreck(ox,oy){
+    if(busy||state)return;busy=true;
+    const t0=performance.now(),slow=setTimeout(()=>btn.classList.add("loading"),1000);
+    try{await loadMatter()}catch(e){clearTimeout(slow);btn.classList.remove("loading");busy=false;btn.querySelector("span").textContent="Couldn't load. Try again?";return}
+    clearTimeout(slow);btn.classList.remove("loading");
+    const els=pick();if(!els.length){busy=false;return}
+    window.__lenis&&window.__lenis.stop();document.documentElement.classList.add("wrecked");
+    const layer=document.createElement("div");layer.id="wreckLayer";layer.setAttribute("role","dialog");layer.setAttribute("aria-label","The page has been wrecked. Drag the pieces around, then rebuild it.");
+    layer.innerHTML=`<div class="wk-bar"><span class="mono"><b id="wkN">0</b> pieces on the floor · drag &amp; fling them</span><button type="button" id="wkRebuild">↺ Rebuild it</button></div>`;
+    document.body.appendChild(layer);
+    const {Engine,Bodies,Body,Composite,Mouse,MouseConstraint}=Matter;
+    const engine=Engine.create();engine.gravity.y=1.15;
+    const vw=innerWidth,vh=innerHeight,T=200;
+    Composite.add(engine.world,[Bodies.rectangle(vw/2,vh+T/2,vw*3,T,{isStatic:true}),Bodies.rectangle(-T/2,vh/2,T,vh*4,{isStatic:true}),Bodies.rectangle(vw+T/2,vh/2,T,vh*4,{isStatic:true}),Bodies.rectangle(vw/2,-vh*1.5,vw*3,T,{isStatic:true})]);
+    const pieces=els.map(el=>{const r=el.getBoundingClientRect(),c=snapshot(el,r);layer.appendChild(c);
+      const cx=r.left+r.width/2,cy=r.top+r.height/2;
+      const body=Bodies.rectangle(cx,cy,r.width,r.height,{chamfer:{radius:Math.min(14,r.width/4,r.height/4)},restitution:.35,friction:.5,frictionAir:.012,density:.0012,isStatic:true});
+      Composite.add(engine.world,body);el.style.visibility="hidden";return{el,c,body,cx,cy}});
+    document.getElementById("wkN").textContent=pieces.length;
+    // crumble: pieces nearest the click let go first and get knocked away from it
+    pieces.map(p=>({p,d:Math.hypot(p.cx-ox,p.cy-oy)})).sort((a,b)=>a.d-b.d).forEach(({p,d},i)=>setTimeout(()=>{
+      Body.setStatic(p.body,false);const a=Math.atan2(p.cy-oy,p.cx-ox),f=Math.max(2,14-d/90);
+      Body.setVelocity(p.body,{x:Math.cos(a)*f+(Math.random()-.5)*3,y:Math.sin(a)*f-4-Math.random()*4});Body.setAngularVelocity(p.body,(Math.random()-.5)*.25)},RM?0:i*22));
+    const mouse=Mouse.create(layer);mouse.pixelRatio=1;
+    const mc=MouseConstraint.create(engine,{mouse,constraint:{stiffness:.18,damping:.08,render:{visible:false}}});Composite.add(engine.world,mc);
+    if(mouse.mousewheel){layer.removeEventListener("wheel",mouse.mousewheel);layer.removeEventListener("mousewheel",mouse.mousewheel);layer.removeEventListener("DOMMouseScroll",mouse.mousewheel)}
+    let raf=0,last=performance.now();
+    function tick(t){const dt=Math.min(32,t-last);last=t;Engine.update(engine,dt);
+      for(const p of pieces){const {x,y}=p.body.position;p.c.style.transform=`translate(${(x-p.cx).toFixed(1)}px,${(y-p.cy).toFixed(1)}px) rotate(${p.body.angle.toFixed(3)}rad)`}
+      raf=requestAnimationFrame(tick)}
+    raf=requestAnimationFrame(tick);
+    state={pieces,engine,layer,raf};
+    const rb=document.getElementById("wkRebuild");rb.onclick=rebuild;setTimeout(()=>rb.focus({preventScroll:true}),400);
+    busy=false;
+  }
+  function rebuild(){
+    if(!state||busy)return;busy=true;const {pieces,layer,raf}=state;cancelAnimationFrame(raf);
+    layer.classList.add("rebuilding");
+    const order=pieces.slice().sort((a,b)=>b.cy-a.cy); // bottom layers first, like building up
+    let left=order.length;
+    order.forEach((p,i)=>{const from=p.c.style.transform||"none";
+      const an=p.c.animate([{transform:from},{transform:"translate(0px,-14px) rotate(0rad)",offset:.82},{transform:"none"}],{duration:RM?1:760,delay:RM?0:i*18,easing:"cubic-bezier(.3,.1,.2,1)",fill:"forwards"});
+      an.onfinish=()=>{p.el.style.visibility="";p.c.remove();if(--left===0)done()}});
+    function done(){layer.remove();document.documentElement.classList.remove("wrecked");window.__lenis&&window.__lenis.start();state=null;busy=false;btn.focus({preventScroll:true})}
+  }
+  btn.addEventListener("click",e=>{const r=btn.getBoundingClientRect();wreck(e.clientX||r.left+r.width/2,e.clientY||r.top)});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&state)rebuild()});
+  addEventListener("resize",()=>{if(state)rebuild()});
+  window.joeyWreck=()=>wreck(innerWidth/2,innerHeight/2);
+  // show the button once the opening animation is done
+  const show=()=>btn.classList.add("on");document.documentElement.classList.contains("intro")?addEventListener("introdone",show,{once:true}):setTimeout(show,800);setTimeout(show,6000);
+})();
+
+/* ===== Design my business: full-screen AI concept homepage, drawn in Joey's style ===== */
+(function(){
+  const FN="https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/";
+  const $=s=>document.querySelector(s);
+  const sec=$("#designer");if(!sec)return;
+  const KINDS=["Café","Restaurant","Barber","Hair & beauty","Gym & fitness","Trades","Retail shop","Health clinic","Photographer","Other"];
+  const VIBES=[["Bold & loud","#FF5B3A"],["Clean & calm","#7CC8FF"],["Warm & friendly","#FFD23E"],["Luxe & dark","#14151B"]];
+  const FONT={condensed:"'Barlow Condensed',Impact,sans-serif",serif:"'Fraunces',Georgia,serif",rounded:"'Nunito',system-ui,sans-serif",grotesk:"'Space Grotesk',system-ui,sans-serif"};
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const st={business:"",kind:"",vibe:"Bold & loud",suburb:"",design:null,id:null,lastFocus:null};
+
+  // typewriter placeholder in the small form
+  const mini=$("#dzName"),ex=["Sunny Side Café","Fade Lab Barbers","Bondi Iron Gym","Lucky Noodle Bar","Sparks & Co Electrical"];
+  let ei=0,ci=0,dir=1,typing=null;
+  function type(){if(document.activeElement===mini||mini.value){mini.placeholder="Your business name";return}
+    const w=ex[ei];ci+=dir;mini.placeholder=w.slice(0,ci)+(ci%2?"|":"");
+    if(ci>=w.length+6){dir=-1}else if(ci<=0&&dir<0){dir=1;ei=(ei+1)%ex.length}
+    typing=setTimeout(type,dir>0?90:35)}
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(typing);if(e.isIntersecting)type()})).observe(sec);
+
+  // the full-screen takeover
+  const fs=document.createElement("div");fs.id="dzFull";fs.setAttribute("role","dialog");fs.setAttribute("aria-modal","true");fs.setAttribute("aria-label","Design my business");fs.hidden=true;
+  fs.innerHTML=`
+  <div class="dz-top"><span class="dz-brand mono"><b>✦</b> Design my business</span><button type="button" class="dz-x" id="dzClose" aria-label="Close">✕</button></div>
+  <div class="dz-step" id="dzStep1">
+    <div class="dz-form">
+      <p class="mono dz-kick">Step 1 of 2 · tell me about it</p>
+      <label class="dz-big"><span class="sr-only">Business name</span><input id="dzBiz" maxlength="60" autocomplete="organization" placeholder="Your business name"></label>
+      <p class="dz-q">What kind of business?</p>
+      <div class="dz-chips" id="dzKinds">${KINDS.map(k=>`<button type="button" class="dz-chip" data-k="${esc(k)}">${esc(k)}</button>`).join("")}</div>
+      <p class="dz-q">What vibe?</p>
+      <div class="dz-chips" id="dzVibes">${VIBES.map(([v,c])=>`<button type="button" class="dz-chip vibe" data-v="${esc(v)}" style="--vc:${c}">${esc(v)}</button>`).join("")}</div>
+      <div class="dz-row"><label class="dz-sub"><span>Suburb (optional)</span><input id="dzSuburb" maxlength="40" placeholder="e.g. Bondi"></label>
+      <input type="text" name="website" id="dzHp" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+      <button type="button" class="dz-go" id="dzGo">Design it ✦</button></div>
+      <p class="dz-err" id="dzErr" role="alert"></p>
+    </div>
+  </div>
+  <div class="dz-step" id="dzStep2" hidden>
+    <div class="dz-building" id="dzBuilding"><div class="dz-stack"><i></i><i></i><i></i><i></i><i></i></div><p class="dz-status" id="dzStatus" aria-live="polite">Picking your colours…</p><div class="dz-prog" id="dzProg" hidden><i></i></div></div>
+    <div class="dz-result" id="dzResult" hidden>
+      <div class="dz-browser"><div class="dz-chrome"><i></i><i></i><i></i><span id="dzTab">Concept preview</span></div><div class="dz-site" id="dzSite"></div></div>
+      <aside class="dz-side">
+        <p class="mono dz-kick">Step 2 of 2 · your concept</p>
+        <h2 class="dz-h">Like it? Let's make it real.</h2>
+        <p class="dz-note">This is a concept I made with AI in a few seconds. The real website is designed and built by me from scratch, with your photos, your words and online bookings if you want them.</p>
+        <div class="dz-acts"><button type="button" class="dz-go" id="dzReal">Make it real →</button><button type="button" class="dz-ghost" id="dzShuffle">↻ Try another vibe</button><button type="button" class="dz-ghost" id="dzEdit">✎ Change details</button></div>
+        <form class="dz-real" id="dzRealForm" hidden novalidate>
+          <label><span>Your name</span><input name="fullname" autocomplete="name" required maxlength="80"></label>
+          <label><span>Your email</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="200"></label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+          <button class="dz-go" type="submit">Send it to Joey</button><p class="dz-err" id="dzRealMsg" role="status"></p>
+        </form>
+      </aside>
+    </div>
+  </div>`;
+  document.body.appendChild(fs);
+  const fonts=()=>{if($("#dzFonts"))return;const l=document.createElement("link");l.id="dzFonts";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@600;800&family=Space+Grotesk:wght@500;700&display=swap";document.head.appendChild(l)};
+
+  function open(from){
+    if(!fs.hidden)return;st.lastFocus=document.activeElement;fonts();
+    const r=(from||mini).getBoundingClientRect();fs.style.setProperty("--ox",(r.left+r.width/2)+"px");fs.style.setProperty("--oy",(r.top+r.height/2)+"px");
+    fs.hidden=false;document.documentElement.classList.add("dz-open");window.__lenis&&window.__lenis.stop();
+    requestAnimationFrame(()=>fs.classList.add("on"));
+    $("#dzBiz").value=mini.value||st.business;showStep(1);
+    setTimeout(()=>{const b=$("#dzBiz");b.focus({preventScroll:true});b.setSelectionRange(b.value.length,b.value.length)},420);
+  }
+  function close(){fs.classList.remove("on");setTimeout(()=>{fs.hidden=true;document.documentElement.classList.remove("dz-open");window.__lenis&&window.__lenis.start();st.lastFocus&&st.lastFocus.focus&&st.lastFocus.focus({preventScroll:true})},500)}
+  function showStep(n){$("#dzStep1").hidden=n!==1;$("#dzStep2").hidden=n!==2;fs.dataset.step=n}
+  // any interaction with the small form takes over the whole screen
+  mini.addEventListener("focus",()=>open(mini));mini.addEventListener("pointerdown",()=>open(mini));
+  $("#dzOpen").addEventListener("click",e=>{e.preventDefault();open(e.currentTarget)});
+  $("#dzMini").addEventListener("submit",e=>{e.preventDefault();open(mini)});
+  $("#dzClose").onclick=close;
+  document.addEventListener("keydown",e=>{if(fs.hidden)return;if(e.key==="Escape"){e.preventDefault();close()}
+    if(e.key==="Tab"){const f=[...fs.querySelectorAll("button,input,a[href]")].filter(x=>x.offsetParent&&!x.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+  const pickOne=(box,attr,val)=>box.querySelectorAll(".dz-chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===val));
+  $("#dzKinds").onclick=e=>{const b=e.target.closest(".dz-chip");if(!b)return;st.kind=b.dataset.k;pickOne($("#dzKinds"),"k",st.kind)};
+  $("#dzVibes").onclick=e=>{const b=e.target.closest(".dz-chip");if(!b)return;st.vibe=b.dataset.v;pickOne($("#dzVibes"),"v",st.vibe)};
+  pickOne($("#dzVibes"),"v",st.vibe);
+  $("#dzBiz").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go()}});
+  $("#dzGo").onclick=go;
+  $("#dzShuffle").onclick=()=>{const i=VIBES.findIndex(v=>v[0]===st.vibe);st.vibe=VIBES[(i+1)%VIBES.length][0];pickOne($("#dzVibes"),"v",st.vibe);go()};
+  $("#dzEdit").onclick=()=>{showStep(1);$("#dzBiz").focus()};
+
+  async function go(){
+    const err=$("#dzErr");err.textContent="";
+    st.business=$("#dzBiz").value.trim();st.suburb=$("#dzSuburb").value.trim();
+    if(st.business.length<2){err.textContent="Type your business name first.";$("#dzBiz").focus();return}
+    if(!st.kind){err.textContent="Pick what kind of business it is.";$("#dzKinds .dz-chip").focus();return}
+    mini.value=st.business;showStep(2);$("#dzResult").hidden=true;$("#dzBuilding").hidden=false;$("#dzRealForm").hidden=true;
+    const lines=["Picking your colours…","Writing your headline…","Choosing fonts…","Laying out the page…","Adding the finishing touches…"];let li=0;
+    const t0=Date.now(),EST=12;
+    const tick=setInterval(()=>{const s=(Date.now()-t0)/1000;$("#dzStatus").textContent=lines[Math.min(lines.length-1,Math.floor(s/2))];
+      if(s>10){$("#dzProg").hidden=false;$("#dzProg i").style.width=Math.min(96,s/EST*80+10)+"%";$("#dzStatus").textContent="Almost there · about "+Math.max(2,Math.round(EST+4-s))+"s left"}},400);
+    try{
+      const r=await fetch(FN+"design",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({business:st.business,kind:st.kind,vibe:st.vibe,suburb:st.suburb,website:$("#dzHp").value})});
+      const j=await r.json();clearInterval(tick);$("#dzProg").hidden=true;
+      if(!r.ok||!j.design)throw new Error(j.error||"Something went wrong. Try again?");
+      st.design=j.design;st.id=j.id;render(j.design);
+    }catch(e){clearInterval(tick);showStep(1);err.textContent=e.message||"Couldn't reach the design machine. Check your connection and try again."}
+  }
+
+  function render(d){
+    const p=d.palette,f=FONT[d.font]||FONT.condensed,up=d.font==="condensed";
+    $("#dzTab").textContent=d.business;
+    const site=$("#dzSite");
+    site.style.cssText=`--bg:${p.bg};--ink:${p.ink};--ac:${p.accent};--aci:${p.accentInk};--soft:${p.soft};--hf:${f};--tt:${up?"uppercase":"none"}`;
+    site.className="dz-site lay-"+d.layout;
+    const nav=["Home","About","Contact"];
+    site.innerHTML=`
+      <nav class="s-nav s-l" style="--l:0"><b>${esc(d.heroEmoji)} ${esc(d.business)}</b><span>${nav.map(n=>`<i>${n}</i>`).join("")}</span><em>${esc(d.cta)}</em></nav>
+      <header class="s-hero s-l" style="--l:1"><div class="s-copy"><p class="s-tag">${esc(d.tagline)}</p><h3>${esc(d.headline)}</h3><p class="s-sub">${esc(d.sub)}</p><div class="s-btns"><em>${esc(d.cta)}</em><i>Learn more</i></div></div>
+        <div class="s-art" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3">${esc(d.heroEmoji)}</span></div></header>
+      <div class="s-hl s-l" style="--l:2">${d.highlights.map(h=>`<span>✓ ${esc(h)}</span>`).join("")}</div>
+      <section class="s-svc s-l" style="--l:3"><h4>What we do</h4><div>${d.services.map(s=>`<article><b>${esc(s.icon)}</b><h5>${esc(s.name)}</h5><p>${esc(s.line)}</p></article>`).join("")}</div></section>
+      <section class="s-about s-l" style="--l:4"><h4>About ${esc(d.business)}</h4><p>${esc(d.about)}</p></section>
+      <footer class="s-foot s-l" style="--l:5"><span>© ${esc(d.business)}</span><span>Concept by Joey Summers</span></footer>`;
+    $("#dzBuilding").hidden=true;$("#dzResult").hidden=false;site.scrollTop=0;
+    requestAnimationFrame(()=>site.classList.add("in"));
+    setTimeout(()=>$("#dzReal").focus({preventScroll:true}),300);
+  }
+
+  $("#dzReal").onclick=()=>{const f=$("#dzRealForm");f.hidden=false;f.elements.fullname.focus()};
+  $("#dzRealForm").addEventListener("submit",async e=>{
+    e.preventDefault();const f=e.currentTarget,msg=$("#dzRealMsg"),btn=f.querySelector("button");msg.textContent="";
+    const name=f.elements.fullname.value.trim(),email=f.elements.email.value.trim();
+    if(!name){msg.textContent="Add your name.";f.elements.fullname.focus();return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="That email doesn't look right.";f.elements.email.focus();return}
+    const d=st.design;btn.disabled=true;const slow=setTimeout(()=>btn.textContent="Sending…",1000);
+    const message=`I made a concept on your site with "Design my business" and I'd like the real thing.\n\nBusiness: ${d.business}${d.suburb?` (${d.suburb})`:""}\nType: ${d.kind} · Vibe: ${d.vibe}\nHeadline: ${d.headline}\nColours: ${d.palette.bg} / ${d.palette.ink} / ${d.palette.accent}\nServices: ${d.services.map(s=>s.name).join(", ")}${st.id?`\n(Design #${st.id})`:""}`;
+    try{const r=await fetch(FN+"contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,kind:"A new website",message,website:f.elements.website.value})});
+      const j=await r.json();clearTimeout(slow);if(!r.ok)throw new Error(j.error||"Couldn't send it.");
+      f.innerHTML=`<p class="dz-sent">🎉 Sent! I'll get back to you within 2 to 3 business days${j.confirmed?`, and a confirmation is on its way to ${esc(email)}`:""}.</p>`;
+    }catch(err){clearTimeout(slow);btn.disabled=false;btn.textContent="Send it to Joey";msg.textContent=err.message||"Couldn't send it. Try again?"}
+  });
 })();
 </script>
 </body>
