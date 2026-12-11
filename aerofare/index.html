@@ -960,11 +960,65 @@
   /* ---- real aircraft models ---- */
   // Each full revolution the plane makes, we swap to the next real aircraft/livery.
   const airlines = [
-    { name: 'Aerofare World', flight: 'AF 2044', file: './assets/emirates_airbus_a345.glb', forward: 'auto' },
-    { name: 'Qantas', flight: 'QF 12', file: './assets/qantas_airbus_a330-303.glb', forward: 'auto' },
-    { name: 'KLM Royal Dutch', flight: 'KL 806', file: './assets/boeing_737__klm.glb', forward: 'auto' },
-    { name: 'Singapore Airlines', flight: 'SQ 231', file: './assets/boeing_787-9_singapore_airlines.glb', forward: 'auto' },
+    { name: 'Aerofare World', flight: 'AF 2044', file: './assets/emirates_airbus_a345.glb', forward: 'auto', livery: { body: 0xF4F6FA, belly: 0xF4F6FA, tail: 0xFFB53A, stripe: 0x0B1B3A, engine: 0xFFB53A } },
+    { name: 'Qantas', flight: 'QF 12', file: './assets/qantas_airbus_a330-303.glb', forward: 'auto', livery: { body: 0xF4F6FA, belly: 0xD9DEE6, tail: 0xE40000, stripe: 0xE40000, engine: 0xE40000 } },
+    { name: 'KLM Royal Dutch', flight: 'KL 806', file: './assets/boeing_737__klm.glb', forward: 'auto', livery: { body: 0x00A1DE, belly: 0xF4F6FA, tail: 0x00A1DE, stripe: 0x003082, engine: 0xF4F6FA } },
+    { name: 'Singapore Airlines', flight: 'SQ 231', file: './assets/boeing_787-9_singapore_airlines.glb', forward: 'auto', livery: { body: 0xF4F6FA, belly: 0xF4F6FA, tail: 0x1D2D5C, stripe: 0xF9B000, engine: 0x1D2D5C } },
   ];
+  // The real .glb aircraft files aren't uploaded to this site yet. Until they are, each airline is drawn
+  // as a hand-built 3D airliner in its livery colours (no missing-file errors). Once the four .glb files are in
+  // aerofare/assets/, set USE_GLB_MODELS to true.
+  const USE_GLB_MODELS = false;
+
+  function buildAirliner(L){
+    const g = new THREE.Group();
+    const mat = (c, rough = 0.42, metal = 0.18) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal });
+    // fuselage: smooth lathe profile (nose at +Z)
+    const prof = [[0,0],[0.18,0.05],[0.32,0.18],[0.44,0.42],[0.5,0.8],[0.52,1.3],[0.52,5.3],[0.49,6.1],[0.4,6.8],[0.28,7.35],[0.14,7.8],[0.06,8.0],[0,8.05]].map(([r,y]) => new THREE.Vector2(r, y));
+    const fusGeo = new THREE.LatheGeometry(prof, 40);
+    fusGeo.rotateX(-Math.PI / 2); fusGeo.translate(0, 0, 4); // y-axis -> -z, so nose ends at +4, tail at -4
+    const top = new THREE.Mesh(fusGeo, mat(L.body)); g.add(top);
+    // belly band: a thin lathe slice under the body
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.525, 0.525, 5.0, 40, 1, true, Math.PI * 0.62, Math.PI * 0.76), mat(L.belly));
+    band.rotation.x = Math.PI / 2; band.position.z = 0.6; g.add(band);
+    // cheat line along the windows
+    const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.528, 0.528, 4.8, 40, 1, true, -Math.PI * 0.08, Math.PI * 0.16), mat(L.stripe));
+    stripe.rotation.x = Math.PI / 2; stripe.position.set(0, 0, 0.5);
+    const s2 = stripe.clone(); s2.rotation.z = Math.PI; g.add(stripe, s2);
+    // cockpit + windows
+    const glass = mat(0x0E1628, 0.15, 0.6);
+    const cockpit = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 8, 0, Math.PI * 2, 0, Math.PI / 3), glass);
+    cockpit.scale.set(1.15, 0.6, 1.2); cockpit.position.set(0, 0.22, 3.35); cockpit.rotation.x = 0.35; g.add(cockpit);
+    const winGeo = new THREE.BoxGeometry(0.02, 0.085, 0.11);
+    const wins = new THREE.InstancedMesh(winGeo, glass, 52); const m4 = new THREE.Matrix4(); let k = 0;
+    for (let i = 0; i < 26; i++) { const z = 2.6 - i * 0.2; for (const sx of [-1, 1]) { m4.makeTranslation(sx * 0.522, 0.16, z); wins.setMatrixAt(k++, m4); } }
+    g.add(wins);
+    // wings: swept trapezoid, extruded thin
+    const wingShape = new THREE.Shape(); wingShape.moveTo(0, 0.9); wingShape.lineTo(3.6, -0.75); wingShape.lineTo(3.6, -1.1); wingShape.lineTo(0, -0.95); wingShape.closePath();
+    const wingGeo = new THREE.ExtrudeGeometry(wingShape, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 1 });
+    wingGeo.rotateX(Math.PI / 2);
+    const wingMat = mat(0xC9D0DB, 0.5, 0.25);
+    for (const sx of [1, -1]) {
+      const w = new THREE.Mesh(wingGeo, wingMat); w.scale.x = sx; w.position.set(0, -0.28, 0.35); w.rotation.z = sx * 0.06; g.add(w);
+      // winglet
+      const wl = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.42, 0.32), mat(L.tail)); wl.position.set(sx * 3.62, -0.08, -0.8); wl.rotation.x = -0.35; g.add(wl);
+      // engine under the wing
+      const nac = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.2, 0.95, 24), mat(L.engine, 0.35, 0.35)); nac.rotation.x = Math.PI / 2; nac.position.set(sx * 1.45, -0.62, 0.75); g.add(nac);
+      const intake = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.02, 24), mat(0x202838, 0.6, 0.3)); intake.rotation.x = Math.PI / 2; intake.position.set(sx * 1.45, -0.62, 1.23); g.add(intake);
+      const pylon = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.3, 0.6), wingMat); pylon.position.set(sx * 1.45, -0.42, 0.6); g.add(pylon);
+      // horizontal stabiliser
+      const hs = new THREE.Shape(); hs.moveTo(0, 0.25); hs.lineTo(1.55, -0.45); hs.lineTo(1.55, -0.7); hs.lineTo(0, -0.55); hs.closePath();
+      const hg = new THREE.ExtrudeGeometry(hs, { depth: 0.04, bevelEnabled: false }); hg.rotateX(Math.PI / 2);
+      const h = new THREE.Mesh(hg, wingMat); h.scale.x = sx; h.position.set(0, 0.08, -3.05); g.add(h);
+    }
+    // vertical tail fin in the airline colour
+    const fin = new THREE.Shape(); fin.moveTo(0, 0); fin.lineTo(-1.25, 0); fin.lineTo(-1.6, 1.55); fin.lineTo(-1.05, 1.55); fin.closePath();
+    const fg = new THREE.ExtrudeGeometry(fin, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 1 });
+    fg.rotateY(Math.PI / 2); fg.translate(-0.035, 0.32, -2.45);
+    g.add(new THREE.Mesh(fg, mat(L.tail, 0.38, 0.15)));
+    g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    return g;
+  }
 
   // planeRig receives the shared flight motion (spin/bank/drift); each model
   // sits inside it and only the active one is scaled up at a time.
@@ -1002,9 +1056,21 @@
     return inner;
   }
 
+  function addModel(i, object3d){
+    const rigged = normalizeAndRig(object3d, 7);
+    const targetScale = rigged.scale.clone();
+    rigged.visible = false;
+    rigged.scale.setScalar(0.0001);
+    planeRig.add(rigged);
+    modelGroups[i] = { group: rigged, targetScale };
+  }
   const gltfLoader = new GLTFLoader();
   gltfLoader.setMeshoptDecoder(MeshoptDecoder);
-  airlines.forEach((airline, i) => {
+  if (!USE_GLB_MODELS) {
+    airlines.forEach((airline, i) => { addModel(i, buildAirliner(airline.livery)); loadedBytes[i] = totalBytes[i]; });
+    modelsLoadedCount = airlines.length; reportLoadProgress();
+    setTimeout(() => { if (window.AF_MODELS_READY) window.AF_MODELS_READY(); }, 0);
+  } else airlines.forEach((airline, i) => {
     gltfLoader.load(
       airline.file,
       (gltf) => {
@@ -1028,7 +1094,8 @@
         reportLoadProgress();
       },
       (err) => {
-        console.error('Failed to load', airline.file, err);
+        console.warn('Model missing, drawing a built-in plane instead:', airline.file);
+        addModel(i, buildAirliner(airline.livery));
         modelsLoadedCount++;
         if (modelsLoadedCount === airlines.length && window.AF_MODELS_READY) window.AF_MODELS_READY();
       }
