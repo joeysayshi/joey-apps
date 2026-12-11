@@ -32,6 +32,11 @@ p,li{color:#1d2633}
 .lede{font-size:20px;color:var(--dim)}
 a{color:var(--acc)}
 .top{font:600 13px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);text-decoration:none}
+.updates{list-style:none;padding:0;margin:8px 0 0}
+.updates li{padding:9px 0;border-bottom:1px solid #e3ddd0;display:flex;gap:14px}
+.updates time{flex:0 0 92px;color:var(--dim);font-size:14px;padding-top:2px}
+.skel{height:18px;margin:12px 0;border-radius:4px;background:linear-gradient(90deg,#ebe6db,#f6f3ec,#ebe6db);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid #d9d3c6;font-size:14px;color:var(--dim)}
 </style>
 </head>
@@ -54,6 +59,27 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid #d9d3c6;font-size:1
 
 <h2>Google sign-in</h2>
 <p>When Joey connects his Google account, Life Dashboard asks for read-only access to Gmail, and, only if he turns it on, Google Assistant to control his Google Home devices. How that data is handled is set out in the <a href="privacy.html">privacy policy</a>.</p>
+
+<h2>What's new</h2>
+<p class="lede" id="updated" style="font-size:16px"></p>
+<ul class="updates" id="updates" aria-live="polite"></ul>
+<script>
+// Updated by Life Dashboard itself after every change (Tools/publish.sh on Joey's Mac).
+(function () {
+  var list = document.getElementById("updates");
+  // Under a second: nothing. After that: a skeleton until the list arrives.
+  var skel = setTimeout(function () { list.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>'; }, 1000);
+  fetch("updates.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    clearTimeout(skel);
+    document.getElementById("updated").textContent = d.updated ? "Last changed " + d.updated + "." : "";
+    list.innerHTML = "";
+    d.items.slice(0, 25).forEach(function (it) {
+      var li = document.createElement("li"), t = document.createElement("time"), sp = document.createElement("span");
+      t.textContent = it.date; sp.textContent = it.text; li.appendChild(t); li.appendChild(sp); list.appendChild(li);
+    });
+  }).catch(function () { clearTimeout(skel); list.innerHTML = "<li>Couldn't load the latest changes.</li>"; });
+})();
+</script>
 
 <footer><a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of service</a> &middot; Contact: <a href="mailto:joeylsummers@gmail.com">joeylsummers@gmail.com</a></footer>
 </main>
