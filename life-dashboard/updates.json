@@ -3,6 +3,22 @@
  "items": [
   {
    "date": "13 Dec 2026",
+   "text": "Joey can jot on the scratchpad, copy text to the clipboard, switch gentle reminders and Today panels on…"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Export your data as spreadsheets"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Evening summary"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Gentle reminders"
+  },
+  {
+   "date": "13 Dec 2026",
    "text": "Tasks, habits and the journal from the ⌘K box"
   },
   {
@@ -144,22 +160,6 @@
   {
    "date": "11 Dec 2026",
    "text": "“Keys cards” in ⌘K"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "“Keys cards everywhere”"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "A “?” key cap on the welcome to open its Keys card with a click"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "A “?” key cap on the Today screen to open the Keys card with a click"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "A “Keys” card on the Today screen"
   }
  ]
 }
