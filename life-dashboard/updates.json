@@ -1,6 +1,10 @@
 {
- "updated": "13 Dec 2026",
+ "updated": "12 Dec 2026",
  "items": [
+  {
+   "date": "12 Dec 2026",
+   "text": "More ways to breathe"
+  },
   {
    "date": "13 Dec 2026",
    "text": "Next calendar event in the menu bar"
@@ -156,10 +160,6 @@
   {
    "date": "11 Dec 2026",
    "text": "“New features since you left” on the welcome screen"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "“Build Now” in the ⌘K box"
   }
  ]
 }
