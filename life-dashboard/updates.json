@@ -3,6 +3,18 @@
  "items": [
   {
    "date": "13 Dec 2026",
+   "text": "Breathe"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Stopwatch"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Log the day from the ⌘K box"
+  },
+  {
+   "date": "13 Dec 2026",
    "text": "A habit's year at a glance"
   },
   {
@@ -148,18 +160,6 @@
   {
    "date": "11 Dec 2026",
    "text": "“Waiting to build” in the menu bar"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "A “waiting to build” line at the top of Settings"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "“Try them both” on the ⌘↩ checkbox's note in Settings, Search"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "Second “Try it”, for ⌘↩ on “Show the welcome screen”, in Settings, Search"
   }
  ]
 }
