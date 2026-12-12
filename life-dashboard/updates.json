@@ -1,6 +1,42 @@
 {
- "updated": "11 Dec 2026",
+ "updated": "13 Dec 2026",
  "items": [
+  {
+   "date": "13 Dec 2026",
+   "text": "Tasks, habits and the journal from the ⌘K box"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Journal"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Tasks screen"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Joey answers more easy questions instantly, with no AI call"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Today screen extras, six optional panels under Clocks"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Handy tools in the ⌘K box"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Timers in the ⌘K box"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Joey's timers in the menu bar panel"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "Joey's timers under full-screen Joey's standby clock"
+  },
   {
    "date": "11 Dec 2026",
    "text": "Joey sets timers"
@@ -124,42 +160,6 @@
   {
    "date": "11 Dec 2026",
    "text": "A “Keys” card on the Today screen"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "Shift-X to hide the brief's skip day nudge"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "A “Keys” hint under the welcome's Missed yesterday block"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "A “Keys” hint under Today's Missed yesterday block"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "Shift-T ticks a habit in the morning brief's skip day nudge"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "Usual skip day nudge in the morning brief"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "Keys for “I did it” on Today's Missed yesterday block"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "Usual skip day hint on the welcome screen"
-  },
-  {
-   "date": "11 Dec 2026",
-   "text": "Every change now goes to GitHub and the website"
-  },
-  {
-   "date": "7 Dec 2026",
-   "text": "Keys for “I did it” on the welcome's Missed yesterday block"
   }
  ]
 }
