@@ -1197,7 +1197,7 @@ html.dz-open{overflow:hidden}
         <span class="h3-lab l1 mono"><b>Layer 05</b> Content<br><span id="labRot">rot 0.0°</span></span>
         <span class="h3-lab l2 mono"><b>Layer 03</b> Design<br><span id="labTilt">tilt 0.0° / 0.0°</span></span>
         <span class="h3-lab l3 mono"><b>Layer 01</b> Code<br><span id="labSpread">spread 0.00</span></span>
-        <span class="stack-hint">Click to burst it</span><span class="h3-lab l4 mono"><span id="labFps">— fps</span> · WebGL</span>
+        <span class="stack-hint">Click to rebuild it</span><span class="h3-lab l4 mono"><span id="labFps">— fps</span> · WebGL</span>
       </div>
     </div>
 
@@ -2102,6 +2102,23 @@ function egg(t){const el=$("#eggToast");el.textContent=t;el.classList.add("show"
     const t0=performance.now();let last=t0,frames=0,fpsT=t0,visible=true;
     new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(stage);
     cv.classList.add("on");stage.classList.add("ready");
+    // click: the layers lift off the top, then land back one by one from the bottom
+    let restackAt=0;const bounce=k=>{const n=7.5625,d=2.75;if(k<1/d)return n*k*k;if(k<2/d)return n*(k-=1.5/d)*k+.75;if(k<2.5/d)return n*(k-=2.25/d)*k+.9375;return n*(k-=2.625/d)*k+.984375};
+    window.__restack=()=>{if(!RMq)restackAt=performance.now()};
+    // wreck: hand each layer over as its own picture, cropped to where it sits on screen
+    window.__h3Pieces=function(){
+      const r=stage.getBoundingClientRect();if(r.width<10||r.bottom<0||r.top>innerHeight||getComputedStyle(stage).visibility==="hidden")return [];
+      const W=cv.width,H=cv.height,fx=W/r.width,fy=H/r.height,v=new THREE.Vector3(),box=new THREE.Box3(),out=[];
+      group.updateMatrixWorld(true);shadow.visible=false;
+      layers.forEach(m=>{layers.forEach(o=>o.visible=o===m);R.render(scene,cam);box.setFromObject(m);
+        let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+        for(let c=0;c<8;c++){v.set(c&1?box.max.x:box.min.x,c&2?box.max.y:box.min.y,c&4?box.max.z:box.min.z).project(cam);
+          const px=(v.x+1)/2*r.width,py=(1-v.y)/2*r.height;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}
+        x0=Math.max(0,x0-2);y0=Math.max(0,y0-2);x1=Math.min(r.width,x1+2);y1=Math.min(r.height,y1+2);if(x1-x0<8||y1-y0<8)return;
+        const c=document.createElement("canvas");c.width=Math.round((x1-x0)*fx);c.height=Math.round((y1-y0)*fy);
+        c.getContext("2d").drawImage(cv,x0*fx,y0*fy,c.width,c.height,0,0,c.width,c.height);
+        out.push({c,rect:{left:r.left+x0,top:r.top+y0,width:x1-x0,height:y1-y0}})});
+      layers.forEach(o=>o.visible=true);shadow.visible=true;R.render(scene,cam);return out};
     function frame(now){
       requestAnimationFrame(frame);
       if(!visible)return;
@@ -2113,8 +2130,11 @@ function egg(t){const el=$("#eggToast");el.textContent=t;el.classList.add("show"
       layers.forEach((m,i)=>{
         const delay=i*.14,k=RMq?1:Math.max(0,Math.min(1,(t-.2-delay)/.7)),e=1-Math.pow(1-k,3)*(1-k*.0)+(k<1?Math.sin(k*Math.PI)*.08:0);
         const drop=(1-Math.min(1,e))*6;
-        m.position.y=m.userData.base*(1+sp*1.15)+drop+(RMq?0:Math.sin(t*1.4+i*.9)*.035);
-        m.rotation.y=(i===layers.length-1?(RMq?.3:Math.sin(t*.8)*.35+sp*.8):(i-2)*sp*.12);
+        let off=0,spin=0;const u=restackAt?(now-restackAt)/1000:99;
+        if(u<2.6){const o=Math.max(0,Math.min(1,(u-(4-i)*.06)/.32)),k=Math.max(0,Math.min(1,(u-.5-i*.14)/.7));
+          off=k>0?(1-bounce(k))*9:o*o*9;spin=(k>0?1-k:o)*(i%2?.7:-.7)}
+        m.position.y=m.userData.base*(1+sp*1.15)+drop+off+(RMq?0:Math.sin(t*1.4+i*.9)*.035);
+        m.rotation.y=(i===layers.length-1?(RMq?.3:Math.sin(t*.8)*.35+sp*.8):(i-2)*sp*.12)+spin;
         m.material.opacity=1;
       });
       shadow.scale.setScalar(1+sp*.35);shadow.material.opacity=1-sp*.4;
@@ -2131,7 +2151,7 @@ function egg(t){const el=$("#eggToast");el.textContent=t;el.classList.add("show"
   addEventListener("three:ready",()=>{if(!started)boot()});
   if(window.__lite){fallback();stage.querySelector(".stack-hint").textContent="Tap for 3D";
     stage.addEventListener("click",function once(){stage.removeEventListener("click",once);stage.querySelector(".stack-hint").textContent="Loading 3D…";window.__load3d();},{passive:true});
-    addEventListener("three:ready",()=>{started=false;fb.hidden=true;boot();const h=stage.querySelector(".stack-hint");if(h)h.textContent="Tap to burst it"});}
+    addEventListener("three:ready",()=>{started=false;fb.hidden=true;boot();const h=stage.querySelector(".stack-hint");if(h)h.textContent="Tap to rebuild it"});}
   else if(document.readyState==="complete")tryBoot(80);else addEventListener("load",()=>tryBoot(80));
 })();
 
@@ -2370,8 +2390,8 @@ function partyMode(){party=!party;const M=document.querySelector("main");M.style
 const K=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let kp=0;
 addEventListener("keydown",e=>{kp=(e.key===K[kp]||e.key.toLowerCase()===K[kp])?kp+1:(e.key===K[0]?1:0);if(kp===K.length){kp=0;partyMode()}});
 
-/* --- click the 3D stack to burst it --- */
-const stage=$("#h3Stage");if(stage)stage.addEventListener("click",e=>{window.__stackBoost=1;burst(e.clientX,e.clientY,40)});
+/* --- click the 3D stack to rebuild it, layer by layer --- */
+const stage=$("#h3Stage");if(stage)stage.addEventListener("click",()=>{window.__restack&&window.__restack()});
 
 /* --- scramble text on the work list --- */
 const GL="ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=<>/";
@@ -2395,10 +2415,10 @@ const T=document.title;document.addEventListener("visibilitychange",()=>{documen
 /* --- console kit --- */
 const go=id=>{const a=document.createElement("a");a.href=id;a.setAttribute("data-scr","");a.style.display="none";document.body.appendChild(a);a.click();a.remove()};
 const joey={
-  help(){console.log("%cjoey.hire()      %cstart a website quote\n%cjoey.projects()  %cevery project, as a table\n%cjoey.stack()     %cburst the 3D stack\n%cjoey.party()     %cparty mode (or ↑↑↓↓←→←→BA)\n%cjoey.matrix()    %cfollow the white rabbit\n%cjoey.stats()     %chow this page is doing\n%cjoey.source()    %cthe code, on GitHub",...Array(7).fill(["color:#FFD23E;font:700 12px monospace","color:#A9ACB6;font:12px monospace"]).flat());return "Have fun."},
+  help(){console.log("%cjoey.hire()      %cstart a website quote\n%cjoey.projects()  %cevery project, as a table\n%cjoey.stack()     %crebuild the 3D stack\n%cjoey.party()     %cparty mode (or ↑↑↓↓←→←→BA)\n%cjoey.matrix()    %cfollow the white rabbit\n%cjoey.stats()     %chow this page is doing\n%cjoey.source()    %cthe code, on GitHub",...Array(7).fill(["color:#FFD23E;font:700 12px monospace","color:#A9ACB6;font:12px monospace"]).flat());return "Have fun."},
   hire(){go("#contact");setTimeout(()=>{const b=document.querySelector('#choices [data-v="A new website"]');b&&b.click();const n=document.getElementById("name");n&&n.focus({preventScroll:true})},900);return "Taking you to the form. Tell me about your business!"},
   projects(){console.table(window.__projects||[]);return `${(window.__projects||[]).length} projects. All built from scratch.`},
-  stack(){window.__stackBoost=1.4;go("#top");return "Boom."},
+  stack(){go("#top");setTimeout(()=>window.__restack&&window.__restack(),400);return "Rebuilding."},
   party:partyMode,
   matrix:()=>matrix(),
   stats(){const n=performance.getEntriesByType("navigation")[0];const r=performance.getEntriesByType("resource");
@@ -2722,7 +2742,7 @@ window.joeyProject=open;
   function pick(){
     const vw=innerWidth,vh=innerHeight,out=[];
     for(const el of document.querySelectorAll(SEL)){
-      if(el.matches(SKIP))continue;
+      if(el.matches(SKIP)&&!(el.id==="h3Stage"&&!window.__h3Pieces))continue;
       if(out.some(o=>o.contains(el)))continue;
       const r=el.getBoundingClientRect();
       if(r.width<10||r.height<8||r.bottom<0||r.top>vh||r.right<0||r.left>vw)continue;
@@ -2767,6 +2787,13 @@ window.joeyProject=open;
       const cx=r.left+r.width/2,cy=r.top+r.height/2;
       const body=Bodies.rectangle(cx,cy,r.width,r.height,{chamfer:{radius:Math.min(14,r.width/4,r.height/4)},restitution:.35,friction:.5,frictionAir:.012,density:.0012});
       el.style.visibility="hidden";return{el,c,body,cx,cy}});
+    // the 3D stack: each layer becomes its own piece and falls with everything else
+    const h3=document.getElementById("h3Stage");
+    if(h3&&window.__h3Pieces){for(const {c,rect:r} of window.__h3Pieces()){
+      Object.assign(c.style,{position:"absolute",left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",pointerEvents:"none",zIndex:"1",transformOrigin:"50% 50%"});c.setAttribute("aria-hidden","true");layer.appendChild(c);
+      const cx=r.left+r.width/2,cy=r.top+r.height/2;
+      pieces.push({el:{style:{}},c,body:Bodies.rectangle(cx,cy,r.width,r.height*.8,{chamfer:{radius:Math.min(14,r.height/4)},restitution:.3,friction:.6,frictionAir:.012,density:.0016}),cx,cy,h3:true})}
+      if(pieces.some(p=>p.h3))h3.style.visibility="hidden"}
     document.getElementById("wkN").textContent=pieces.length;
     // crumble: pieces nearest the click let go first and get knocked away from it
     pieces.map(p=>({p,d:Math.hypot(p.cx-ox,p.cy-oy)})).sort((a,b)=>a.d-b.d).forEach(({p,d},i)=>setTimeout(()=>{
@@ -2792,7 +2819,8 @@ window.joeyProject=open;
     order.forEach((p,i)=>{const from=p.c.style.transform||"none";
       const an=p.c.animate([{transform:from},{transform:"translate(0px,-14px) rotate(0rad)",offset:.82},{transform:"none"}],{duration:RM?1:760,delay:RM?0:i*18,easing:"cubic-bezier(.3,.1,.2,1)",fill:"forwards"});
       an.onfinish=()=>{p.el.style.visibility="";p.c.remove();if(--left===0)done()}});
-    function done(){layer.remove();document.documentElement.classList.remove("wrecked");window.__lenis&&window.__lenis.start();state=null;busy=false;btn.focus({preventScroll:true})}
+    function done(){layer.remove();document.documentElement.classList.remove("wrecked");
+      const h3=document.getElementById("h3Stage");if(h3&&h3.style.visibility==="hidden"){h3.style.visibility="";window.__restack&&window.__restack()}window.__lenis&&window.__lenis.start();state=null;busy=false;btn.focus({preventScroll:true})}
   }
   btn.addEventListener("click",e=>{const r=btn.getBoundingClientRect();wreck(e.clientX||r.left+r.width/2,e.clientY||r.top)});
   addEventListener("keydown",e=>{if(e.key==="Escape"&&state)rebuild()});
