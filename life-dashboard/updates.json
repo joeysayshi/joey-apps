@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "11 Dec 2026",
+   "text": "“Turn It On” in ⌘K's What's New"
+  },
+  {
+   "date": "11 Dec 2026",
    "text": "“What's New” in the ⌘K box"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "7 Dec 2026",
    "text": "One switch for the Seen photos' answer keys"
-  },
-  {
-   "date": "7 Dec 2026",
-   "text": "One switch for the Seen row's Return keys"
   }
  ]
 }
