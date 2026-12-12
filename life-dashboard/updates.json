@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "11 Dec 2026",
+   "text": "Joey sets timers"
+  },
+  {
+   "date": "11 Dec 2026",
    "text": "Work computer"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "7 Dec 2026",
    "text": "Keys for “I did it” on the welcome's Missed yesterday block"
-  },
-  {
-   "date": "7 Dec 2026",
-   "text": "Usual skip day hint on Today"
   }
  ]
 }
