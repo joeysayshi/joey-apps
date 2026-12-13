@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "13 Dec 2026",
+   "text": "A Usual timer key for the Stream Deck"
+  },
+  {
+   "date": "13 Dec 2026",
    "text": "The usual timer from the Dock icon"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "Breathe"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Stopwatch"
   }
  ]
 }
