@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "13 Dec 2026",
+   "text": "Usual timers on the Today screen"
+  },
+  {
+   "date": "13 Dec 2026",
    "text": "3D models on request"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "Finder helpers in the ⌘K box"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "System Settings panes from the ⌘K box"
   }
  ]
 }
