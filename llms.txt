@@ -1,0 +1,16 @@
+# Joey Summers
+
+> Joey Summers is a website and app developer in Sydney, Australia. He builds fast, hand-made websites for businesses, plus his own apps, games and 3D experiments.
+
+## Main pages
+- [Home](https://www.joeysbarmitzvah.com/): who Joey is, his work, services and how to get a quote
+- [Life Dashboard](https://www.joeysbarmitzvah.com/life-dashboard/): Joey's Mac and iPhone app for running your day
+- [Aerofare](https://www.joeysbarmitzvah.com/aerofare/): a 3D scroll-driven flight booking concept
+- [One More Floor](https://www.joeysbarmitzvah.com/one-more-floor/): a tower-stacking game
+- [Rigged Arcade](https://www.joeysbarmitzvah.com/rigged-arcade/): arcade games
+- [The Weekly](https://www.joeysbarmitzvah.com/newsletter/): Joey's weekly newsletter
+
+## Working with Joey
+- Every project gets its own quote; ask through the contact form on the home page.
+- Privacy: https://www.joeysbarmitzvah.com/privacy/
+- Terms: https://www.joeysbarmitzvah.com/terms/
