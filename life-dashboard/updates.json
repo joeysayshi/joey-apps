@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "13 Dec 2026",
+   "text": "Usual timer in the menu bar panel"
+  },
+  {
+   "date": "13 Dec 2026",
    "text": "Usual timers on the Today screen"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "Free time today"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Finder helpers in the ⌘K box"
   }
  ]
 }
