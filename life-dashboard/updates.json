@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "13 Dec 2026",
+   "text": "Saved timers on the welcome screen"
+  },
+  {
+   "date": "13 Dec 2026",
    "text": "Browse every tool, surprise me and an hourly chime"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "Export your data as spreadsheets"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Evening summary"
   }
  ]
 }
