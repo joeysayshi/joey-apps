@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "13 Dec 2026",
+   "text": "When one of Joey's timers rings, its “Pasta timer is done” notification now has three buttons"
+  },
+  {
+   "date": "13 Dec 2026",
    "text": "A Usual timer key for the Stream Deck"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "Next calendar event in the menu bar"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Breathe"
   }
  ]
 }
