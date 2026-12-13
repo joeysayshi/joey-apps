@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "13 Dec 2026",
+   "text": "3D models on request"
+  },
+  {
+   "date": "13 Dec 2026",
+   "text": "\"Pasta timer?\" on Ask Joey"
+  },
+  {
+   "date": "13 Dec 2026",
    "text": "Saved timers on the welcome screen"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "System Settings panes from the ⌘K box"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Joey can jot on the scratchpad, copy text to the clipboard, switch gentle reminders and Today panels on…"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Export your data as spreadsheets"
   }
  ]
 }
