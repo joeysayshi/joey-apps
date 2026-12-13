@@ -1,6 +1,10 @@
 {
- "updated": "13 Dec 2026",
+ "updated": "14 Dec 2026",
  "items": [
+  {
+   "date": "14 Dec 2026",
+   "text": "Snooze a running timer from the menu bar icon"
+  },
   {
    "date": "13 Dec 2026",
    "text": "When one of Joey's timers rings, its “Pasta timer is done” notification now has three buttons"
@@ -156,10 +160,6 @@
   {
    "date": "12 Dec 2026",
    "text": "More ways to breathe"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Next calendar event in the menu bar"
   }
  ]
 }
