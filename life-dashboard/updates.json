@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "13 Dec 2026",
+   "text": "Usual timer in the ⌘K box"
+  },
+  {
+   "date": "13 Dec 2026",
    "text": "Usual timer in the menu bar panel"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "What to wear"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Free time today"
   }
  ]
 }
