@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>One More Floor · a tower-stacking game by Joey Summers</title>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>One More Floor · Free Tower-Stacking Game by Joey Summers</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
@@ -11,9 +11,9 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:site_name" content="Joey Summers">
-<meta property="og:title" content="One More Floor · a tower-stacking game">
-<meta property="og:description" content="One More Floor is a free tower-stacking game by Joey Summers. Stack floors, chase your best and play in your browser.">
-<meta name="description" content="One More Floor is a free tower-stacking game by Joey Summers. Stack floors, chase your best and play in your browser.">
+<meta property="og:title" content="One More Floor · Free Tower-Stacking Game">
+<meta property="og:description" content="Free tower-stacking game by Joey Summers. Drop each floor on the last and keep it straight: 20 levels, endless mode and friend leaderboards. Play in your browser.">
+<meta name="description" content="Free tower-stacking game by Joey Summers. Drop each floor on the last and keep it straight: 20 levels, endless mode and friend leaderboards. Play in your browser.">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
@@ -100,6 +100,7 @@ input{-webkit-user-select:text;user-select:text}
 .logo span:nth-child(2){transform:translateX(.3em)}
 .logo span:nth-child(3){transform:translateX(.1em)}
 .homeBtns{margin-top:auto;display:grid;gap:12px;padding-bottom:1.5vh}
+.tagline{margin:2px auto 0;max-width:22rem;text-align:center;font:800 12.5px/1.35 Nunito,system-ui,sans-serif;color:var(--paper);opacity:.85;text-shadow:0 1px 0 var(--ink)}.tagline a{color:inherit}
 .who{justify-self:start;font:900 .9rem/1 var(--body);padding:8px 12px;border-radius:12px;box-shadow:0 4px 0 var(--ink);max-width:100%}
 .who .ic{width:18px;height:18px}
 .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -230,6 +231,9 @@ input::placeholder{color:rgba(22,26,58,.45)}
   .btn,.tile{transition:none}
 }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "One More Floor", "url": "https://www.joeysbarmitzvah.com/one-more-floor/", "image": "https://www.joeysbarmitzvah.com/og/omf.jpg", "description": "Free tower-stacking game by Joey Summers. Drop each floor on the last and keep it straight: 20 levels, endless mode and friend leaderboards. Play in your browser.", "genre": ["Arcade", "Casual", "Stacking"], "gamePlatform": ["Web browser", "iPhone", "Android"], "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "numberOfPlayers": {"@type": "QuantitativeValue", "value": 1}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "author": {"@type": "Person", "@id": "https://www.joeysbarmitzvah.com/#joey", "name": "Joey Summers", "url": "https://www.joeysbarmitzvah.com/"}, "creator": {"@type": "Person", "@id": "https://www.joeysbarmitzvah.com/#joey", "name": "Joey Summers", "url": "https://www.joeysbarmitzvah.com/"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Joey Summers", "item": "https://www.joeysbarmitzvah.com/"}, {"@type": "ListItem", "position": 2, "name": "One More Floor", "item": "https://www.joeysbarmitzvah.com/one-more-floor/"}]}]}</script>
+</head>
+<body>
 
 <svg class="defs" aria-hidden="true">
   <defs>
@@ -280,6 +284,7 @@ input::placeholder{color:rgba(22,26,58,.45)}
           <button id="hEndless" class="btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-inf"></use></svg><span>Endless</span></button>
           <button id="hFriends" class="btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-trophy"></use></svg><span>Friends</span></button>
         </div>
+        <p class="tagline">A free tower-stacking game by <a href="/">Joey Summers</a>. Drop each floor on the last, keep it straight and see how high you can go.</p>
       </div>
     </section>
 
