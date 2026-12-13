@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Life Dashboard for iPhone · Joey Summers</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://www.joeysbarmitzvah.com/life-dashboard/iphone.html">
+<meta name="description" content="How to install the Life Dashboard iPhone app with AltStore. Free beta for people who run Life Dashboard on a Mac.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0e1520;--paper:#f6f3ec;--dim:#5b6472;--acc:#2a5bd7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:56px 22px 80px}
+h1{font:800 clamp(40px,8vw,64px)/1 "Barlow Condensed",sans-serif;letter-spacing:.5px;margin:0 0 12px;text-transform:uppercase}
+h2{font:700 24px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;margin:34px 0 8px}
+p,li{color:#1d2633}
+.lede{font-size:20px;color:var(--dim)}
+a{color:var(--acc)}
+.top{font:600 13px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);text-decoration:none}
+.updates{list-style:none;padding:0;margin:8px 0 0}
+.updates li{padding:9px 0;border-bottom:1px solid #e3ddd0;display:flex;gap:14px}
+.updates time{flex:0 0 92px;color:var(--dim);font-size:14px;padding-top:2px}
+.skel{height:18px;margin:12px 0;border-radius:4px;background:linear-gradient(90deg,#ebe6db,#f6f3ec,#ebe6db);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid #d9d3c6;font-size:14px;color:var(--dim)}
+
+.btn{display:inline-block;padding:13px 18px;margin:6px 8px 6px 0;border:2px solid var(--ink);border-radius:8px;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+li{margin:6px 0}
+.note{background:#ece7da;border-radius:8px;padding:12px 16px}
+code{word-break:break-all;background:#ece7da;padding:2px 6px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<a class="top" href="../">&larr; Joey Summers</a>
+<h1>Life Dashboard for iPhone</h1>
+<p class="lede">The iPhone companion to the Life Dashboard Mac app. It's a free beta, and it isn't on the App Store.</p>
+<p class="note"><strong>You need:</strong> an iPhone on iOS 17 or later, an Apple Account, a Mac or Windows PC, and <a href="https://github.com/joeysayshi/joey-apps/raw/main/downloads/LifeDashboard-v0.1.dmg">Life Dashboard running on a Mac</a>. The phone app does very little on its own.</p>
+
+<h2>1. Set up AltStore (once)</h2>
+<p>AltStore is a free tool that installs apps with your own Apple Account.</p>
+<ol>
+<li>On your computer, follow AltStore's guide for <a href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos">Mac</a> or <a href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows">Windows</a>. Use the newest AltServer.</li>
+<li>On your iPhone, trust your account in Settings, General, VPN &amp; Device Management.</li>
+<li>Turn on Developer Mode in Settings, Privacy &amp; Security, then restart.</li>
+</ol>
+
+<h2>2. Add Life Dashboard</h2>
+<p>Open this page on your iPhone and tap:</p>
+<p><a class="btn main" href="altstore://source?url=https://www.joeysbarmitzvah.com/altstore.json">Add to AltStore</a> <a class="btn" href="/downloads/LifeDashboard-iPhone-v1.0.ipa" download>Download the .ipa</a></p>
+<p>Then install Life Dashboard from the new source. If the button does nothing, open AltStore, go to Sources, tap + and paste <code>https://www.joeysbarmitzvah.com/altstore.json</code>. Or save the .ipa to Files, then in AltStore open My Apps and tap +.</p>
+
+<h2>3. Pair with your Mac</h2>
+<p>Open the app and scan the pairing code shown in Life Dashboard on your Mac.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>With a free Apple Account the app stops opening after 7 days unless AltStore refreshes it. Keep AltServer running on your computer, on the same Wi-Fi.</li>
+<li>A free account allows 3 sideloaded apps at once, and AltStore counts as one.</li>
+<li>This is an early beta. Some features, such as Health syncing, may not work when installed this way.</li>
+<li>Prefer not to use AltStore? <a href="https://sideloadly.io/">Sideloadly</a> can install the same .ipa from a computer.</li>
+</ul>
+<footer><a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of service</a> &middot; Contact: <a href="mailto:joeylsummers@gmail.com">joeylsummers@gmail.com</a></footer>
+</main>
+<script>!function(){try{if(localStorage.getItem("js.notrack"))return}catch(e){}if(!/joeysbarmitzvah\.com$|github\.io$/.test(location.hostname))return;var u="https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/track",d=JSON.stringify({u:location.href,r:document.referrer,t:document.title,w:innerWidth,z:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")});try{navigator.sendBeacon?navigator.sendBeacon(u,new Blob([d],{type:"text/plain"})):fetch(u,{method:"POST",body:d,keepalive:true})}catch(e){}}()</script>
+</body>
+</html>

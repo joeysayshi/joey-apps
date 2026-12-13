@@ -1,0 +1,47 @@
+{
+  "name": "Joey Summers",
+  "subtitle": "Apps by Joey Summers",
+  "iconURL": "https://www.joeysbarmitzvah.com/img/ld-iphone-icon.png",
+  "website": "https://www.joeysbarmitzvah.com/life-dashboard/iphone.html",
+  "news": [],
+  "apps": [
+    {
+      "name": "Life Dashboard",
+      "bundleIdentifier": "com.joeylsummers.LifeDashboardPhone",
+      "developerName": "Joey Summers",
+      "subtitle": "The iPhone companion to Life Dashboard for Mac",
+      "localizedDescription": "The iPhone companion to the Life Dashboard Mac app. Pair it with your Mac to see your day, talk to Joey and control your Mac from your phone. Needs Life Dashboard running on a Mac.",
+      "iconURL": "https://www.joeysbarmitzvah.com/img/ld-iphone-icon.png",
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-12-13",
+          "minOSVersion": "17.0",
+          "localizedDescription": "First public beta.",
+          "downloadURL": "https://www.joeysbarmitzvah.com/downloads/LifeDashboard-iPhone-v1.0.ipa",
+          "size": 3226437
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups",
+          "com.apple.developer.healthkit",
+          "com.apple.developer.healthkit.access"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "Life Dashboard measures your Mac's Bluetooth signal so Tap In knows when you're in your room. It's sent only to your own Mac.",
+          "NSCameraUsageDescription": "The camera is used once, to scan the pairing code shown on your Mac.",
+          "NSHealthShareUsageDescription": "Life Dashboard reads your step count and sleep and sends them to your Mac, so your dashboard fills them in for you.",
+          "NSHealthUpdateUsageDescription": "Life Dashboard never writes to Health.",
+          "NSLocalNetworkUsageDescription": "Life Dashboard talks to the Life Dashboard app on your Mac over your Wi-Fi.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "With Always, your Mac's Find My tab stays up to date when Life Dashboard isn't open. Your location goes only to your own Mac.",
+          "NSLocationWhenInUseUsageDescription": "Life Dashboard shows this iPhone on the Find My tab on your Mac. Your location goes only to your own Mac.",
+          "NSMicrophoneUsageDescription": "The microphone is on only while you hold the button to talk to Joey, or hold Talk on the Security camera screen to speak through your Mac.",
+          "NSPhotoLibraryAddUsageDescription": "Photos and videos you accept from your Mac in Flick are saved to your library.",
+          "NSSpeechRecognitionUsageDescription": "What you say to Joey is turned into text so it can be sent to your Mac."
+        }
+      }
+    }
+  ]
+}
