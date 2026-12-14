@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "14 Dec 2026",
+   "text": "Projector modes"
+  },
+  {
+   "date": "14 Dec 2026",
    "text": "Joey knows which app you're in and what you're working on"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "12 Dec 2026",
    "text": "Breathe on the Today screen"
-  },
-  {
-   "date": "12 Dec 2026",
-   "text": "Breathe with Joey"
   }
  ]
 }
