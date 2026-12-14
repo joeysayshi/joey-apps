@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "14 Dec 2026",
+   "text": "Point at things on your desk and ask Joey about them"
+  },
+  {
+   "date": "14 Dec 2026",
+   "text": "Pause and resume Joey's timers"
+  },
+  {
+   "date": "14 Dec 2026",
    "text": "Snooze a running timer from the menu bar icon"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "12 Dec 2026",
    "text": "Breathe after focus"
-  },
-  {
-   "date": "12 Dec 2026",
-   "text": "Breathe in the menu bar panel"
-  },
-  {
-   "date": "12 Dec 2026",
-   "text": "More ways to breathe"
   }
  ]
 }
