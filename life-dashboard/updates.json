@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "15 Dec 2026",
+   "text": "Your iPhone on the Mac"
+  },
+  {
+   "date": "15 Dec 2026",
    "text": "\"Add a task\" control"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "Background noise, sticky notes and more calm tools"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Text and colour tools"
   }
  ]
 }
