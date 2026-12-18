@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "15 Dec 2026",
+   "text": "Big things open on full-screen Joey"
+  },
+  {
+   "date": "15 Dec 2026",
    "text": "Hold Joey's 3D models in your hands"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "12 Dec 2026",
    "text": "Breathe ticks a habit"
-  },
-  {
-   "date": "12 Dec 2026",
-   "text": "Breathing breaks in the weekly review"
   }
  ]
 }
