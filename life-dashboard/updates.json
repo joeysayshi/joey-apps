@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "15 Dec 2026",
+   "text": "Joey uses your iPhone directly"
+  },
+  {
+   "date": "15 Dec 2026",
    "text": "Your iPhone on the Mac"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "Toolbox from the ⌘K box and the menu bar"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Background noise, sticky notes and more calm tools"
   }
  ]
 }
