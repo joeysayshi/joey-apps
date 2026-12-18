@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "15 Dec 2026",
+   "text": "The code is public again, cleaned"
+  },
+  {
+   "date": "15 Dec 2026",
+   "text": "Life Dashboard is downloadable"
+  },
+  {
+   "date": "15 Dec 2026",
    "text": "Joey uses your iPhone directly"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "23 more Toolbox tools"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Saved timers in ⌘K with no typing"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Toolbox from the ⌘K box and the menu bar"
   }
  ]
 }
