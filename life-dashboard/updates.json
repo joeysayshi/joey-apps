@@ -3,6 +3,26 @@
  "items": [
   {
    "date": "15 Dec 2026",
+   "text": "The iPhone's Joey tab is a wall of conversations"
+  },
+  {
+   "date": "15 Dec 2026",
+   "text": "\"Answering from\" label on the iPhone's Joey tab"
+  },
+  {
+   "date": "15 Dec 2026",
+   "text": "Live Activity fixes"
+  },
+  {
+   "date": "15 Dec 2026",
+   "text": "The iPhone's More tab matches the Mac's \"All screens\""
+  },
+  {
+   "date": "15 Dec 2026",
+   "text": "The iPhone app works without the Mac"
+  },
+  {
+   "date": "15 Dec 2026",
    "text": "Big things open on full-screen Joey"
   },
   {
@@ -140,26 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "Timers and stopwatch in the nightly recap"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Named timers"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Breathing run on the Today screen"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Breathing breaks in the nightly recap"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Afternoon breather"
-  },
-  {
-   "date": "12 Dec 2026",
-   "text": "Breathe ticks a habit"
   }
  ]
 }
