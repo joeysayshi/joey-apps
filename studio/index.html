@@ -125,6 +125,7 @@ a.card:hover{border-color:var(--ash);transform:translateY(-2px)}
 .item-row{display:flex;align-items:center;gap:12px;padding:10px 12px}
 .tick{width:28px;height:28px;flex:none;border-radius:8px;border:2px solid var(--ash);background:none;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s}
 .tick svg{width:16px;height:16px;opacity:0}
+.tick:disabled{cursor:default}
 .item.done .tick{background:var(--lime);border-color:var(--lime)}
 .item.done .tick svg{opacity:1}
 .item.done .t{color:var(--mute);text-decoration:line-through}
@@ -842,13 +843,13 @@ async function tabChecklist(body, p) {
         return `<section class="cat"><div class="cat-h"><h2>${CATS[cat]}</h2><span class="mono muted tnum">${d}/${list.length}</span><div class="bar"><i style="width:${d / list.length * 100}%"></i></div></div>
           ${list.map(i => `<div class="item ${i.done ? "done" : ""}" data-id="${i.id}">
             <div class="item-row">
-              <button class="tick" aria-pressed="${i.done}" aria-label="${i.done ? "Mark not done" : "Mark done"}: ${esc(i.title)}"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#14151B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="tick" aria-pressed="${i.done}" ${isOwner ? "" : "disabled"} aria-label="${isOwner ? (i.done ? "Mark not done" : "Mark done") : (i.done ? "Done" : "Not done yet")}: ${esc(i.title)}"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#14151B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <div class="t">${esc(i.title)}${i.notes || i.link ? `<span class="dot" title="Has notes"></span>` : ""}<small>${esc(i.description || "")}</small></div>
-              <button class="exp" aria-expanded="${open.has(i.id)}">${open.has(i.id) ? "Close" : "Notes"}</button>
+              ${isOwner || i.notes || i.link ? `<button class="exp" aria-expanded="${open.has(i.id)}">${open.has(i.id) ? "Close" : "Notes"}</button>` : ""}
             </div>
             ${open.has(i.id) ? `<div class="item-body">
-              <label class="f full" style="margin:0"><span>Notes</span><textarea class="in" data-f="notes" maxlength="4000" placeholder="Decisions, to-dos, login hints (no passwords)">${esc(i.notes)}</textarea></label>
-              <label class="f" style="margin:0"><span>Link or file (Drive, Figma, docs…)</span><input class="in" data-f="link" type="url" placeholder="https://" value="${esc(i.link)}"></label>
+              <label class="f full" style="margin:0"><span>Notes</span><textarea class="in" data-f="notes" maxlength="4000" ${isOwner ? "" : "readonly"} placeholder="${isOwner ? "Decisions and to-dos (clients can read these, so no logins or passwords)" : ""}">${esc(i.notes)}</textarea></label>
+              <label class="f" style="margin:0"><span>Link or file (Drive, Figma, docs…)</span><input class="in" data-f="link" type="url" ${isOwner ? "" : "readonly"} placeholder="https://" value="${esc(i.link)}"></label>
               <div style="align-self:end;color:var(--mute);font-size:13px">${i.done && i.completed_at ? "Completed " + new Date(i.completed_at).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" }) : "Not done yet"}${i.updated_by ? " · last change by " + esc(personName(i.updated_by)) : ""}${i.link ? ` · <a href="${esc(i.link)}" target="_blank" rel="noopener">open link ↗</a>` : ""}</div>
             </div>` : ""}
           </div>`).join("")}</section>`;
@@ -860,6 +861,7 @@ async function tabChecklist(body, p) {
     const it = e.target.closest(".item"); if (!it) return;
     const item = items.find(x => x.id === it.dataset.id);
     if (e.target.closest(".tick")) {
+      if (!isOwner) return; // only the owner ticks items
       // optimistic: flip first, sync after
       const prev = { done: item.done, completed_at: item.completed_at };
       item.done = !item.done; item.completed_at = item.done ? new Date().toISOString() : null; item.updated_by = me.id;
@@ -868,11 +870,11 @@ async function tabChecklist(body, p) {
       if (error) { Object.assign(item, prev); render(); toast("Couldn't save that. Try again.", true); }
     } else if (e.target.closest(".exp")) {
       open.has(item.id) ? open.delete(item.id) : open.add(item.id); render();
-      if (open.has(item.id)) $(`.item[data-id="${item.id}"] textarea`, body)?.focus();
+      if (open.has(item.id) && isOwner) $(`.item[data-id="${item.id}"] textarea`, body)?.focus();
     }
   });
   body.addEventListener("change", async e => {
-    const fld = e.target.dataset.f; if (!fld) return;
+    const fld = e.target.dataset.f; if (!fld || !isOwner) return;
     const it = e.target.closest(".item"); const item = items.find(x => x.id === it.dataset.id);
     let v = e.target.value.trim() || null;
     if (fld === "link" && v && !/^https?:\/\//.test(v)) v = "https://" + v;
