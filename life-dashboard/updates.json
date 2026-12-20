@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "15 Dec 2026",
+   "text": "Joey now knows what's going on in your room"
+  },
+  {
+   "date": "15 Dec 2026",
    "text": "The code is public again, cleaned"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "Joey can use the Toolbox"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "23 more Toolbox tools"
   }
  ]
 }
