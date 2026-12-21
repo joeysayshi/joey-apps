@@ -2982,6 +2982,10 @@ window.joeyProject=open;
   });
 })();
 </script>
-<script type="module" src="/glass/liquid-glass.js"></script>
+<script>/* Liquid Glass: computers only, loaded after the intro when the browser is idle */
+(function(){if(window.__lite||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var go=function(){var s=document.createElement("script");s.type="module";s.src="/glass/liquid-glass.js";document.body.appendChild(s)};
+var idle=function(){"requestIdleCallback" in window?requestIdleCallback(go,{timeout:4000}):setTimeout(go,1500)};
+if(document.documentElement.classList.contains("intro"))addEventListener("introdone",function(){setTimeout(idle,800)},{once:true});else addEventListener("load",idle,{once:true})})();</script>
 </body>
 </html>

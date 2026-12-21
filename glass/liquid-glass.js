@@ -14605,10 +14605,7 @@ function ty({
 }
 const ey = [
   { sel: ".wreck-btn", material: "tinted" },
-  { sel: ".ask-fab", material: "tinted" },
-  { sel: ".top .nav .cta", material: "tinted" },
-  { sel: ".btn.solid, .btn.sunny", material: "tinted" },
-  { sel: ".btn:not(.solid):not(.sunny)", material: "clear", blur: 2, tint: 0.5 }
+  { sel: ".ask-fab", material: "tinted" }
 ];
 function sr() {
   if (document.documentElement.dataset.glass) return;
