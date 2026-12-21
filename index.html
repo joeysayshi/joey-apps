@@ -336,7 +336,8 @@ header.top.hide{transform:translateY(-100%)}
 .h3-lab.l4{bottom:2%;left:0;border-left-color:var(--sun)}
 @media (max-width:520px){.h3-lab.l2{display:none}}
 .h3-fallback{position:absolute;inset:18% 20%;display:grid;align-content:center;gap:6%}
-.h3-fallback i{display:block;height:13%;border-radius:999px;border:2px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.h3-fallback i{display:block;height:13%;border-radius:8px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transform:skewX(-14deg) translateX(calc((var(--k,0) - 2) * 7%))}
+.h3-fallback i:nth-child(1){--k:0}.h3-fallback i:nth-child(2){--k:1}.h3-fallback i:nth-child(3){--k:2}.h3-fallback i:nth-child(4){--k:3}.h3-fallback i:nth-child(5){--k:4}
 .h3-fallback i:nth-child(1){background:#fff}.h3-fallback i:nth-child(2){background:var(--sun)}.h3-fallback i:nth-child(3){background:var(--cobalt)}.h3-fallback i:nth-child(4){background:var(--pink)}.h3-fallback i:nth-child(5){background:var(--lime)}
 .hero h1 em{font-style:normal;background:var(--sun);padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hero .lede{font-size:21px;color:var(--mute);max-width:26em}
