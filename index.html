@@ -808,9 +808,9 @@ footer{background:var(--night);border-top:1px solid var(--night-2);overflow:hidd
 .toolbox > .wrap{width:100%}
 .tb-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
 .tb-head b{font-family:var(--cond);font-weight:800;font-size:clamp(34px,4vw,54px);text-transform:uppercase;line-height:1}
-.tb-row{display:flex;width:max-content;gap:10px;animation:tb 40s linear infinite}
-.tb-row.rev{animation-direction:reverse;animation-duration:46s}
-.toolbox:hover .tb-row{animation-play-state:paused}
+.tb-row{display:flex;width:max-content;gap:10px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:translate}
+.tb-row.grab{cursor:grabbing}
+.tb-row:focus-visible{outline-offset:-3px}
 @keyframes tb{to{transform:translateX(-33.3333%)}}
 .tool{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--ink);border-radius:99px;padding:9px 16px 9px 10px;font-weight:600;font-size:16px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
 .tool i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 11px/1 var(--mono);font-style:normal;color:#fff;background:var(--c,var(--ink))}
@@ -2004,6 +2004,29 @@ const toolHTML=list=>list.map(([n,i,c])=>`<span class="tool"><i style="--c:${c};
 const half=Math.ceil(TOOLS.length/2),r1=TOOLS.slice(0,half),r2=TOOLS.slice(half);
 $("#tb1").innerHTML=toolHTML(r1)+toolHTML(r1)+toolHTML(r1);$("#tb2").innerHTML=toolHTML(r2)+toolHTML(r2)+toolHTML(r2);
 if(RM){$("#tb1").innerHTML=toolHTML(TOOLS);$("#tb2").remove()}
+/* toolbox rows: drift on their own, but you can drag, swipe, wheel sideways or use arrow keys to scroll them yourself */
+if(!RM){(function(){
+  const box=document.querySelector(".toolbox");if(!box)return;
+  const rows=[["#tb1",-1,40],["#tb2",1,46]].map(([s,dir,sec])=>({el:$(s),dir,sec,x:0,v:0,w:1,drag:false,lx:0,lt:0,init:false}));
+  let hover=false,vis=false,last=0,raf=0;
+  const measure=()=>rows.forEach(r=>{r.w=Math.max(1,r.el.scrollWidth/3);if(!r.init){r.x=r.dir>0?-r.w:0;r.init=true}});
+  const wrap=r=>{while(r.x>0)r.x-=r.w;while(r.x<=-r.w)r.x+=r.w};
+  const paint=r=>{r.el.style.translate=r.x.toFixed(1)+"px 0"};
+  const tick=t=>{raf=0;if(!vis)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+    rows.forEach(r=>{if(!r.drag){const target=hover?0:r.dir*r.w/r.sec;r.v+=(target-r.v)*Math.min(1,dt*4);r.x+=r.v*dt;wrap(r);paint(r)}});
+    raf=requestAnimationFrame(tick)};
+  const start=()=>{if(!raf){last=0;raf=requestAnimationFrame(tick)}};
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){measure();start()}}).observe(box);
+  addEventListener("resize",measure);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+  box.addEventListener("mouseenter",()=>hover=true);box.addEventListener("mouseleave",()=>hover=false);
+  rows.forEach(r=>{const el=r.el;el.tabIndex=0;el.setAttribute("role","group");el.setAttribute("aria-label","Tools, drag or use arrow keys to scroll");
+    el.addEventListener("pointerdown",e=>{if(e.button)return;r.drag=true;r.lx=e.clientX;r.lt=performance.now();r.v=0;el.classList.add("grab");try{el.setPointerCapture(e.pointerId)}catch(_){}});
+    el.addEventListener("pointermove",e=>{if(!r.drag)return;const now=performance.now(),dx=e.clientX-r.lx,dtm=Math.max(1,now-r.lt);r.x+=dx;wrap(r);paint(r);r.v=r.v*.6+(dx/dtm*1000)*.4;r.lx=e.clientX;r.lt=now});
+    const up=()=>{if(!r.drag)return;r.drag=false;el.classList.remove("grab");if(performance.now()-r.lt>90)r.v=0};
+    el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+    el.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();r.v+=(e.key==="ArrowLeft"?1:-1)*500}})});
+  box.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();rows.forEach(r=>{r.x-=e.deltaX;wrap(r);paint(r)})}},{passive:false});
+})()}
 
 /* ---------- command palette ---------- */
 const go=id=>{const a=document.createElement("a");a.href=id;a.setAttribute("data-scr","");a.style.display="none";document.body.appendChild(a);a.click();a.remove()};
