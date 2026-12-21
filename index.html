@@ -1188,7 +1188,7 @@ html.dz-open{overflow:hidden}
         <p class="mono kick">Joey Summers · Website creator, Sydney</p>
         <h1 class="kin" aria-label="I build websites, apps and odd little machines"><span class="kl" aria-hidden="true"><span style="--i:0">I build</span></span><span class="kl" aria-hidden="true"><em class="rot" id="rot" style="--i:1"><span>websites</span></em></span><span class="kl" aria-hidden="true"><span style="--i:2">&amp; odd little</span></span><span class="kl" aria-hidden="true"><span style="--i:3">machines</span></span></h1>
         <div class="h3-sub">
-          <p class="lede">I'm Joey. Every site I make is built in layers, from scratch. Move your mouse over the stack, then scroll.</p>
+          <p class="lede">I'm Joey. Every site I make is built from scratch, with moving parts that all orbit the idea. Move your mouse over it, then scroll.</p>
           <div class="ctas">
             <a class="btn solid" href="#hire" data-scr data-cur="QUOTE">Get a website →</a>
             <a class="btn ghost" href="#lifedash" data-scr data-cur="SEE IT">See Life Dashboard</a>
@@ -1199,10 +1199,10 @@ html.dz-open{overflow:hidden}
       <div class="h3-stage" id="h3Stage" aria-hidden="true">
         <canvas id="h3Canvas"></canvas>
         <div class="h3-fallback" id="h3Fallback" hidden><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="h3-lab l1 mono"><b>Layer 05</b> Content<br><span id="labRot">rot 0.0°</span></span>
-        <span class="h3-lab l2 mono"><b>Layer 03</b> Design<br><span id="labTilt">tilt 0.0° / 0.0°</span></span>
-        <span class="h3-lab l3 mono"><b>Layer 01</b> Code<br><span id="labSpread">spread 0.00</span></span>
-        <span class="stack-hint">Click to rebuild it</span><span class="h3-lab l4 mono"><span id="labFps">— fps</span> · WebGL</span>
+        <span class="h3-lab l1 mono"><b>Orbit</b> Content<br><span id="labRot">rot 0.0°</span></span>
+        <span class="h3-lab l2 mono"><b>Core</b> Design<br><span id="labTilt">tilt 0.0° / 0.0°</span></span>
+        <span class="h3-lab l3 mono"><b>Pull</b> Code<br><span id="labSpread">spread 0.00</span></span>
+        <span class="stack-hint">Click to shake it</span><span class="h3-lab l4 mono"><span id="labFps">— fps</span> · WebGL</span>
       </div>
     </div>
 
@@ -2116,14 +2116,16 @@ function egg(t){const el=$("#eggToast");el.textContent=t;el.classList.add("show"
       sh.lineTo(x+rad,y+d);sh.quadraticCurveTo(x,y+d,x,y+d-rad);sh.lineTo(x,y+rad);sh.quadraticCurveTo(x,y,x+rad,y);
       const g=new THREE.ExtrudeGeometry(sh,{depth:h-.36,bevelEnabled:true,bevelThickness:.18,bevelSize:.18,bevelSegments:8,curveSegments:24});
       g.rotateX(-Math.PI/2);g.center();return g}
-    const COLS=[0xC8F25A,0xFF8AD8,0x3D5AFE,0xFFD23E,0xFFFFFF];
+    const COLS=[0x3D5AFE,0xFFD23E,0xFF8AD8,0xC8F25A,0xFFFFFF];
     const group=new THREE.Group();scene.add(group);
-    const layers=COLS.map((c,i)=>{const m=new THREE.Mesh(slab(3.4,2.4,.62,.55),new THREE.MeshPhysicalMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:.28,metalness:0,clearcoat:1,clearcoatRoughness:.18}));
-      m.userData.base=(i-2)*.72;m.position.y=m.userData.base;group.add(m);return m});
+    const mk=c=>new THREE.MeshPhysicalMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:.25,metalness:0,clearcoat:1,clearcoatRoughness:.15});
+    const geos=[new THREE.TorusKnotGeometry(1.2,.4,220,36,2,3),new THREE.SphereGeometry(.46,40,28),new THREE.OctahedronGeometry(.56),new THREE.IcosahedronGeometry(.5),new THREE.BoxGeometry(.72,.72,.72)];
+    const orb=[null,{r:2.5,ph:0,sp:.9,tl:.5},{r:3.0,ph:1.6,sp:-.7,tl:-.35},{r:2.7,ph:3.2,sp:.6,tl:.9},{r:3.3,ph:4.7,sp:-.5,tl:-.8}];
+    const layers=geos.map((g,i)=>{const m=new THREE.Mesh(g,mk(COLS[i]));m.userData=Object.assign({base:0},orb[i]||{});group.add(m);return m});
     // soft contact shadow
     const sc=document.createElement("canvas");sc.width=sc.height=128;const sx=sc.getContext("2d");const gr=sx.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,"rgba(20,21,27,.32)");gr.addColorStop(1,"rgba(20,21,27,0)");sx.fillStyle=gr;sx.fillRect(0,0,128,128);
     const shadow=new THREE.Mesh(new THREE.PlaneGeometry(6,4.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
-    shadow.rotation.x=-Math.PI/2;shadow.position.y=-2.4;scene.add(shadow);
+    shadow.rotation.x=-Math.PI/2;shadow.position.y=-2.9;scene.add(shadow);
     group.rotation.set(.18,-.6,0);
     function size(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
     size();addEventListener("resize",size);
@@ -2158,15 +2160,14 @@ function egg(t){const el=$("#eggToast");el.textContent=t;el.classList.add("show"
       window.__stackBoost=(window.__stackBoost||0)*Math.pow(.2,dt);const sp=Math.max(0,Math.min(1,scrollY/(innerHeight*.7)))+(window.__stackBoost||0)*1.6;
       tx+=(my*.22-tx)*Math.min(1,dt*4);ty+=(mx*.45-ty)*Math.min(1,dt*4);
       group.rotation.x=.18+tx;group.rotation.y=-.6+ty+(RMq?0:Math.sin(t*.35)*.12);
+      const tt=RMq?0:t,uu=restackAt?(now-restackAt)/1000:99;
       layers.forEach((m,i)=>{
-        const delay=i*.14,k=RMq?1:Math.max(0,Math.min(1,(t-.2-delay)/.7)),e=1-Math.pow(1-k,3)*(1-k*.0)+(k<1?Math.sin(k*Math.PI)*.08:0);
-        const drop=(1-Math.min(1,e))*6;
-        let off=0,spin=0;const u=restackAt?(now-restackAt)/1000:99;
-        if(u<2.6){const o=Math.max(0,Math.min(1,(u-(4-i)*.06)/.32)),k=Math.max(0,Math.min(1,(u-.5-i*.14)/.7));
-          off=k>0?(1-bounce(k))*9:o*o*9;spin=(k>0?1-k:o)*(i%2?.7:-.7)}
-        m.position.y=m.userData.base*(1+sp*1.15)+drop+off+(RMq?0:Math.sin(t*1.4+i*.9)*.035);
-        m.rotation.y=(i===layers.length-1?(RMq?.3:Math.sin(t*.8)*.35+sp*.8):(i-2)*sp*.12)+spin;
-        m.material.opacity=1;
+        const k=RMq?1:Math.max(0,Math.min(1,(t-.2-i*.14)/.7)),e=1-Math.pow(1-k,3)+(k<1?Math.sin(k*Math.PI)*.12:0);
+        const pulse=uu<1.4?Math.sin(uu/1.4*Math.PI):0;
+        if(i===0){m.rotation.set(tt*.35+pulse*2,tt*.55+sp*2.2+pulse*3,0);m.position.y=Math.sin(tt*1.1)*.14;m.scale.setScalar(Math.max(.001,e)*(1+sp*.15+pulse*.3));}
+        else{const o=m.userData,a=o.ph+tt*o.sp*(1+sp*2)+pulse*o.sp*5,R=o.r*(1+sp*.35)+pulse*1.4;
+          m.position.set(Math.cos(a)*R,Math.sin(a)*R*Math.sin(o.tl)*.6+Math.sin(tt*1.3+i)*.12,Math.sin(a)*R*Math.cos(o.tl)*.9);
+          m.rotation.x+=dt*(.8+i*.2);m.rotation.y+=dt*(1+i*.15);m.scale.setScalar(Math.max(.001,e));}
       });
       shadow.scale.setScalar(1+sp*.35);shadow.material.opacity=1-sp*.4;
       R.render(scene,cam);
@@ -2182,7 +2183,7 @@ function egg(t){const el=$("#eggToast");el.textContent=t;el.classList.add("show"
   addEventListener("three:ready",()=>{if(!started)boot()});
   if(window.__lite){fallback();stage.querySelector(".stack-hint").textContent="Tap for 3D";
     stage.addEventListener("click",function once(){stage.removeEventListener("click",once);stage.querySelector(".stack-hint").textContent="Loading 3D…";window.__load3d();},{passive:true});
-    addEventListener("three:ready",()=>{started=false;fb.hidden=true;boot();const h=stage.querySelector(".stack-hint");if(h)h.textContent="Tap to rebuild it"});}
+    addEventListener("three:ready",()=>{started=false;fb.hidden=true;boot();const h=stage.querySelector(".stack-hint");if(h)h.textContent="Tap to shake it"});}
   else if(document.readyState==="complete")tryBoot(80);else addEventListener("load",()=>tryBoot(80));
 })();
 
