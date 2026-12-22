@@ -629,6 +629,7 @@ async function route() {
   if (isOwner) { markNav(); refreshBadges(); $("#appView").classList.add("with-side"); }
   if (isOwner && parts[0] === "analytics") return viewAnalytics(main, parts[1]);
   if (isOwner && parts[0] === "seo") return viewSeo(main);
+  if (isOwner && parts[0] === "socials") return viewSocials(main);
   if (isOwner && parts[0] === "ask") return viewAsk(main);
   if (isOwner && parts[0] === "settings") return viewSettings(main);
   if (isOwner && parts[0] === "projects") return viewProjects(main);
@@ -676,7 +677,7 @@ async function viewDashboard(main) {
   main.innerHTML = `
     <p class="mono muted">${new Date().toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", timeZone: "Australia/Sydney" })}</p>
     <h1 class="dash-hello">${hi}, ${esc(first)}</h1>
-    <div class="quick" style="margin-top:20px"><button class="btn primary" id="newProj">+ New website</button><a class="btn" href="#/email/compose">Write an email</a><a class="btn" href="#/newsletter">The Weekly</a><a class="btn" href="#/domains">Find a domain</a><a class="btn" href="#/email/automations">Automations</a></div>
+    <div class="quick" style="margin-top:20px"><button class="btn primary" id="newProj">+ New website</button><a class="btn" href="#/email/compose">Write an email</a><a class="btn" href="#/newsletter">The Weekly</a><a class="btn" href="#/domains">Find a domain</a><a class="btn" href="#/socials">Socials</a><a class="btn" href="#/email/automations">Automations</a></div>
     <div id="gmailNote"></div>
     <div class="stats">
       <a class="stat" href="#projects"><div class="n tnum">${projects.length}</div><div class="l">websites · ${live} live</div></a>
@@ -1395,6 +1396,22 @@ function autoDialog(a, tpls, projects, done) {
 // Vercel list prices in USD for 1 year, read from Vercel on 4 Dec 2026. Premium names can cost more.
 const TLD_PRICES = { com: [12.03, 12.03], net: [13.5, 13.5], app: [9.99, 15], dev: [9.99, 13], studio: [21.99, 45], io: [14.99, 46], co: [2.99, 24.8], site: [1.49, 27], xyz: [1.99, 14.29], design: [19.99, 56.25] };
 const PRICES_CHECKED = "4 Dec 2026";
+// Life Dashboard socials (Instagram + TikTok through Zernio). The live dashboard runs in Claude, so this page links to it.
+const SOCIALS_URL = "https://claude.ai/artifact/VnMQo3MDbqp47AEkRryw3q";
+function viewSocials(main) {
+  crumbs([["Home", "#/"], ["Socials", ""]]);
+  main.innerHTML = `<div class="page-head"><div><p class="mono muted">Owner only</p><h1>Socials</h1></div></div>
+    <section class="panel" style="max-width:760px">
+      <h2>Life Dashboard socials</h2>
+      <p class="muted" style="margin:6px 0 16px">Stats, the posting calendar, a composer and the comments and messages inbox for Instagram and TikTok, through Zernio. It opens in Claude, signed in as you.</p>
+      <div class="quick" style="margin:0"><a class="btn primary" href="${SOCIALS_URL}" target="_blank" rel="noopener">Open the Socials dashboard ↗</a></div>
+    </section>
+    <section class="panel" style="max-width:760px;margin-top:16px">
+      <h2>Accounts</h2>
+      <div class="quick" style="margin:10px 0 0"><a class="btn" href="https://www.instagram.com/lifedashboard1/" target="_blank" rel="noopener">Instagram ↗</a><a class="btn" href="https://www.tiktok.com/@life..dashboard" target="_blank" rel="noopener">TikTok ↗</a></div>
+      <p class="muted" style="font-size:14px;margin:14px 0 0">A new video goes out automatically every Tuesday and Friday at 6 pm Brisbane time.</p>
+    </section>`;
+}
 function viewDomains(main, q) {
   crumbs([["Home", "#/"], ["Domain finder", ""]]);
   let recent = []; try { recent = JSON.parse(localStorage.getItem("studio.domainSearches") || "[]"); } catch {}
@@ -1609,7 +1626,7 @@ async function nlIssues(body) {
 const NAV = [
   ["Overview", [["", "Home", "home"], ["analytics", "Analytics", "chart"], ["seo", "SEO & health", "search"]]],
   ["People", [["email/inbox", "Inbox", "inbox", "inbox"], ["newsletter", "The Weekly", "news", "subs"], ["ask", "Ask AI", "spark"]]],
-  ["Work", [["projects", "Websites", "grid"], ["email/outbox", "Email", "mail", "mail"], ["domains", "Domains", "globe"]]],
+  ["Work", [["projects", "Websites", "grid"], ["email/outbox", "Email", "mail", "mail"], ["domains", "Domains", "globe"], ["socials", "Socials", "share"]]],
   ["You", [["settings", "Settings & app", "gear"]]]
 ];
 const ICONS = {
@@ -1623,7 +1640,8 @@ const ICONS = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
-  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>'
 };
 const icon = k => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 
