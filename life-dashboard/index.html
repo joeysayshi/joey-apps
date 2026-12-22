@@ -16,9 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:site_name" content="Joey Summers">
 <meta property="og:title" content="Life Dashboard · Mac app by Joey Summers">
-<meta property="og:description" content="Life Dashboard is a personal Mac app by Joey Summers that keeps your day, messages, home and projects in one place.">
+<meta property="og:description" content="A free Mac app for your whole day, with an AI called Joey. Download the beta and explore it.">
 
-<meta name="description" content="Life Dashboard is a personal Mac app by Joey Summers that keeps his day, messages, home and projects in one place.">
+<meta name="description" content="Life Dashboard is a free Mac app by Joey Summers for your whole day: tasks, habits, focus, journal, mail and music, with an AI called Joey you can talk to. Download the beta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -37,29 +37,63 @@ a{color:var(--acc)}
 .updates time{flex:0 0 92px;color:var(--dim);font-size:14px;padding-top:2px}
 .skel{height:18px;margin:12px 0;border-radius:4px;background:linear-gradient(90deg,#ebe6db,#f6f3ec,#ebe6db);background-size:200% 100%;animation:sh 1.2s infinite}
 @keyframes sh{to{background-position:-200% 0}}
+.dl{display:inline-flex;align-items:center;gap:12px;margin:18px 0 6px;padding:16px 26px;border-radius:14px;background:#0e1520;color:#fff;text-decoration:none;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:1px;text-transform:uppercase}
+.dl:hover{background:#1d2a40}.dl svg{flex:0 0 auto}
+.small{font-size:14px;color:var(--dim);margin:4px 0 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:30px;height:30px;border-radius:50%;background:#0e1520;color:#fff;font:700 16px/30px Barlow,sans-serif;text-align:center}
+.tour{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 0}
+.tour div{background:#fff;border:1px solid #e3ddd0;border-radius:14px;padding:14px 16px}
+.tour b{display:block;font:700 19px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.tour p{margin:0;font-size:15px;line-height:1.45;color:#3a4452}
+.note{background:#fff;border-left:4px solid #2a5bd7;border-radius:8px;padding:12px 16px;font-size:15px}
+kbd{font:600 13px/1 ui-monospace,monospace;background:#eee8dc;border-radius:4px;padding:2px 6px}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid #d9d3c6;font-size:14px;color:var(--dim)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Life Dashboard", "alternateName": "Life Dashboard for Mac", "url": "https://www.joeysbarmitzvah.com/life-dashboard/", "image": "https://www.joeysbarmitzvah.com/og/ld.jpg", "description": "Life Dashboard is a Mac app by Joey Summers that keeps your day, messages, home and projects in one place, with a built-in assistant.", "applicationCategory": "LifestyleApplication", "operatingSystem": "macOS", "author": {"@type": "Person", "@id": "https://www.joeysbarmitzvah.com/#joey", "name": "Joey Summers", "url": "https://www.joeysbarmitzvah.com/"}, "creator": {"@type": "Person", "@id": "https://www.joeysbarmitzvah.com/#joey", "name": "Joey Summers", "url": "https://www.joeysbarmitzvah.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Joey Summers", "item": "https://www.joeysbarmitzvah.com/"}, {"@type": "ListItem", "position": 2, "name": "Life Dashboard", "item": "https://www.joeysbarmitzvah.com/life-dashboard/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Life Dashboard", "alternateName": "Life Dashboard for Mac", "url": "https://www.joeysbarmitzvah.com/life-dashboard/", "image": "https://www.joeysbarmitzvah.com/og/ld.jpg", "description": "Life Dashboard is a Mac app by Joey Summers that keeps your day, messages, home and projects in one place, with a built-in assistant.", "applicationCategory": "LifestyleApplication", "operatingSystem": "macOS 15 or later (Apple silicon)", "downloadUrl": "https://www.joeysbarmitzvah.com/downloads/LifeDashboard-Mac.dmg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "author": {"@type": "Person", "@id": "https://www.joeysbarmitzvah.com/#joey", "name": "Joey Summers", "url": "https://www.joeysbarmitzvah.com/"}, "creator": {"@type": "Person", "@id": "https://www.joeysbarmitzvah.com/#joey", "name": "Joey Summers", "url": "https://www.joeysbarmitzvah.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Joey Summers", "item": "https://www.joeysbarmitzvah.com/"}, {"@type": "ListItem", "position": 2, "name": "Life Dashboard", "item": "https://www.joeysbarmitzvah.com/life-dashboard/"}]}]}</script>
 </head>
 <body>
 <main>
 <a class="top" href="../">&larr; Joey Summers</a>
 <h1>Life Dashboard</h1>
-<p class="lede">A personal Mac app by Joey Summers that keeps his day, messages, home and projects in one place.</p>
+<p class="lede">One Mac app for your whole day, with an AI called Joey you can talk to. I'm building it in public, and the beta is free.</p>
+<a class="dl" href="https://www.joeysbarmitzvah.com/downloads/LifeDashboard-Mac.dmg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Mac</a>
+<p class="small">Free beta &middot; macOS 15 or later &middot; Macs with Apple silicon (M1 or newer)</p>
 
-<h2>What it does</h2>
-<ul>
-<li>Shows today at a glance: tasks, calendar, habits, goals and a morning briefing.</li>
-<li>Reads Joey's Gmail inbox so he can see and search his mail without leaving the app.</li>
-<li>Runs a full-screen assistant called Joey that he can talk or type to.</li>
-<li>Controls his home, printer, music and Mac from one screen.</li>
-</ul>
+<h2>Opening it the first time</h2>
+<p>The beta isn't notarised by Apple yet, so your Mac will warn you the first time. It's one extra step:</p>
+<ol class="steps">
+<li>Open the download and drag <b>Life Dashboard</b> into <b>Applications</b>.</li>
+<li>Open it from Applications. When your Mac says it can't be opened, click <b>Done</b>.</li>
+<li>Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to Life Dashboard.</li>
+<li>Click <b>Open</b> to confirm. From then on it opens like any other app.</li>
+</ol>
 
-<h2>Who it's for</h2>
-<p>Life Dashboard is built by Joey for his own use on his own Mac. It is not sold or offered to the public.</p>
+<h2>Explore the features</h2>
+<div class="tour">
+<div><b>Today</b><p>Your tasks, calendar, habits and a morning briefing on one screen.</p></div>
+<div><b>Joey</b><p>Type or talk to Joey. Turn on Hey Joey and just say his name, even from across the room.</p></div>
+<div><b>Full-screen Joey</b><p>A full-screen assistant that shows answers as cards, maps and 3D models.</p></div>
+<div><b>Habits &amp; goals</b><p>Daily habits with streaks, goals and a year of history.</p></div>
+<div><b>Focus</b><p>Focus blocks with a timer, Do Not Disturb and music that starts and stops with you.</p></div>
+<div><b>Journal &amp; review</b><p>A journal, plus weekly, monthly and yearly reviews written for you.</p></div>
+<div><b>Mail &amp; music</b><p>Your Gmail inbox and Spotify without leaving the app.</p></div>
+<div><b>Control your Mac</b><p>Brightness, sound, apps and a launcher. Ask Joey to do things on your Mac for you.</p></div>
+<div><b>Hand Mouse</b><p>Move the cursor with your hand in front of the camera.</p></div>
+<div><b>Joey notices</b><p>Switch it on and Joey says something about what you're doing now and then.</p></div>
+<div><b>Toolbox</b><p>Timers, alarms, sticky notes, calculators and little games.</p></div>
+<div><b>And more</b><p>Weather, parcel tracking, Translate, your 3D printer, and ⌘K to find anything.</p></div>
+</div>
+
+<h2>Joey's brain</h2>
+<p>Joey runs on Claude, by Anthropic. Either create a free Life Dashboard account and top up with $1 credit packs, or paste in your own Anthropic API key and pay Anthropic directly.</p>
+
+<h2>What's in the free download</h2>
+<p class="note">The download is the same app I use, minus the parts that only work with my own setup: Tap In, the security camera, the iPhone app and phone remote, room awareness, Home Control and my desk light. Gmail and Google Home need Google sign-in, which Google is still reviewing, so they may not work for everyone yet.</p>
 
 <h2>Google sign-in</h2>
-<p>When Joey connects his Google account, Life Dashboard asks for read-only access to Gmail, and, only if he turns it on, Google Assistant to control his Google Home devices. How that data is handled is set out in the <a href="privacy.html">privacy policy</a>.</p>
+<p>If you connect a Google account, Life Dashboard asks for read-only access to Gmail and, only if you turn it on, Google Assistant to control your Google Home devices. How that data is handled is set out in the <a href="privacy.html">privacy policy</a>.</p>
 
 <h2>What's new</h2>
 <p class="lede" id="updated" style="font-size:16px"></p>
