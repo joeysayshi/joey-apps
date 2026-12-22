@@ -49,6 +49,26 @@ a{color:var(--acc)}
 .tour p{margin:0;font-size:15px;line-height:1.45;color:#3a4452}
 .note{background:#fff;border-left:4px solid #2a5bd7;border-radius:8px;padding:12px 16px;font-size:15px}
 kbd{font:600 13px/1 ui-monospace,monospace;background:#eee8dc;border-radius:4px;padding:2px 6px}
+.nl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.nl input{flex:1 1 220px;min-height:48px;padding:10px 14px;border:1px solid #cfc8b8;border-radius:12px;font:16px/1.2 inherit;background:#fff;color:#0e1520}
+.nl button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#0e1520;color:#fff;font:700 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.6px;text-transform:uppercase;cursor:pointer}
+.nl button:disabled{opacity:.6}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#bt{position:fixed;right:16px;bottom:16px;z-index:50;font:15px/1.45 system-ui,sans-serif}
+#btOpen{width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 40% 35%,#E4FAFF,#40DBFF 55%,#1BA9D6);box-shadow:0 0 0 4px #0A1220,0 8px 24px rgba(0,0,0,.35)}
+#btBox{position:absolute;right:0;bottom:74px;width:min(360px,calc(100vw - 32px));background:#0A1220;color:#F2F6FA;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.4);overflow:hidden;display:none}
+#bt.open #btBox{display:block}
+#btHead{padding:14px 16px;background:#121C2E;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+#btHead button{background:none;border:0;color:#8A9BB4;font-size:22px;cursor:pointer;min-width:44px;min-height:44px}
+#btLog{height:300px;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.bm{max-width:85%;padding:9px 12px;border-radius:14px;background:#1B2740;white-space:pre-wrap}
+.bm.me{align-self:flex-end;background:#40DBFF;color:#0A1220}
+#btChips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+#btChips button{background:#121C2E;color:#CFF6FF;border:1px solid #22304A;border-radius:999px;padding:6px 10px;font:13px system-ui;cursor:pointer;min-height:36px}
+#btForm{display:flex;gap:6px;padding:10px;border-top:1px solid #22304A}
+#btForm input{flex:1;min-height:44px;border-radius:12px;border:1px solid #22304A;background:#121C2E;color:#F2F6FA;padding:8px 12px;font-size:16px}
+#btForm button{min-height:44px;border:0;border-radius:12px;background:#C8FF5A;color:#0A1220;font-weight:700;padding:0 14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#bt *{transition:none!important}}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid #d9d3c6;font-size:14px;color:var(--dim)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Life Dashboard", "alternateName": "Life Dashboard for Mac", "url": "https://www.joeysbarmitzvah.com/life-dashboard/", "image": "https://www.joeysbarmitzvah.com/og/ld.jpg", "description": "Life Dashboard is a Mac app by Joey Summers that keeps your day, messages, home and projects in one place, with a built-in assistant.", "applicationCategory": "LifestyleApplication", "operatingSystem": "macOS 15 or later (Apple silicon)", "downloadUrl": "https://www.joeysbarmitzvah.com/downloads/LifeDashboard-Mac.dmg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "author": {"@type": "Person", "@id": "https://www.joeysbarmitzvah.com/#joey", "name": "Joey Summers", "url": "https://www.joeysbarmitzvah.com/"}, "creator": {"@type": "Person", "@id": "https://www.joeysbarmitzvah.com/#joey", "name": "Joey Summers", "url": "https://www.joeysbarmitzvah.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Joey Summers", "item": "https://www.joeysbarmitzvah.com/"}, {"@type": "ListItem", "position": 2, "name": "Life Dashboard", "item": "https://www.joeysbarmitzvah.com/life-dashboard/"}]}]}</script>
@@ -95,6 +115,15 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid #d9d3c6;font-size:1
 <h2>Google sign-in</h2>
 <p>If you connect a Google account, Life Dashboard asks for read-only access to Gmail and, only if you turn it on, Google Assistant to control your Google Home devices. How that data is handled is set out in the <a href="privacy.html">privacy policy</a>.</p>
 
+<h2 id="updates">Get the updates</h2>
+<p>One short email a month with what's new in Life Dashboard. No spam, and reply "stop" any time to unsubscribe.</p>
+<form id="nl" class="nl" novalidate>
+<label for="nlEmail" class="vh">Your email</label>
+<input id="nlEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<button type="submit">Sign me up</button>
+</form>
+<p class="small" id="nlMsg" aria-live="polite"></p>
+
 <h2>What's new</h2>
 <p class="lede" id="updated" style="font-size:16px"></p>
 <ul class="updates" id="updates" aria-live="polite"></ul>
@@ -118,6 +147,64 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid #d9d3c6;font-size:1
 
 <footer><a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of service</a> &middot; Contact: <a href="mailto:joeylsummers@gmail.com">joeylsummers@gmail.com</a></footer>
 </main>
+<div id="bt">
+<div id="btBox" role="dialog" aria-label="Ask the butler">
+<div id="btHead"><span>Ask the butler <span style="color:#8A9BB4;font-weight:400">· quick answers</span></span><button type="button" id="btClose" aria-label="Close">×</button></div>
+<div id="btLog" aria-live="polite"></div>
+<div id="btChips"></div>
+<form id="btForm"><label for="btIn" class="vh">Your question</label><input id="btIn" placeholder="Ask about Life Dashboard" autocomplete="off"><button type="submit">Ask</button></form>
+</div>
+<button type="button" id="btOpen" aria-label="Ask the butler a question" aria-expanded="false"></button>
+</div>
+<script>
+{
+// The butler's quick answers: a fixed list, nothing is sent anywhere.
+const A = [
+  [/free|cost|price|pay|money|\$/, "The app itself is free while it's in beta. My brain runs on Claude: either top up with $1 credit packs, or paste in your own Anthropic key and pay Anthropic directly."],
+  [/windows|pc|linux|android/, "Mac only for now, I'm afraid. Macs with Apple silicon (M1 or newer) on macOS 15 or later."],
+  [/iphone|ios|ipad|phone|mobile/, "There is an iPhone companion, but it isn't public yet. The free download is the Mac app."],
+  [/intel|old mac|older/, "Sadly the beta needs an Apple silicon Mac (M1 or newer). Intel Macs aren't supported yet."],
+  [/install|open|warning|can't be opened|cannot|damaged|unidentified|anyway|security/, "Your Mac will be cautious the first time, as it should. Drag the app to Applications, open it, then go to System Settings, Privacy & Security, and click Open Anyway. The steps are just above."],
+  [/privacy|data|safe|secure|spy|camera|microphone|listen/, "Your things stay on your Mac unless you make an account, which syncs your tasks, habits and journal. What you ask me goes to Anthropic to answer it. Hey Joey and Hand Mouse only use the mic and camera when you switch them on. The privacy policy has every detail."],
+  [/who |made|built|developer|creator/, "I was built by Joey Summers, an indie developer in Sydney, who is building me in public on TikTok and Instagram."],
+  [/can you|abilit|feature|voice|hey joey|talk/, "Ask me things, have me run focus blocks, start timers, tidy your day, show answers as cards, maps and 3D models, or switch on Hey Joey and simply say my name."],
+  [/gmail|google|mail|home/, "Gmail and Google Home need Google sign-in, which Google is still reviewing, so they may not work for everyone just yet."],
+  [/update|newsletter|email me|news/, "There's a monthly email: pop your address into \"Get the updates\" on this page."],
+  [/what|about|does it do|explain|tell me/, "Life Dashboard is a Mac app for your whole day: tasks, habits, focus, journal, mail and music in one place, plus me, Joey, an assistant you can type or talk to. Do scroll up for the tour."],
+  [/hello|hi |hey|g'day|morning|evening/, "Good day to you. How may I help? Try one of the questions below."],
+  [/thank/, "A pleasure. Do enjoy the download."],
+];
+const chips = ["What is it?", "Is it free?", "Windows?", "How do I open it?", "Is my data safe?"];
+const log = document.getElementById('btLog'), box = document.getElementById('bt'), open = document.getElementById('btOpen');
+function say(t, me) { const d = document.createElement('div'); d.className = 'bm' + (me ? ' me' : ''); d.textContent = t; log.appendChild(d); log.scrollTop = log.scrollHeight; }
+function answer(q) { const l = q.toLowerCase(); const hit = A.find(([r]) => r.test(l)); return hit ? hit[1] : "I'm afraid that one is beyond my little list of answers. Joey reads every email: joeylsummers@gmail.com"; }
+function ask(q) { q = q.trim(); if (!q) return; say(q, true); setTimeout(() => say(answer(q)), 350); }
+document.getElementById('btChips').innerHTML = chips.map((c) => `<button type="button">${c}</button>`).join('');
+document.getElementById('btChips').addEventListener('click', (e) => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+document.getElementById('btForm').addEventListener('submit', (e) => { e.preventDefault(); const i = document.getElementById('btIn'); ask(i.value); i.value = ''; });
+let greeted = false;
+function toggle(v) { box.classList.toggle('open', v); open.setAttribute('aria-expanded', v); if (v && !greeted) { greeted = true; say("Good day. I'm Joey, the assistant inside Life Dashboard. What would you like to know?"); } if (v) document.getElementById('btIn').focus(); }
+open.addEventListener('click', () => toggle(!box.classList.contains('open')));
+document.getElementById('btClose').addEventListener('click', () => toggle(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+
+// Email sign-up: the public key can only add an address (it can't read the list).
+const f = document.getElementById('nl'), msg = document.getElementById('nlMsg');
+f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('nlEmail').value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "That email doesn't look quite right."; return; }
+  const b = f.querySelector('button'); b.disabled = true; msg.textContent = "You're in ✓"; // show it straight away, then save
+  try {
+    const r = await fetch('https://lncakveiajvhtvgweiaq.supabase.co/rest/v1/newsletter_signups', { method: 'POST', headers: { apikey: 'sb_publishable_Li8lRPzxqrAE4gWgIcWZ8w_mwhdK0lo', 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ email, source: 'life-dashboard-page' }) });
+    if (r.ok || r.status === 409) { f.reset(); msg.textContent = "You're in ✓ See you next month."; }
+    else msg.textContent = "Hmm, that didn't save. Try again in a minute.";
+  } catch { msg.textContent = "Hmm, that didn't save. Check your connection and try again."; }
+  b.disabled = false;
+});
+}
+</script>
+
 <script>!function(){try{if(localStorage.getItem("js.notrack"))return}catch(e){}if(!/joeysbarmitzvah\.com$|github\.io$/.test(location.hostname))return;var u="https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/track",d=JSON.stringify({u:location.href,r:document.referrer,t:document.title,w:innerWidth,z:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")});try{navigator.sendBeacon?navigator.sendBeacon(u,new Blob([d],{type:"text/plain"})):fetch(u,{method:"POST",body:d,keepalive:true})}catch(e){}}()</script>
 </body>
 </html>
