@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "22 Dec 2026",
+   "text": "Roast My Desk"
+  },
+  {
+   "date": "22 Dec 2026",
    "text": "Joey gives shorter answers, asks permission less, and uses the newest Opus"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "\"Pasta timer?\" on Ask Joey"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Saved timers on the welcome screen"
   }
  ]
 }
