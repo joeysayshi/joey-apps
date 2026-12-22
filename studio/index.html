@@ -1513,7 +1513,7 @@ function soOverviewTab(body, O) {
     <section class="panel chart-panel"><div class="panel-h"><div><h2>Views per day</h2>${help(`Views of the posts published on each day, last ${nDays} days. Zernio refreshes these about once an hour.`)}</div></div>
       ${barChart(byDay, "views", { label: "Views per day", unit: "views", h: 180 })}</section>
     <section class="panel so-nextp"><div><p class="kpi-l">Next up</p>
-        ${next ? `<p><b>${soLine(next.content)}</b> ${soChip(next.platform)}</p><p class="mono" style="color:var(--sun);margin:0">${esc(soWhen(next.at))}</p>` : `<p class="muted" style="margin:6px 0 0">Nothing scheduled right now. A new video goes out by itself every Tuesday and Friday at 6 pm Brisbane time.</p>`}</div>
+        ${next ? `<p><b>${soLine(next.content)}</b> ${soChip(next.platform)}</p><p class="mono" style="color:var(--sun);margin:0">${esc(soWhen(next.at))}</p>` : `<p class="muted" style="margin:6px 0 0">Nothing scheduled right now. A new video goes out by itself every day at 6 pm Brisbane time.</p>`}</div>
         <a class="btn small" href="#/socials/calendar">Open the calendar</a></section>
     <section class="panel"><h2>Best posts</h2>${help("Your posts with the most views in the last 90 days. Tap one to open it.")}
       ${top.length ? top.map(soPostRow).join("") : `<p class="muted">Nothing posted yet.</p>`}</section>
@@ -1556,7 +1556,7 @@ function soCalendarTab(body, O) {
     for (let i = 0; i < lead; i++) cells.push(`<div class="so-day pad"></div>`);
     for (let d = 1; d <= days; d++) {
       const dt = new Date(m0.getFullYear(), m0.getMonth(), d), list = by[key(dt)] || [], today = key(dt) === key(now);
-      const auto = !list.length && dt > now && (dt.getDay() === 2 || dt.getDay() === 5);
+      const auto = !list.length && dt > now;
       cells.push(`<div class="so-day ${today ? "today" : ""}"><span class="d">${d}</span>${list.map(it => `<span class="so-ev ${esc(it.status)}" title="${esc(SO_PLAT[it.platform] || it.platform)} · ${esc(it.status)}">${it.platform === "tiktok" ? "TT" : "IG"} ${soLine(it.content)}</span>`).join("")}${auto ? `<span class="so-ev auto">Auto video · 6 pm</span>` : ""}</div>`);
     }
     $("#soCal").innerHTML = `<div class="so-calh"><button class="btn small" id="soPrev" aria-label="Previous month">‹</button><b>${m0.toLocaleDateString("en-AU", { month: "long", year: "numeric" })}</b><button class="btn small" id="soNext" aria-label="Next month">›</button></div>
@@ -1566,7 +1566,7 @@ function soCalendarTab(body, O) {
   const upcoming = items.filter(it => it.status === "scheduled" && new Date(it.at) > now).sort((a, b) => new Date(a.at) - new Date(b.at));
   body.innerHTML = `<section class="panel" id="soCal"></section>
     <section class="panel"><h2>Coming up</h2>
-      ${upcoming.length ? upcoming.map(it => `<div class="row"><span class="mono" style="min-width:150px;color:var(--sun)">${esc(soWhen(it.at))}</span><span style="flex:1;min-width:0">${soLine(it.content)}</span>${soChip(it.platform)}</div>`).join("") : `<p class="muted">Nothing scheduled. The next automatic video is made and posted on the next Tuesday or Friday at 6 pm.</p>`}
+      ${upcoming.length ? upcoming.map(it => `<div class="row"><span class="mono" style="min-width:150px;color:var(--sun)">${esc(soWhen(it.at))}</span><span style="flex:1;min-width:0">${soLine(it.content)}</span>${soChip(it.platform)}</div>`).join("") : `<p class="muted">Nothing scheduled. The next automatic video is made and posted at 6 pm Brisbane time.</p>`}
       <p class="help"><span class="so-ev published">Posted</span> <span class="so-ev scheduled">Scheduled</span> <span class="so-ev auto">Automatic video (made on the day)</span></p></section>`;
   draw();
 }
