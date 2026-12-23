@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "23 Dec 2026",
+   "text": "Internet speed in the menu bar panel"
+  },
+  {
+   "date": "23 Dec 2026",
    "text": "Device batteries"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "14 Dec 2026",
    "text": "Projector modes"
-  },
-  {
-   "date": "14 Dec 2026",
-   "text": "Joey knows which app you're in and what you're working on"
   }
  ]
 }
