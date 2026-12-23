@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Low batteries on the welcome screen"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "Ask Joey about your batteries"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "22 Dec 2026",
    "text": "Joey gives shorter answers, asks permission less, and uses the newest Opus"
-  },
-  {
-   "date": "22 Dec 2026",
-   "text": "A free public download of Life Dashboard"
   }
  ]
 }
