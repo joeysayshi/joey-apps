@@ -164,7 +164,7 @@
   }
   .cabin-panel.active{ opacity:1; transform:translateY(0); }
   .cabin-panel .idx{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--amber); letter-spacing:.1em; margin-bottom:10px; display:block; }
-  .cabin-panel h3{ font-size:clamp(26px,3.4vw,38px); margin-bottom:12px; }
+  .cabin-panel h2{ font-family:'Overpass', sans-serif; margin:0; font-weight:800;  font-size:clamp(26px,3.4vw,38px); margin-bottom:12px; }
   .cabin-panel p{ font-size:15px; line-height:1.6; color:rgba(246,241,228,.75); margin:0 0 18px; }
   .cabin-panel .price{ font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--paper); background:rgba(255,255,255,.08); display:inline-block; padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.15); }
 
@@ -229,7 +229,7 @@
   @media (max-width:560px){ .benefit-grid{ grid-template-columns:1fr; } }
   .benefit-card{ position:relative; height:170px; border-radius:8px; background:var(--ink-2); border:1px solid rgba(255,255,255,.1); overflow:hidden; }
   .benefit-face{ position:absolute; inset:0; padding:22px; display:flex; flex-direction:column; justify-content:center; transition:opacity .4s var(--ease), transform .4s var(--ease); }
-  .benefit-old{ color:rgba(246,241,228,.5); }
+  .benefit-old{ color:rgba(246,241,228,.72); }
   .benefit-old .mark{ color:#D9645A; font-family:'IBM Plex Mono',monospace; font-size:13px; margin-bottom:10px; }
   .benefit-old .label{ font-family:'Overpass',sans-serif; font-weight:700; font-size:17px; text-decoration:line-through; text-decoration-color:rgba(217,100,90,.6); }
   .benefit-new{ opacity:0; transform:translateY(8px); }
@@ -256,7 +256,7 @@
   @media (max-width:560px){ .tips-grid{ grid-template-columns:1fr; } }
   .tip-card{ background:var(--ink-2); border:1px solid rgba(255,255,255,.1); border-radius:8px; padding:22px; }
   .tip-icon{ width:32px; height:32px; margin-bottom:14px; color:var(--amber); }
-  .tip-card h4{ font-family:'Overpass',sans-serif; font-weight:700; font-size:15px; margin-bottom:8px; }
+  .tip-card h3{ font-family:'Overpass',sans-serif; font-weight:700; font-size:15px; margin-bottom:8px; }
   .tip-card p{ font-size:13px; line-height:1.55; color:rgba(246,241,228,.6); margin:0; }
 
   /* ================= BOOKING PASS ================= */
@@ -325,13 +325,13 @@
   /* ================= FOOTER ================= */
   footer{ background:#081428; }
   .marquee{ overflow:hidden; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,.08); padding:16px 0; }
-  .marquee-track{ display:inline-block; animation:marquee 20s linear infinite; font-family:'Overpass',sans-serif; font-weight:800; font-size:15px; letter-spacing:.06em; color:rgba(246,241,228,.4); }
+  .marquee-track{ display:inline-block; animation:marquee 20s linear infinite; font-family:'Overpass',sans-serif; font-weight:800; font-size:15px; letter-spacing:.06em; color:rgba(246,241,228,.66); }
   .marquee-track span{ margin:0 22px; }
   @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
   footer .wrap{ padding-top:56px; padding-bottom:28px; }
   .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; margin-bottom:48px; }
   @media (max-width:780px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
-  .foot-grid h4{ font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--slate); margin:0 0 16px; }
+  .foot-grid h2{ font-weight:700;  font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--slate); margin:0 0 16px; }
   .foot-grid ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
   .foot-grid a{ text-decoration:none; font-size:14px; color:rgba(246,241,228,.75); }
   .foot-grid a:hover{ color:var(--amber); }
@@ -387,7 +387,7 @@
       <div class="hero-overlay" id="heroOverlay">
         <p class="eyebrow">SYD Departures · Live</p>
         <h1 class="flap-line" id="flapHeadline" aria-label="Aerofare: your gate is open" style="margin-top:0;font-size:inherit;font-weight:inherit;line-height:inherit"></h1>
-        <p class="sub">Search hundreds of routes and pick a cabin — from smart economy to a private first-class suite.</p>
+        <p class="sub">Search hundreds of routes and pick a cabin: from smart economy to a private first-class suite.</p>
         <div class="scroll-cue"><span>Scroll to explore</span><span class="chevron"></span></div>
       </div>
 
@@ -399,25 +399,25 @@
 
       <div class="cabin-panel" data-idx="0">
         <span class="idx">01 · CABIN</span>
-        <h3>Smart Economy</h3>
+        <h2>Smart Economy</h2>
         <p>Extra legroom seats, a free carry-on, and seatback entertainment on every long-haul route.</p>
         <span class="price">from $549</span>
       </div>
       <div class="cabin-panel" data-idx="1">
         <span class="idx">02 · CABIN</span>
-        <h3>Premium Economy</h3>
-        <p>Wider seats, priority boarding, and a proper menu — for the flight that's part of the trip.</p>
+        <h2>Premium Economy</h2>
+        <p>Wider seats, priority boarding, and a proper menu, made for the flight that's part of the trip.</p>
         <span class="price">from $1,299</span>
       </div>
       <div class="cabin-panel" data-idx="2">
         <span class="idx">03 · CABIN</span>
-        <h3>Business</h3>
+        <h2>Business</h2>
         <p>Lie-flat seats, lounge access, and a cabin crew that remembers your name.</p>
         <span class="price">from $3,450</span>
       </div>
       <div class="cabin-panel" data-idx="3">
         <span class="idx">04 · CABIN</span>
-        <h3>First</h3>
+        <h2>First</h2>
         <p>Private suites, chauffeur transfers, and a cellar list longer than most restaurants'.</p>
         <span class="price">from $8,900</span>
       </div>
@@ -544,8 +544,8 @@
 
 <footer>
   <div class="marquee"><div class="marquee-track">
-    <span>AEROFARE</span><span>—</span><span>FLY FARTHER</span><span>—</span><span>AEROFARE</span><span>—</span><span>FLY FARTHER</span><span>—</span>
-    <span>AEROFARE</span><span>—</span><span>FLY FARTHER</span><span>—</span><span>AEROFARE</span><span>—</span><span>FLY FARTHER</span><span>—</span>
+    <span>AEROFARE</span><span>·</span><span>FLY FARTHER</span><span>·</span><span>AEROFARE</span><span>·</span><span>FLY FARTHER</span><span>·</span>
+    <span>AEROFARE</span><span>·</span><span>FLY FARTHER</span><span>·</span><span>AEROFARE</span><span>·</span><span>FLY FARTHER</span><span>·</span>
   </div></div>
   <div class="wrap">
     <div class="foot-grid">
@@ -553,9 +553,9 @@
         <div class="logo" style="margin-bottom:14px;"><span class="dot"></span>AEROFARE</div>
         <p style="font-size:13px; color:rgba(246,241,228,.55); max-width:260px; margin:0;">Search, compare, and book flights across 140+ destinations from Sydney and beyond.</p>
       </div>
-      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
-      <div><h4>Support</h4><ul><li><a href="#">Help centre</a></li><li><a href="#">Manage booking</a></li><li><a href="#">Check-in</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Fare rules</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+      <div><h2>Support</h2><ul><li><a href="#">Help centre</a></li><li><a href="#">Manage booking</a></li><li><a href="#">Check-in</a></li></ul></div>
+      <div><h2>Legal</h2><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Fare rules</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>Aerofare is a design concept by <a href="/" style="color:inherit">Joey Summers</a>. It doesn't sell real flights; fares and reviews are examples.</span><span>SYD · MEL · BNE · PER</span></div>
   </div>
@@ -748,7 +748,7 @@
   function handleNewsletter(e){
     e.preventDefault();
     AF_SOUND.ding();
-    document.getElementById('newsletterNote').textContent = "You're on the list — watch your inbox.";
+    document.getElementById('newsletterNote').textContent = "You're on the list. Watch your inbox.";
     e.target.reset();
   }
 
@@ -810,7 +810,7 @@
 
   /* ============ REVIEWS ============ */
   const reviews = [
-    { name:'M. Alvarez', route:'SYD → LAX · Business', stars:5, quote:'Lie-flat seat, fast wifi, and the fare-drop alert actually paid off — got $180 back before I even landed.' },
+    { name:'M. Alvarez', route:'SYD → LAX · Business', stars:5, quote:'Lie-flat seat, fast wifi, and the fare-drop alert actually paid off: got $180 back before I even landed.' },
     { name:'J. Okafor', route:'SYD → SIN · Economy', stars:5, quote:'Boarded with the mobile pass, no queue at the gate. The extra legroom row was worth the small upgrade.' },
     { name:'R. Tan', route:'SYD → LHR · Premium Economy', stars:4, quote:'Long haul but the seat and the food made it painless. Would book the same cabin again for a trip this long.' },
   ];
@@ -827,14 +827,14 @@
     { title:'Pack a light carry-on', text:'One bag under the seat clears security faster and skips the baggage carousel entirely.' },
     { title:'Beat jet lag early', text:'Shift your sleep schedule an hour a day for three days before a long-haul flight.' },
     { title:'Pick your seat at booking', text:'Aisle near the front boards and deplanes quicker; window is warmer for red-eyes.' },
-    { title:'Set a fare-drop alert', text:'Prices move daily — an alert refunds the difference automatically if your fare falls.' },
-    { title:'Arrive with buffer', text:'2 hours domestic, 3 hours international — earlier during holidays and peak season.' },
+    { title:'Set a fare-drop alert', text:'Prices move daily. An alert refunds the difference automatically if your fare falls.' },
+    { title:'Arrive with buffer', text:'2 hours domestic, 3 hours international, and earlier during holidays and peak season.' },
     { title:'Screenshot your pass', text:'A saved screenshot works even if the airport wifi is slow or your signal drops.' },
   ];
   document.getElementById('tipsGrid').innerHTML = tips.map(t => `
     <div class="tip-card reveal">
       <svg class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l18-7-7 18-2-8-9-3z"/></svg>
-      <h4>${t.title}</h4>
+      <h3>${t.title}</h3>
       <p>${t.text}</p>
     </div>
   `).join('');
@@ -842,9 +842,9 @@
   /* ============ FAQ (animated accordion) ============ */
   const faqData = [
     { q:"Can I change my flight after booking?", a:"Yes. Economy fares allow one free date change up to 24 hours before departure; Premium Economy and up include unlimited changes." },
-    { q:"What's included in the fare?", a:"Every fare includes one carry-on and a personal item. Checked bags, seat selection, and meals vary by cabin — all shown before you pay." },
+    { q:"What's included in the fare?", a:"Every fare includes one carry-on and a personal item. Checked bags, seat selection, and meals vary by cabin, and it's all shown before you pay." },
     { q:"How early should I arrive at the airport?", a:"We recommend 2 hours before departure for domestic routes and 3 hours for international, longer during peak travel periods." },
-    { q:"Do you offer fare-drop refunds?", a:"If your booked fare drops within 7 days, we credit the difference to your Aerofare wallet automatically — no request needed." },
+    { q:"Do you offer fare-drop refunds?", a:"If your booked fare drops within 7 days, we credit the difference to your Aerofare wallet automatically. No request needed." },
   ];
   const faqList = document.getElementById('faqList');
   faqList.innerHTML = faqData.map((item, i) => `

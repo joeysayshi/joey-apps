@@ -583,6 +583,7 @@ header.top.hide{transform:translateY(-100%)}
 /* ---------- section heads ---------- */
 .sec{padding-block:clamp(70px,9vw,130px)}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:40px;position:relative;isolation:isolate}
+.pk-more{border-top:2px solid var(--ink);padding-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;font-weight:600}.pk-more .mono{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-right:4px}.pk-more a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--sun),var(--sun)) 0 100%/0 3px no-repeat;transition:background-size .35s cubic-bezier(.2,.8,.2,1)}.pk-more a:hover,.pk-more a:focus-visible{background-size:100% 3px}.pk-more .pk-guides{margin-left:auto}@media(max-width:700px){.pk-more .pk-guides{margin-left:0;flex-basis:100%}}
 main{counter-reset:sec}
 .sec-head{counter-increment:sec}
 .sec-head::before{content:counter(sec,decimal-leading-zero);position:absolute;right:0;top:50%;transform:translateY(-58%);font-family:var(--cond);font-weight:800;font-size:clamp(150px,20vw,300px);line-height:.8;letter-spacing:-.04em;color:currentColor;opacity:.07;pointer-events:none}
@@ -1217,7 +1218,7 @@ html.dz-open{overflow:hidden}
         <span class="h3-lab l1 mono"><b>Orbit</b> Content<br><span id="labRot">rot 0.0°</span></span>
         <span class="h3-lab l2 mono"><b>Core</b> Design<br><span id="labTilt">tilt 0.0° / 0.0°</span></span>
         <span class="h3-lab l3 mono"><b>Pull</b> Code<br><span id="labSpread">spread 0.00</span></span>
-        <span class="stack-hint">Click to shake it</span><span class="h3-lab l4 mono"><span id="labFps">— fps</span> · WebGL</span>
+        <span class="stack-hint">Click to shake it</span><span class="h3-lab l4 mono"><span id="labFps">– fps</span> · WebGL</span>
       </div>
     </div>
 
@@ -1496,6 +1497,11 @@ html.dz-open{overflow:hidden}
       <p class="mono good">Good for: startups, big ideas</p>
       <a class="btn ghost quote" href="#contact" data-scr data-kind="A web app" data-cur="QUOTE">Get a quote</a>
     </div>
+    <nav class="pk-more" aria-label="Websites by industry">
+      <span class="mono">Websites for</span>
+      <a href="/web-design-sydney/barbers/">Barbers</a><a href="/web-design-sydney/cafes-restaurants/">Cafés &amp; restaurants</a><a href="/web-design-sydney/tradies/">Tradies</a><a href="/web-design-sydney/health/">Health &amp; wellness</a>
+      <a class="pk-guides" href="/guides/">Free website guides →</a>
+    </nav>
   </div>
 </section>
 
@@ -1906,7 +1912,7 @@ function showSent(d,ok){
   const first=d.name.split(" ")[0]||"there";
   $("#sentTitle").textContent=ok?`Thanks, ${first}!`:`Almost there, ${first}`;
   $("#sentTag").textContent=ok?"Message sent":"One more step";
-  const body=`${d.msg}\n\n— ${d.name}\nReply to: ${d.from}\nAbout: ${d.kind}`;
+  const body=`${d.msg}\n\n– ${d.name}\nReply to: ${d.from}\nAbout: ${d.kind}`;
   const mail=`mailto:${TO}?subject=${encodeURIComponent("Portfolio: "+d.kind+" from "+d.name)}&body=${encodeURIComponent(body)}`;
   const acts=$("#sentActions");acts.innerHTML="";
   if(ok){$("#sentText").textContent=d.confirmed?`It's on its way to Joey, and a confirmation is heading to ${d.from}. Check your inbox (and spam, just in case).`:`It's on its way to Joey. He'll reply to ${d.from} soon.`}
@@ -2280,7 +2286,7 @@ addEventListener("load",function(){
 
   /* smooth scroll */
   let lenis=null;
-  if(window.Lenis){lenis=new Lenis({lerp:.1,smoothWheel:true});window.__lenis=lenis;
+  if(window.Lenis&&!window.__lite){lenis=new Lenis({lerp:.1,smoothWheel:true});window.__lenis=lenis;
     lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
 
   /* hold scrolling while the intro plays */

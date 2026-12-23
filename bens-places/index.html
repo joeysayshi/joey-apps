@@ -369,13 +369,13 @@
   </div>
 
   <div class="section-label">What's inside</div>
-  <h2 class="section-title">Not just a list — a living map with a brain.</h2>
+  <h2 class="section-title">Not just a list: a living map with a brain.</h2>
   <div class="features-grid" id="featuresGrid"></div>
 
   <div class="section-label">How it works</div>
   <h2 class="section-title">From tap to table in three steps.</h2>
   <div class="howit">
-    <div class="howit-step"><div class="howit-num">01</div><h3>Search the real address</h3><p>Type a name or street and we look it up for real — no guessing coordinates.</p></div>
+    <div class="howit-step"><div class="howit-num">01</div><h3>Search the real address</h3><p>Type a name or street and we look it up for real. No guessing coordinates.</p></div>
     <div class="howit-step"><div class="howit-num">02</div><h3>Add your take</h3><p>Cuisine, price, your honest description, and the dishes worth ordering.</p></div>
     <div class="howit-step"><div class="howit-num">03</div><h3>Let the map do the rest</h3><p>Other people rate it, the algorithm ranks it, and Ben's AI helps decide what to order.</p></div>
   </div>
@@ -410,11 +410,11 @@
         <label for="su-username">Username</label>
         <input class="field" id="su-username" required autocomplete="username" placeholder="e.g. ben, or admin" />
         <div class="auth-hint" id="adminHint" style="display:none;">The username <b>admin</b> automatically gets admin controls once you set a password for it below.</div>
-        <label for="su-email">Email <span style="text-transform:none; font-weight:400;">(for your profile — not used to sign in)</span></label>
+        <label for="su-email">Email <span style="text-transform:none; font-weight:400;">(for your profile, not for signing in)</span></label>
         <input class="field" id="su-email" type="email" required autocomplete="email" />
         <label for="su-password">Password</label>
         <input class="field" id="su-password" type="password" required autocomplete="new-password" minlength="4" />
-        <div class="auth-hint">Stored as a salted hash in this app's shared storage — not a real production auth system, so please don't reuse a password you use elsewhere.</div>
+        <div class="auth-hint">Stored as a salted hash in this app's shared storage. It's not a real production sign-in system, so please don't reuse a password you use elsewhere.</div>
         <button class="submit-btn" type="submit">Create account</button>
         <div class="auth-switch">Already have one? <button type="button" class="link-btn" data-tab="login">Sign in</button></div>
       </form>
@@ -753,9 +753,9 @@
       await saveUser(obj);
       users.push(obj);
       currentUser = { username:obj.username, email:obj.email, isAdmin:obj.isAdmin };
-      showToast(isAdmin ? 'Welcome, admin — you now have admin controls.' : 'Account created — welcome!');
+      showToast(isAdmin ? 'Welcome, admin! You now have admin controls.' : 'Account created. Welcome!');
       renderNav(); switchView('app');
-    }catch(err){ errEl.textContent="Couldn't create that account — try again."; errEl.classList.add('show'); }
+    }catch(err){ errEl.textContent="Couldn't create that account. Try again."; errEl.classList.add('show'); }
   });
 
   document.getElementById('loginForm').addEventListener('submit', async function(e){
@@ -781,7 +781,7 @@
       currentUser = { username:user.username, email:user.email, isAdmin:user.isAdmin };
       showToast('Signed in as '+user.username+'.');
       renderNav(); switchView('app');
-    }catch(err){ errEl.textContent="Couldn't sign in — try again."; errEl.classList.add('show'); }
+    }catch(err){ errEl.textContent="Couldn't sign in. Try again."; errEl.classList.add('show'); }
   });
 
   document.querySelectorAll('[data-tab]').forEach(function(btn){
@@ -843,7 +843,7 @@
     {ico:'📍', t:'Real address lookup', d:'Search finds the actual place via OpenStreetMap and drops an accurate pin.'},
     {ico:'🧮', t:'A real ranking algorithm', d:'Recommended sort weighs rating and review count so one 5-star fluke can\'t win.'},
     {ico:'🍽️', t:'Dish-level detail', d:'Every place lists the specific dishes worth ordering, not just a star count.'},
-    {ico:'🤝', t:'Community ratings', d:'Anyone with an account can rate and review — Ben\'s taste, checked by everyone else\'s.'},
+    {ico:'🤝', t:'Community ratings', d:'Anyone with an account can rate and review: Ben\'s taste, checked by everyone else\'s.'},
     {ico:'🔥', t:'Trending dishes', d:'See which dishes keep getting mentioned across every place on the map.'},
     {ico:'🧭', t:'Similar places', d:'Open a place and see others like it, matched by cuisine, dishes, and price.'},
     {ico:'✨', t:'Ask the AI', d:'Tell it your mood and Claude suggests what to order, from the actual menu notes.'},
@@ -978,7 +978,7 @@
         '<span style="display:flex; align-items:center; gap:8px;"><span class="rating-stars">'+'★'.repeat(rt.stars)+'☆'.repeat(5-rt.stars)+'</span>'+
         (canDel ? '<button class="mini-del" data-rid="'+rt.id+'">remove</button>' : '')+'</span></div>'+
         (rt.comment ? '<div class="rating-comment">'+escapeHtml(rt.comment)+'</div>' : '')+'</div>';
-    }).join('') : '<div class="no-ratings">No ratings yet — be the first to weigh in.</div>';
+    }).join('') : '<div class="no-ratings">No ratings yet. Be the first to weigh in.</div>';
 
     var similar = similarTo(r, 3);
     var similarHtml = similar.length ? similar.map(function(s){
@@ -999,7 +999,7 @@
       '<h2 class="d-title">'+escapeHtml(r.name)+(r.featured?' <span title="Editor\'s pick">⭐</span>':'')+'</h2>'+
       '<div class="d-meta"><span class="tag">'+escapeHtml(r.cuisine)+'</span><span>'+'$'.repeat(r.price)+'</span></div>'+
       (r.address ? '<div class="d-address">📍 '+escapeHtml(r.address)+'</div>' : '<div class="d-address">📍 '+escapeHtml(r.zone||'Somewhere on the map')+'</div>')+
-      '<div class="avg-row"><span class="avg-num">'+(avg!==null?avg.toFixed(1):'—')+'</span><span class="avg-stars">'+starString(avg,5)+'</span><span style="color:var(--ink-soft); font-size:13px;">('+ratings.length+' rating'+(ratings.length===1?'':'s')+')</span></div>'+
+      '<div class="avg-row"><span class="avg-num">'+(avg!==null?avg.toFixed(1):'–')+'</span><span class="avg-stars">'+starString(avg,5)+'</span><span style="color:var(--ink-soft); font-size:13px;">('+ratings.length+' rating'+(ratings.length===1?'':'s')+')</span></div>'+
       '<p class="d-desc">'+escapeHtml(r.description)+'</p>'+
       (dishHtml ? '<div class="d-section-title">Favourite dishes</div><div class="dish-list">'+dishHtml+'</div>' : '')+
       '<div class="d-section-title">✨ Ask Ben\'s Places AI</div>'+
@@ -1034,8 +1034,8 @@
           text = pick ? ("Go for the " + pick + ". It's one of the dishes " + (r.ownerUsername||'Ben') + " rates most here" + (mood ? ", and it should suit what you're after." : ".") + " (The full AI helper runs in the Claude version of this app.)")
                       : "No favourite dishes listed yet. Ask the staff what they'd order. (The full AI helper runs in the Claude version of this app.)";
         }
-        resEl.textContent = text || "Couldn't get a suggestion right now — try again in a moment.";
-      }catch(err){ resEl.textContent = "Couldn't reach the AI helper right now — try again in a moment."; }
+        resEl.textContent = text || "Couldn't get a suggestion right now. Try again in a moment.";
+      }catch(err){ resEl.textContent = "Couldn't reach the AI helper right now. Try again in a moment."; }
       btn.disabled = false; btn.textContent = 'Ask';
     });
 
@@ -1055,9 +1055,9 @@
         try{
           await saveRating(id, obj);
           ratingsCache[id] = (ratingsCache[id]||[]).concat([obj]);
-          showToast('Thanks — your rating is on the map!');
+          showToast('Thanks! Your rating is on the map!');
           openDetail(id); renderAll();
-        }catch(err){ showToast("Couldn't save that — try again."); rateSubmitBtn.disabled = false; rateSubmitBtn.textContent = 'Post rating'; }
+        }catch(err){ showToast("Couldn't save that. Try again."); rateSubmitBtn.disabled = false; rateSubmitBtn.textContent = 'Post rating'; }
       });
     }
 
@@ -1069,7 +1069,7 @@
         restaurants = restaurants.filter(function(x){ return x.id!==id; });
         delete ratingsCache[id]; closeDrawer(); selectedId=null; renderAll();
         showToast('Removed from the map.');
-      }catch(err){ showToast("Couldn't remove that — try again."); }
+      }catch(err){ showToast("Couldn't remove that. Try again."); }
     });
   }
   function openDrawer(){ drawer.classList.add('open'); scrim.classList.add('show'); drawer.setAttribute('aria-hidden','false'); }
@@ -1125,7 +1125,7 @@
       var res = await fetch(url, { headers:{ 'Accept':'application/json' } });
       if (!res.ok) throw new Error('bad response');
       var data = await res.json();
-      if (!data.length){ addrResults.classList.add('hidden'); addrStatus.textContent='No matches — drop the pin manually below instead.'; return; }
+      if (!data.length){ addrResults.classList.add('hidden'); addrStatus.textContent='No matches. Drop the pin manually below instead.'; return; }
       addrResults.innerHTML = data.map(function(item, i){
         return '<div class="addr-result-item" data-i="'+i+'"><b>'+escapeHtml((item.display_name||'').split(',')[0])+'</b><span>'+escapeHtml(item.display_name||'')+'</span></div>';
       }).join('');
@@ -1146,7 +1146,7 @@
           checkFormReady();
         });
       });
-    }catch(err){ addrResults.classList.add('hidden'); addrStatus.textContent = "Couldn't reach the address lookup — drop the pin manually below instead."; }
+    }catch(err){ addrResults.classList.add('hidden'); addrStatus.textContent = "Couldn't reach the address lookup. Drop the pin manually below instead."; }
   }, 420);
   document.getElementById('addrSearch').addEventListener('input', function(e){ searchAddress(e.target.value); });
 
@@ -1192,7 +1192,7 @@
       await saveRestaurant(obj);
       restaurants.unshift(obj); ratingsCache[obj.id] = [];
       renderChips(); renderAll(); closeAddModal(); showToast('Added to the map!');
-    }catch(err){ showToast("Couldn't save — try again."); }
+    }catch(err){ showToast("Couldn't save. Try again."); }
     submitAddBtn.disabled = false; submitAddBtn.textContent = 'Drop the pin';
   });
 
@@ -1203,7 +1203,7 @@
     restaurants.forEach(function(r){ (ratingsCache[r.id]||[]).forEach(function(rt){ if (rt.username===currentUser.username) mine.push({r:r, rt:rt}); }); });
     document.getElementById('myReviewsList').innerHTML = mine.length ? mine.map(function(m){
       return '<div class="rating-item" data-id="'+m.r.id+'" style="cursor:pointer;"><div class="rating-item-top"><span class="rating-name">'+escapeHtml(m.r.name)+'</span><span class="rating-stars">'+'★'.repeat(m.rt.stars)+'☆'.repeat(5-m.rt.stars)+'</span></div>'+(m.rt.comment?'<div class="rating-comment">'+escapeHtml(m.rt.comment)+'</div>':'')+'</div>';
-    }).join('') : '<div class="no-ratings">No reviews yet — go rate somewhere you\'ve tried!</div>';
+    }).join('') : '<div class="no-ratings">No reviews yet. Go rate somewhere you\'ve tried!</div>';
     document.querySelectorAll('#myReviewsList .rating-item').forEach(function(el){ el.addEventListener('click', function(){ closeReviewsModal(); openDetail(el.getAttribute('data-id')); }); });
     reviewsModal.classList.add('open'); scrim.classList.add('show'); reviewsModal.setAttribute('aria-hidden','false');
   }

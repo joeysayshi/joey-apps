@@ -434,7 +434,7 @@ body.previewing .top{top:var(--pvh,52px)}
     <a class="logo" href="../" aria-label="Back to Joey's portfolio" style="color:var(--night)"><span class="mark" style="background:var(--night);color:var(--sun)">JS</span><span>Joey<br>Summers</span></a>
     <div>
       <h1>The<br>Studio</h1>
-      <p>Where your website gets built in the open — progress, feedback and launch, all in one place.</p>
+      <p>Where your website gets built in the open: progress, feedback and launch, all in one place.</p>
     </div>
     <svg class="stack" viewBox="0 0 400 300" aria-hidden="true"><g stroke="#14151B" stroke-width="3"><path d="M40 210l160-80 160 80-160 80z" fill="#3D5AFE"/><path d="M40 160l160-80 160 80-160 80z" fill="#FF8AD8"/><path d="M40 110l160-80 160 80-160 80z" fill="#C8F25A"/></g></svg>
   </div>
@@ -448,7 +448,7 @@ body.previewing .top{top:var(--pvh,52px)}
       <button class="btn primary" style="width:100%">Log in</button>
       <p class="err" data-err></p>
       <p style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><button type="button" class="linkbtn" data-go="fForgot">Forgot password?</button><button type="button" class="linkbtn" data-go="fSetup" id="setupLink" hidden>First time? Set up the studio</button></p>
-      <p class="muted" style="font-size:14px">No account? Studio access is by invite — <a href="../#hire">ask Joey</a>.</p>
+      <p class="muted" style="font-size:14px">No account? Studio access is by invite. <a href="../#hire">Ask Joey</a>.</p>
     </form>
     <!-- owner setup (only while no owner exists) -->
     <form class="box" id="fSetup" novalidate hidden>
@@ -1089,7 +1089,7 @@ function captureDialog(p, done) {
       $("#capProg").hidden = false;
       const pct = Math.min(95, el / EST * 100); $("#capBar").style.width = pct + "%";
       const left = Math.max(2, Math.round((EST - el) / 1000));
-      $("#capTxt").textContent = el < EST ? `Loading the page and taking the screenshot… about ${left} s left` : "Taking a bit longer than usual — big page. Hang tight…";
+      $("#capTxt").textContent = el < EST ? `Loading the page and taking the screenshot… about ${left} s left` : "Taking a bit longer than usual (big page). Hang tight…";
     }, 250);
     const { data, error } = await sb.functions.invoke("capture", { body: { project_id: p.id, page_url: url, viewport: f.viewport.value, title: f.title.value.trim() } });
     clearInterval(tick);
@@ -1132,7 +1132,7 @@ function tabPreview(body, p) {
       <button class="btn small" id="pvReload">Reload</button>
       <button class="btn small" id="pvFull">Full screen</button>
       <a class="btn small" href="${esc(p.url)}" target="_blank" rel="noopener">Open in new tab ↗</a>
-      <span class="muted" style="font-size:13px;margin-left:auto">Blank? Some sites block previews inside other pages — use "Open in new tab".</span>
+      <span class="muted" style="font-size:13px;margin-left:auto">Blank? Some sites block previews inside other pages. Use "Open in new tab".</span>
     </div>
     <div class="pv-frame"><iframe id="pvFrame" src="${esc(p.url)}" title="Live preview of ${esc(p.name)}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe></div>
   </div>`;
@@ -1148,7 +1148,7 @@ async function tabPeople(body, p) {
   current.people = people || [];
   body.innerHTML = `<div class="two">
     <div class="panel"><h2>On this project</h2>
-      ${current.people.map(u => `<div class="row"><span class="av">${esc(initials(u.full_name || u.email))}</span><div style="flex:1;min-width:0"><b>${esc(u.full_name || "Invited — hasn't set a name")}</b>${u.user_id === me.id ? " <span class='muted'>(you)</span>" : ""}<div class="muted" style="font-size:13px">${u.role === "owner" ? "Owner" : "Client"}${u.email ? " · " + esc(u.email) : ""}</div></div>
+      ${current.people.map(u => `<div class="row"><span class="av">${esc(initials(u.full_name || u.email))}</span><div style="flex:1;min-width:0"><b>${esc(u.full_name || "Invited (hasn't set a name)")}</b>${u.user_id === me.id ? " <span class='muted'>(you)</span>" : ""}<div class="muted" style="font-size:13px">${u.role === "owner" ? "Owner" : "Client"}${u.email ? " · " + esc(u.email) : ""}</div></div>
         ${isOwner && u.role !== "owner" ? `<button class="btn small ghost danger" data-remove="${u.user_id}">Remove</button>` : ""}</div>`).join("")}
     </div>
     ${isOwner ? `<form class="panel" id="inviteF"><h2>Invite someone</h2>
@@ -1164,7 +1164,7 @@ async function tabPeople(body, p) {
     const { data, error } = await sb.functions.invoke("invite", { body: { email, full_name: f.name.value.trim(), project_id: p.id } });
     busy(f, false);
     if (error) { let msg = "Couldn't send the invite."; try { msg = (await error.context.json()).error || msg; } catch {} err.textContent = msg; return; }
-    toast(data.invited ? "Invite sent to " + email : email + " already had an account — added to the project");
+    toast(data.invited ? "Invite sent to " + email : email + " already had an account, so they were added to the project");
     tabPeople(body, p);
   });
   body.querySelectorAll("[data-remove]").forEach(b => b.onclick = async () => {
@@ -1201,7 +1201,7 @@ function statusBanner(st) {
   if (!st) return `<div class="banner"><span class="sk" style="width:100%;height:20px"></span></div>`;
   if (st.unreachable) return `<div class="banner bad"><div>Couldn't check the Gmail connection right now. Refresh to try again.</div></div>`;
   if (!st.configured) return `<div class="banner warn"><div><b>Gmail isn't connected yet.</b> Emails will wait in the queue (nothing is lost) and send as soon as it's connected.
-    <ol><li>Turn on 2-Step Verification on your Google account.</li><li>Create an App Password at myaccount.google.com/apppasswords.</li><li>Add it to Supabase as the secrets <code>GMAIL_USER</code> and <code>GMAIL_APP_PASSWORD</code> — never paste it into a chat.</li></ol></div></div>`;
+    <ol><li>Turn on 2-Step Verification on your Google account.</li><li>Create an App Password at myaccount.google.com/apppasswords.</li><li>Add it to Supabase as the secrets <code>GMAIL_USER</code> and <code>GMAIL_APP_PASSWORD</code>. Never paste it into a chat.</li></ol></div></div>`;
   if (!st.ok) return `<div class="banner bad"><div><b>Gmail login failed.</b> ${esc(st.error || "")}${st.from ? ` (GMAIL_USER is set to <b>${esc(st.from)}</b>)` : ""}</div></div>`;
   return `<div class="banner good"><div>✓ Sending from <b>${esc(st.from)}</b> through Gmail. Gmail allows about 500 emails a day.</div></div>`;
 }
@@ -1305,7 +1305,7 @@ async function mailCompose(body) {
   const [{ data: projects }, { data: tpls }] = await Promise.all([sb.rpc("my_projects"), sb.from("email_templates").select("*").order("name")]);
   stop();
   body.innerHTML = `<form class="panel" id="compose" style="max-width:760px">
-    <label class="f"><span>About a project (optional — fills in project details)</span><select class="in" name="project"><option value="">No project</option>${projects.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label>
+    <label class="f"><span>About a project (optional: fills in project details)</span><select class="in" name="project"><option value="">No project</option>${projects.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label>
     <div id="rcpts"></div>
     <label class="f"><span>Other recipients (comma-separated emails)</span><input class="in" name="extra" placeholder="name@example.com"></label>
     <label class="f"><span>Start from a template</span><select class="in" name="tpl"><option value="">Blank</option>${tpls.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select></label>
@@ -1339,7 +1339,7 @@ async function mailCompose(body) {
     busy(f, true);
     const { error } = await sb.from("email_messages").insert(rows);
     if (error) { busy(f, false); return err.textContent = friendly(error); }
-    $("#sendInfo").textContent = "Queued — sending…";
+    $("#sendInfo").textContent = "Queued. Sending…";
     const res = await kickWorker();
     busy(f, false);
     toast(res?.note ? "Queued. It'll send once Gmail is connected." : `Sent to ${list.length} ${list.length === 1 ? "person" : "people"}`);
@@ -1386,9 +1386,9 @@ async function mailAutomations(body) {
   const [{ data: autos }, { data: tpls }, { data: projects }] = await Promise.all([
     sb.from("automations").select("*").order("created_at"), sb.from("email_templates").select("id,name").order("name"), sb.rpc("my_projects")]);
   stop();
-  const tName = id => tpls.find(t => t.id === id)?.name || "—";
-  const pName = id => id ? (projects.find(p => p.id === id)?.name || "—") : "All projects";
-  body.innerHTML = `<p class="muted" style="margin:0 0 14px;max-width:70ch">Automations send emails by themselves when something happens. Each person gets each email once — ticking the same step twice in a day, for example, won't send twice. Failed sends retry up to 3 times (after 4 and 16 minutes).</p>
+  const tName = id => tpls.find(t => t.id === id)?.name || "–";
+  const pName = id => id ? (projects.find(p => p.id === id)?.name || "–") : "All projects";
+  body.innerHTML = `<p class="muted" style="margin:0 0 14px;max-width:70ch">Automations send emails by themselves when something happens. Each person gets each email once: ticking the same step twice in a day, for example, won't send twice. Failed sends retry up to 3 times (after 4 and 16 minutes).</p>
     <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn small primary" id="newAuto">+ New automation</button></div>
     ${autos.map(a => `<div class="panel auto" style="margin-bottom:10px;padding:16px">
       <button class="switch" role="switch" aria-checked="${a.enabled}" aria-label="${esc(a.name)}: ${a.enabled ? "on" : "off"}" data-toggle="${a.id}"></button>
@@ -1423,7 +1423,7 @@ function autoDialog(a, tpls, projects, done) {
     const row = { name: f.name.value.trim() || EVENTS[f.event.value], event: f.event.value, recipients: f.recipients.value, template_id: f.template_id.value, project_id: f.project_id.value || null };
     const { error } = a ? await sb.from("automations").update(row).eq("id", a.id) : await sb.from("automations").insert({ ...row, enabled: false });
     if (error) return f.querySelector("[data-err]").textContent = friendly(error);
-    dlg.close(); toast(a ? "Saved" : "Created — switch it on when you're ready"); done();
+    dlg.close(); toast(a ? "Saved" : "Created. Switch it on when you're ready"); done();
   };
   $("#delAuto")?.addEventListener("click", async () => {
     if (!confirm(`Delete "${a.name}"? Emails it already sent stay in the history.`)) return;
@@ -1509,7 +1509,7 @@ function soOverviewTab(body, O) {
     <div class="so-accts">${(O.accounts || []).map(a => `<div class="panel so-acct">
       ${a.picture ? `<img src="${esc(a.picture)}" alt="" width="52" height="52" loading="lazy" referrerpolicy="no-referrer">` : `<span class="so-av">${esc((a.username || "?")[0].toUpperCase())}</span>`}
       <div style="min-width:0"><b>@${esc(a.username)}</b><div>${soChip(a.platform)}${a.active ? "" : ` <span class="chip failed">Reconnect in Zernio</span>`}</div></div>
-      <div class="so-fig"><span class="tnum">${a.followers == null ? "—" : fmt(a.followers)}</span><small>followers${a.growth ? ` · ${a.growth > 0 ? "+" : ""}${fmt(a.growth)}` : ""}</small></div></div>`).join("") || `<p class="muted">No Instagram or TikTok account is connected in Zernio.</p>`}</div>
+      <div class="so-fig"><span class="tnum">${a.followers == null ? "–" : fmt(a.followers)}</span><small>followers${a.growth ? ` · ${a.growth > 0 ? "+" : ""}${fmt(a.growth)}` : ""}</small></div></div>`).join("") || `<p class="muted">No Instagram or TikTok account is connected in Zernio.</p>`}</div>
     <section class="panel chart-panel"><div class="panel-h"><div><h2>Views per day</h2>${help(`Views of the posts published on each day, last ${nDays} days. Zernio refreshes these about once an hour.`)}</div></div>
       ${barChart(byDay, "views", { label: "Views per day", unit: "views", h: 180 })}</section>
     <section class="panel so-nextp"><div><p class="kpi-l">Next up</p>
@@ -1647,7 +1647,7 @@ function viewDomains(main, q) {
   let recent = []; try { recent = JSON.parse(localStorage.getItem("studio.domainSearches") || "[]"); } catch {}
   main.innerHTML = `<div class="page-head"><div><p class="mono muted">Owner only</p><h1>Domain finder</h1></div></div>
     <form class="dsearch" id="dForm"><input class="in" name="q" placeholder="A name or idea, e.g. fresh4services or bakery.com.au" value="${esc(q)}" autocomplete="off" aria-label="Domain name or idea" maxlength="80"><button class="btn primary">Search</button></form>
-    <p class="muted" style="font-size:14px;margin:0 0 18px">Checked live with each registry. “Available” means the registry has no record of it — confirm at checkout, since some names are reserved or premium.
+    <p class="muted" style="font-size:14px;margin:0 0 18px">Checked live with each registry. “Available” means the registry has no record of it. Confirm at checkout, since some names are reserved or premium.
     ${recent.length ? `<br>Recent: ${recent.map(r => `<a href="#/domains/${encodeURIComponent(r)}">${esc(r)}</a>`).join(" · ")}` : ""}</p>
     <div id="dRes"></div>`;
   const f = $("#dForm");
@@ -1658,7 +1658,7 @@ function viewDomains(main, q) {
     const box = $("#dRes"); box.innerHTML = "";
     const t0 = Date.now();
     const stop = loading(box, Array.from({ length: 8 }, () => `<div class="sk" style="height:62px;margin-bottom:8px"></div>`).join(""));
-    const slow = setInterval(() => { if (Date.now() - t0 > 10000 && box.querySelector(".sk")) box.insertAdjacentHTML("afterbegin", `<p class="muted" id="dSlow">Some registries are slow tonight — still checking…</p>`), clearInterval(slow); }, 1000);
+    const slow = setInterval(() => { if (Date.now() - t0 > 10000 && box.querySelector(".sk")) box.insertAdjacentHTML("afterbegin", `<p class="muted" id="dSlow">Some registries are slow tonight. Still checking…</p>`), clearInterval(slow); }, 1000);
     const { data, error } = await sb.functions.invoke("domains", { body: { query: q } });
     stop(); clearInterval(slow);
     if (error) { let m = "Couldn't search right now."; try { m = (await error.context.json()).error || m; } catch {} box.innerHTML = `<p class="err">${esc(m)}</p>`; return; }
@@ -1830,7 +1830,7 @@ async function nlSubs(body) {
     const list = rows.filter(r => filter === "all" || r.status === filter);
     body.innerHTML = `<div class="stats" style="margin-top:0"><div class="stat"><div class="n tnum">${counts("active")}</div><div class="l">Confirmed</div></div><div class="stat"><div class="n tnum">${counts("pending")}</div><div class="l">Waiting to confirm</div></div><div class="stat"><div class="n tnum">${counts("unsubscribed")}</div><div class="l">Unsubscribed</div></div><div class="stat"><div class="n tnum">${rows.filter(r => Date.now() - new Date(r.created_at) < 7 * 864e5).length}</div><div class="l">Joined this week</div></div></div>
       <div class="quick" style="margin:0 0 14px">${[["active", "Confirmed"], ["pending", "Waiting"], ["unsubscribed", "Unsubscribed"], ["all", "Everyone"]].map(([k, v]) => `<button class="btn small ${filter === k ? "primary" : "ghost"}" data-f="${k}">${v}</button>`).join("")}<button class="btn small ghost" id="nlCsv">Download CSV</button></div>
-      ${list.length ? `<div class="tbl">${list.map(r => `<div class="tr" data-id="${r.id}"><span style="min-width:0"><b>${esc(r.name || "—")}</b><div class="muted" style="font-size:13px;overflow-wrap:anywhere">${esc(r.email)}</div></span><span class="chip ${r.status === "active" ? "sent" : r.status === "pending" ? "queued" : ""}">${r.status === "active" ? "confirmed" : r.status === "pending" ? "waiting" : "left"}</span><span class="muted tnum" style="font-size:13px">${ago(r.created_at)}</span><button class="linkbtn" data-del="${r.id}" aria-label="Remove ${esc(r.email)}">Remove</button></div>`).join("")}</div>`
+      ${list.length ? `<div class="tbl">${list.map(r => `<div class="tr" data-id="${r.id}"><span style="min-width:0"><b>${esc(r.name || "–")}</b><div class="muted" style="font-size:13px;overflow-wrap:anywhere">${esc(r.email)}</div></span><span class="chip ${r.status === "active" ? "sent" : r.status === "pending" ? "queued" : ""}">${r.status === "active" ? "confirmed" : r.status === "pending" ? "waiting" : "left"}</span><span class="muted tnum" style="font-size:13px">${ago(r.created_at)}</span><button class="linkbtn" data-del="${r.id}" aria-label="Remove ${esc(r.email)}">Remove</button></div>`).join("")}</div>`
         : `<div class="empty card"><b>No one here yet</b><p class="muted">People join from the box at the bottom of your website or the sign-up page. They confirm by email before they get anything.</p></div>`}`;
     body.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
     $("#nlCsv").onclick = () => { const csv = "email,name,status,joined\n" + rows.map(r => [r.email, r.name || "", r.status, r.created_at].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "the-weekly-subscribers.csv"; a.click(); };
@@ -1989,10 +1989,10 @@ async function viewHome(main) {
       <div class="quick"><button class="btn primary" id="newProj">+ New website</button><a class="btn" href="#/email/compose">Write an email</a></div></div>
     <div id="gmailNote"></div>
     <div class="kpis">
-      ${kpi("#/analytics", "Visitors today", fmt(today.visitors), `${pctChange(today.visitors, yest.visitors) || "—"} vs yesterday`)}
+      ${kpi("#/analytics", "Visitors today", fmt(today.visitors), `${pctChange(today.visitors, yest.visitors) || "–"} vs yesterday`)}
       ${kpi("#/analytics", "Visitors · 7 days", fmt(A.visitors), `${pctChange(A.visitors, A.prev_visitors) || "first week"} vs last week`, spark(days.map(d => d.visitors)))}
       ${kpi("#/analytics", "Page views · 7 days", fmt(A.views), A.visitors ? `${(A.views / A.visitors).toFixed(1)} pages per visitor` : "Counting since today", spark(days.map(d => d.views), "var(--sky)"))}
-      ${kpi("#/seo", "SEO score", S ? `${S.score}<small>/100</small>` : "—", S ? `${seoErrs.length ? seoErrs.length + " urgent fix" + (seoErrs.length === 1 ? "" : "es") : "No urgent fixes"} · checked ${ago(S.ran_at)}` : "Not checked yet", "", S && S.score < 70)}
+      ${kpi("#/seo", "SEO score", S ? `${S.score}<small>/100</small>` : "–", S ? `${seoErrs.length ? seoErrs.length + " urgent fix" + (seoErrs.length === 1 ? "" : "es") : "No urgent fixes"} · checked ${ago(S.ran_at)}` : "Not checked yet", "", S && S.score < 70)}
       ${kpi("#/email/inbox", "Unread messages", fmt((inbox.data || []).length), (inbox.data || []).length ? "From your contact form" : "Inbox zero", "", (inbox.data || []).length)}
       ${kpi("#/newsletter/subscribers", "Newsletter subscribers", fmt(subs.count), `${subsNew.count ? "+" + subsNew.count + " this week" : "No new sign-ups this week"}`)}
       ${kpi("#/ask", "Ask AI questions", fmt(asks.count), "asked about you in 7 days")}
@@ -2037,9 +2037,9 @@ async function viewAnalytics(main, range) {
   const total = (A.devices || []).reduce((a, d) => a + d.n, 0) || 1;
   body.innerHTML = `
     <div class="kpis k4">
-      ${kpi("#/analytics/" + days, "Visitors", fmt(A.visitors), `${pctChange(A.visitors, A.prev_visitors) || "—"} vs the ${days} days before`)}
-      ${kpi("#/analytics/" + days, "Page views", fmt(A.views), `${pctChange(A.views, A.prev_views) || "—"} vs the ${days} days before`)}
-      ${kpi("#/analytics/" + days, "Pages per visitor", A.visitors ? (A.views / A.visitors).toFixed(1) : "—", "Higher means people explore more")}
+      ${kpi("#/analytics/" + days, "Visitors", fmt(A.visitors), `${pctChange(A.visitors, A.prev_visitors) || "–"} vs the ${days} days before`)}
+      ${kpi("#/analytics/" + days, "Page views", fmt(A.views), `${pctChange(A.views, A.prev_views) || "–"} vs the ${days} days before`)}
+      ${kpi("#/analytics/" + days, "Pages per visitor", A.visitors ? (A.views / A.visitors).toFixed(1) : "–", "Higher means people explore more")}
       ${kpi("#/analytics/" + days, "On your site now", `${A.live ? '<span class="live-dot"></span>' : ""}${fmt(A.live)}`, "Active in the last 5 minutes")}
     </div>
     <section class="panel chart-panel"><div class="panel-h"><div><h2>Visitors per day</h2>${help("Each person counts once per day. Hover or tap a bar for the exact number.")}</div></div>
@@ -2090,7 +2090,7 @@ function renderSeo(body, hist) {
         ${hist.length > 1 ? `<div class="muted" style="font-size:13px;display:flex;align-items:center;gap:10px">Score over time ${spark(hist.slice().reverse().map(h => h.score), "var(--lime)")}</div>` : ""}</div></section>
       <section class="panel"><h2>Google PageSpeed</h2>${help("Google's own test of your home page on a phone. These scores feed into where you rank.")}
         ${psi.performance != null ? `<div class="psi">${[["Speed", psi.performance], ["Accessibility", psi.accessibility], ["Best practices", psi.bestPractices], ["SEO", psi.seo]].map(([l, v]) => `<div>${ring(v, 84, l)}<span>${l}</span></div>`).join("")}</div>
-          <div class="vitals">${[["Largest paint", psi.lcp, "How long until the main content shows. Under 2.5 s is good."], ["First paint", psi.fcp, "When the first thing appears."], ["Layout shift", psi.cls, "How much things jump around while loading. Under 0.1 is good."], ["Blocking time", psi.tbt, "How long the page is frozen while loading."]].map(([l, v, t]) => `<div title="${t}"><small>${l}</small><b class="tnum">${esc(v || "—")}</b></div>`).join("")}</div>`
+          <div class="vitals">${[["Largest paint", psi.lcp, "How long until the main content shows. Under 2.5 s is good."], ["First paint", psi.fcp, "When the first thing appears."], ["Layout shift", psi.cls, "How much things jump around while loading. Under 0.1 is good."], ["Blocking time", psi.tbt, "How long the page is frozen while loading."]].map(([l, v, t]) => `<div title="${t}"><small>${l}</small><b class="tnum">${esc(v || "–")}</b></div>`).join("")}</div>`
         : `<div class="banner warn" style="margin:8px 0 0">Google didn't give scores this time: ${esc(psi.error || "no answer")}.</div>
            <p class="help">Google's free PageSpeed test is shared by everyone, so it often runs out. To get your scores every day, make a free key: go to <a href="https://developers.google.com/speed/docs/insights/v5/get-started#APIKey" target="_blank" rel="noopener">Google's PageSpeed page</a> → <b>Get a Key</b>. Then add it in Supabase → Edge Functions → Secrets as <code>PSI_API_KEY</code>.</p>`}
       </section>
