@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Ask Joey about your batteries"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "Low batteries in the menu bar panel"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "22 Dec 2026",
    "text": "A free public download of Life Dashboard"
-  },
-  {
-   "date": "21 Dec 2026",
-   "text": "Iron Man 2 \"Daddy's home\" scene"
   }
  ]
 }
