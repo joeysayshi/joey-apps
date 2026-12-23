@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Dock count from the menu bar panel"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "Low batteries on the welcome screen"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "22 Dec 2026",
    "text": "Roast My Desk"
-  },
-  {
-   "date": "22 Dec 2026",
-   "text": "Joey gives shorter answers, asks permission less, and uses the newest Opus"
   }
  ]
 }
