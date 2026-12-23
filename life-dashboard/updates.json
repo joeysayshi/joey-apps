@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "23 Dec 2026",
+   "text": "What's due today on the Dock icon"
+  },
+  {
+   "date": "23 Dec 2026",
+   "text": "Internet Speed test"
+  },
+  {
+   "date": "23 Dec 2026",
    "text": "Ring Joey and he picks up"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "14 Dec 2026",
    "text": "Point at things on your desk and ask Joey about them"
-  },
-  {
-   "date": "14 Dec 2026",
-   "text": "Pause and resume Joey's timers"
-  },
-  {
-   "date": "14 Dec 2026",
-   "text": "Snooze a running timer from the menu bar icon"
   }
  ]
 }
