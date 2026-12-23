@@ -3,6 +3,18 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Comment on anything to change it"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "See everything Joey knows as a web in space"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "Mission Control is your own drawing"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "Memory and actions are one page"
   },
   {
@@ -148,18 +160,6 @@
   {
    "date": "15 Dec 2026",
    "text": "Life Dashboard is downloadable"
-  },
-  {
-   "date": "15 Dec 2026",
-   "text": "Joey uses your iPhone directly"
-  },
-  {
-   "date": "15 Dec 2026",
-   "text": "Your iPhone on the Mac"
-  },
-  {
-   "date": "15 Dec 2026",
-   "text": "\"Add a task\" control"
   }
  ]
 }
