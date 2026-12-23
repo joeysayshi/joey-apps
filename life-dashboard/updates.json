@@ -3,6 +3,18 @@
  "items": [
   {
    "date": "23 Dec 2026",
+   "text": "Joey can call when a timer or 3D print finishes"
+  },
+  {
+   "date": "23 Dec 2026",
+   "text": "The iPhone app is easier to read and tap"
+  },
+  {
+   "date": "23 Dec 2026",
+   "text": "Joey remembers how to do things on your iPhone"
+  },
+  {
+   "date": "23 Dec 2026",
    "text": "Set up texting and calls from the iPhone app"
   },
   {
@@ -148,18 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "The usual timer from the menu bar icon"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "The usual timer"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Usual timer in the ⌘K box"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Usual timer in the menu bar panel"
   }
  ]
 }
