@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Low batteries in the menu bar panel"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "Just the orb when nothing's happening"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "21 Dec 2026",
    "text": "Iron Man 2 \"Daddy's home\" scene"
-  },
-  {
-   "date": "21 Dec 2026",
-   "text": "Joey answers to just \"Joey\": say \"Joey, are you there?\" or \"Joey, are you listening to me?\" and he answers…"
   }
  ]
 }
