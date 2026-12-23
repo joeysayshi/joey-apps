@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Habits in the menu bar panel's Due today"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "Dock count from the menu bar panel"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "23 Dec 2026",
    "text": "Text Joey on Telegram, and he can call you"
-  },
-  {
-   "date": "22 Dec 2026",
-   "text": "Roast My Desk"
   }
  ]
 }
