@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "23 Dec 2026",
+   "text": "Set up texting and calls from the iPhone app"
+  },
+  {
+   "date": "23 Dec 2026",
    "text": "Ask Joey from Siri and through your AirPods on iPhone"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "13 Dec 2026",
    "text": "Usual timer in the menu bar panel"
-  },
-  {
-   "date": "13 Dec 2026",
-   "text": "Usual timers on the Today screen"
   }
  ]
 }
