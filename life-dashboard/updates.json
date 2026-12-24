@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "LIST by text or Telegram"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "STAR and MOVE a task by text or Telegram"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "TIMERS by text or Telegram"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "SPEED by text or Telegram"
   }
  ]
 }
