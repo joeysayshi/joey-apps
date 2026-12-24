@@ -3,6 +3,18 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Texting Joey is a proper conversation now"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "MAIL by text or Telegram"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "Allow and Don't allow buttons on full-screen Joey"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "Keep an answer on StandBy"
   },
   {
@@ -148,18 +160,6 @@
   {
    "date": "23 Dec 2026",
    "text": "A new look for the whole Mac app"
-  },
-  {
-   "date": "23 Dec 2026",
-   "text": "Joey is easier to hear on the phone"
-  },
-  {
-   "date": "23 Dec 2026",
-   "text": "Photos of your desk and screen by Telegram"
-  },
-  {
-   "date": "23 Dec 2026",
-   "text": "\"Low battery\": say it to Joey on a call, by text or at the Mac and he texts the people you've chosen where…"
   }
  ]
 }
