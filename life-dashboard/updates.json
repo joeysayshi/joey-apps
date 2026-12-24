@@ -3,6 +3,18 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Joey on the Mac is quicker"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "IPhone app fixes"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "Hey Joey on the iPhone, from any app"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "NOTE by text or Telegram"
   },
   {
@@ -148,18 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "Just the orb when nothing's happening"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "Joey's rings come alive"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "A real fingerprint in Joey's name"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "A calmer top bar in full-screen Joey"
   }
  ]
 }
