@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Joey Test, a separate try-out app for Joey using the iPhone by himself"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "WEEK by text or Telegram"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "Joey is quicker and easier to steer on your iPhone"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "Comment on anything to change it"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "See everything Joey knows as a web in space"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "Mission Control is your own drawing"
   }
  ]
 }
