@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "TIMERS by text or Telegram"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "SPEED by text or Telegram"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "23 Dec 2026",
    "text": "The iPhone app is easier to read and tap"
-  },
-  {
-   "date": "23 Dec 2026",
-   "text": "Joey remembers how to do things on your iPhone"
   }
  ]
 }
