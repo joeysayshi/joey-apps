@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Spotify by text or Telegram"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "One look for every answer"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "23 Dec 2026",
    "text": "What's due today on the Dock icon"
-  },
-  {
-   "date": "23 Dec 2026",
-   "text": "Internet Speed test"
   }
  ]
 }
