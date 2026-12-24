@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "VOLUME by text or Telegram"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "ADD by text or Telegram"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "Internet at night"
-  },
-  {
-   "date": "23 Dec 2026",
-   "text": "The iPhone app has a Phone page"
   }
  ]
 }
