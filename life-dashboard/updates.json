@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "FOCUS by text or Telegram"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "Chat with Joey in your own iPhone app"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "Realistic 3D models"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "StandBy for your Mac"
   }
  ]
 }
