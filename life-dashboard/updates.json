@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "ADD by text or Telegram"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "Texting Joey is a proper conversation now"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "23 Dec 2026",
    "text": "The iPhone app has a Phone page"
-  },
-  {
-   "date": "23 Dec 2026",
-   "text": "A new look for the whole Mac app"
   }
  ]
 }
