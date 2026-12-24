@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "GOALS by text or Telegram"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "SCORES by text or Telegram"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "Habits in the menu bar panel's Due today"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "Dock count from the menu bar panel"
   }
  ]
 }
