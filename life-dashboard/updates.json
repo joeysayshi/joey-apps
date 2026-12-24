@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Habits by text or Telegram"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "NEXT by text or Telegram"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "23 Dec 2026",
    "text": "Send Joey a photo on Telegram and ask about it"
-  },
-  {
-   "date": "23 Dec 2026",
-   "text": "Joey can call when a timer or 3D print finishes"
   }
  ]
 }
