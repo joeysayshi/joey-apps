@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "PRINTER by text or Telegram"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "FOCUS by text or Telegram"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "A new Smart home page"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "Realistic 3D models"
   }
  ]
 }
