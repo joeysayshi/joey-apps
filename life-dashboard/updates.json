@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "2026-12-25 Sunday letter"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "2026-12-25 Trips step 4"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "PRINTER by text or Telegram"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "FOCUS by text or Telegram"
   }
  ]
 }
