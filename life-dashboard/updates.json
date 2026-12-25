@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Open waiting for you"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "OPEN by text"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "Talk to Joey and the screen clears"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "WEATHER by text or Telegram"
   }
  ]
 }
