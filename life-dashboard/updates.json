@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "Clip waiting for you"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "CLIP by text or Telegram"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "Joey's rings are now a real 3D hologram that shows your day"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "Habits by text or Telegram"
   }
  ]
 }
