@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "2026-12-25 Trips"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "2026-12-25 Find it"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "2026-12-25 Joey checks back on what you said you'd do"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "ADD by text or Telegram"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "Texting Joey is a proper conversation now"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "MAIL by text or Telegram"
   }
  ]
 }
