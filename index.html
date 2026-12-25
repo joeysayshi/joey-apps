@@ -8,7 +8,7 @@
    ╚█████╔╝███████║     Sydney, Australia
     ╚════╝ ╚══════╝
 
-   Built by hand: no templates, no page builders.
+   Designed and directed by me, built with AI tools. No templates, no page builders.
    Open the Console for a few hidden commands. Try:  joey.help()
 
    Want a site like this?  joey.hire()   or   joeylsummers@gmail.com
@@ -1273,7 +1273,7 @@ html.dz-open{overflow:hidden}
         <span class="mono f-tag">★ My main project</span>
         <h2>Life Dashboard</h2>
         <p class="lede">My whole day on one Mac screen. Calendar, tasks, habits, goals, journal, focus time and health, with an AI assistant called Joey built in.</p>
-        <p class="mono f-meta"><span>macOS 14+</span><span>Beta 0.1</span><span>3.9 MB</span></p>
+        <p class="mono f-meta"><span>macOS 15+</span><span>Free beta</span><span>45 MB</span></p>
         <div class="ctas">
           <a class="btn sunny" href="/life-dashboard/" data-cur="GET">Download for Mac</a>
           <a class="btn" href="#contact" data-scr data-test-ld data-cur="ASK">Send feedback</a>
@@ -2481,7 +2481,7 @@ const joey={
   party:partyMode,
   matrix:()=>matrix(),
   stats(){const n=performance.getEntriesByType("navigation")[0];const r=performance.getEntriesByType("resource");
-    console.table({"Page ready (ms)":Math.round(n?n.domContentLoadedEventEnd:0),"Fully loaded (ms)":Math.round(n?n.loadEventEnd:0),"Files loaded":r.length,"Elements on page":document.getElementsByTagName("*").length,"Frameworks used":0});return "No framework. Just HTML, CSS and JavaScript."},
+    console.table({"Page ready (ms)":Math.round(n?n.domContentLoadedEventEnd:0),"Fully loaded (ms)":Math.round(n?n.loadEventEnd:0),"Files loaded":r.length,"Elements on page":document.getElementsByTagName("*").length,"Frameworks used":0});return "No framework. Just HTML, CSS and JavaScript, plus Three.js, GSAP and Lenis for the motion."},
   source(){open("https://github.com/joeysayshi/joey-apps","_blank","noopener");return "Opening the repo."},
   ask(){window.joeyAsk&&window.joeyAsk();return "Opened the Ask AI chat."},
   toString(){return "Try joey.help()"}
@@ -2489,7 +2489,7 @@ const joey={
 Object.defineProperty(window,"joey",{value:joey,writable:false});
 const big="font:800 48px 'Barlow Condensed',Impact,sans-serif;color:#14151B;background:#FFD23E;padding:8px 16px;text-transform:uppercase;letter-spacing:1px";
 console.log("%cJOEY SUMMERS%c\nWebsites, apps & odd little machines · Sydney",big,"color:#8C8F9A;font:12px monospace;line-height:2");
-console.log("%cHey, you opened the console. Respect. 👋%c\nThis site is hand-built (no templates, no frameworks). Type %cjoey.help()%c to see what you can do in here.",
+console.log("%cHey, you opened the console. Respect. 👋%c\nI designed this site and built it with AI tools (no templates, no frameworks). Type %cjoey.help()%c to see what you can do in here.",
   "font:700 14px system-ui;color:#3D5AFE","font:13px system-ui;color:inherit","font:700 13px monospace;background:#14151B;color:#C8F25A;padding:2px 6px;border-radius:4px","font:13px system-ui;color:inherit");
 })();
 </script>
@@ -2569,7 +2569,7 @@ window.joeyAsk=open;
     const face=new THREE.Mesh(new THREE.PlaneGeometry(3.3,1.9),new THREE.MeshBasicMaterial({color:C("#14151B")}));face.position.z=.15;g.add(face);
     const cols=["#1B1F4B","#FF8A5C","#7CC8FF","#3D5AFE"];const ring=new THREE.Group();cols.forEach((c,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(.62,.11,16,48,Math.PI/2-.06),mat(c,{emissive:C(c),emissiveIntensity:.25}));t.rotation.z=i*Math.PI/2;ring.add(t)});ring.position.set(-.8,0,.35);ring.userData.label="Day ring: your whole day from morning to night";g.add(ring);scr.userData.label="The Today screen: calendar, tasks, habits and health on one screen";face.userData.label=scr.userData.label;
     const tiles=[["#C8F25A",.75,.45,"Tasks & reminders: tick things off as you go"],["#FF8AD8",.75,-.2,"Habits & goals: streaks and a full year of history"],["#FFD23E",.75,-.72,"Focus timer: deep work blocks, charted"]].map(([c,x,y,l],i)=>{const m=rbox(1.2,.38,.08,.1,c);m.position.set(x,y,.3);m.userData.label=l;g.add(m);return m});
-    const stand=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.9,16),mat("#C9CCD3",{metalness:.6,roughness:.25}));stand.position.set(0,-1.55,-.2);stand.userData.label="Runs on your Mac (macOS 14 or later)";g.add(stand);
+    const stand=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.9,16),mat("#C9CCD3",{metalness:.6,roughness:.25}));stand.position.set(0,-1.55,-.2);stand.userData.label="Runs on your Mac (macOS 15 or later)";g.add(stand);
     const foot=rbox(1.4,.5,.08,.2,"#C9CCD3",{metalness:.6,roughness:.25});foot.rotation.x=Math.PI/2;foot.position.set(0,-2,0);g.add(foot);
     return{group:g,bg:"#171925",tick:t=>{ring.rotation.z=-t*.6;tiles.forEach((m,i)=>m.position.z=.3+Math.sin(t*2+i)*.08)}}};
   B.keystone=()=>{const g=new THREE.Group();const n=9,R1=1.3,R2=2;let key;
@@ -2688,7 +2688,7 @@ window.joeyAsk=open;
 /* ===== project card: click a project to see what it is ===== */
 (function(){
 const INFO={
-  ld:{app:"Mac app",runs:"macOS 14 or later",status:"Beta 0.1",parts:["Day ring","Tasks & reminders","Habits & goals","Focus timer","The Today screen"],open:{label:"See it & download",href:"#lifedash",scr:true}},
+  ld:{app:"Mac app",runs:"macOS 15 or later",status:"Free beta",parts:["Day ring","Tasks & reminders","Habits & goals","Focus timer","The Today screen"],open:{label:"See it & download",href:"#lifedash",scr:true}},
   keystone:{app:"Web app",runs:"Any browser",status:"Live",parts:["The keystone","Invoices, rosters, bookings","Team chat & CRM","Website builder","AI assistant"]},
   flights:{app:"Website",runs:"Any browser",status:"Live, real bookings",parts:["Real flight fares","Hotels on the way","Lenny miles"]},
   aerofare:{app:"3D website",runs:"Any modern browser",status:"Live",parts:["The plane","A 3D world","Your destination"]},
@@ -2964,7 +2964,7 @@ window.joeyProject=open;
         <p class="mono dz-kick">Step 2 of 2 · your concept</p>
         <h2 class="dz-h">Like it? Let's make it real.</h2>
         <p class="dz-src mono" id="dzSrc" hidden></p>
-        <p class="dz-note">This is a concept I made with AI in a few seconds. The real website is designed and built by me from scratch, with your photos, your words and online bookings if you want them.</p>
+        <p class="dz-note">This is a quick concept AI made in a few seconds. For the real website, I work with you on the design and build it from scratch with the help of AI tools. It'll have your photos, your words and online bookings if you want them.</p>
         <div class="dz-acts"><button type="button" class="dz-go" id="dzReal">Make it real →</button><button type="button" class="dz-ghost" id="dzShuffle">↻ Try another vibe</button><button type="button" class="dz-ghost" id="dzEdit">✎ Change details</button></div>
         <form class="dz-real" id="dzRealForm" hidden novalidate>
           <label><span>Your name</span><input name="fullname" autocomplete="name" required maxlength="80"></label>
