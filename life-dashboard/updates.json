@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "2026-12-25 Trips step 3"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "2026-12-25 Trips step 2"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "Chat with Joey in your own iPhone app"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "VOLUME by text or Telegram"
   }
  ]
 }
