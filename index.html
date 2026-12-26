@@ -1164,7 +1164,7 @@ html.dz-open{overflow:hidden}
   <div class="wrap bar">
     <a class="logo" href="#top" data-scr><span class="mark" aria-hidden="true">JS<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#14151B" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="word">Joey<br> Summers</span><span class="sr-only">, back to top</span></a>
     <nav class="nav" aria-label="Main">
-      <a style="--n:1" class="navl" href="#work" data-scr><span class="roll"><span>Work</span><span aria-hidden="true">Work</span></span></a>
+      <a style="--n:1" class="navl" href="/work/" data-scr data-to="#work"><span class="roll"><span>Work</span><span aria-hidden="true">Work</span></span></a>
       <a style="--n:2" class="navl" href="/life-dashboard/"><span class="roll"><span>Life Dashboard</span><span aria-hidden="true">Life Dashboard</span></span></a>
       <a style="--n:3" class="navl" href="/about/"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
       <a style="--n:4" class="navl" href="#apps" data-scr><span class="roll"><span>Apps</span><span aria-hidden="true">Apps</span></span></a>
@@ -1179,7 +1179,7 @@ html.dz-open{overflow:hidden}
 </header>
 <div class="mnav" id="mnav" data-lenis-prevent aria-hidden="true">
   <button class="x" id="menuX">Close</button>
-  <a href="#work" data-scr>Work</a>
+  <a href="/work/" data-scr data-to="#work">Work</a>
   <a href="/life-dashboard/">Life Dashboard</a>
   <a href="/about/">About me</a>
   <a href="#apps" data-scr>Apps</a>
@@ -1940,7 +1940,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&mnav.classList.contains("ope
 const wipe=$("#wipe"),wipeTxt=$("#wipeTxt");
 document.addEventListener("click",e=>{
   const a=e.target.closest("a[data-scr]");if(!a)return;
-  const id=a.getAttribute("href");const t=id==="#top"?document.body:$(id);if(!t)return;
+  const id=a.dataset.to||a.getAttribute("href");const t=id==="#top"?document.body:$(id);if(!t)return;
   e.preventDefault();menu(false);
   const go=()=>{const y=id==="#top"?0:t.getBoundingClientRect().top+scrollY-60;window.__lenis?window.__lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)};
   if(RM){go();return}
