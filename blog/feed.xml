@@ -6,6 +6,7 @@
 <atom:link href="https://www.joeysbarmitzvah.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Joey Summers&apos; blog: what I&apos;m building each day, from Life Dashboard updates to new websites, 3D experiments and behind-the-scenes notes.</description>
 <language>en-au</language>
+<item><title>Life Dashboard learns to plan dinner</title><link>https://www.joeysbarmitzvah.com/blog/life-dashboard-dinner-planning/</link><guid>https://www.joeysbarmitzvah.com/blog/life-dashboard-dinner-planning/</guid><pubDate>Sat, 26 Dec 2026 19:30:00 +1100</pubDate><description>New in Life Dashboard: dinner planning with a recipe box and shopping, Joey checking back on your plans, smarter home habits and pinned shortcuts.</description></item>
 <item><title>What I built in December 2026</title><link>https://www.joeysbarmitzvah.com/blog/december-2026-build-log/</link><guid>https://www.joeysbarmitzvah.com/blog/december-2026-build-log/</guid><pubDate>Sat, 26 Dec 2026 14:00:00 +1100</pubDate><description>A look back at December 2026: a new portfolio site, the Life Dashboard public beta, a client dashboard called Studio, and lots of work on speed and Google.</description></item>
 </channel>
 </rss>

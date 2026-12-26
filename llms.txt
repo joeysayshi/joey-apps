@@ -35,4 +35,5 @@
 
 ## Blog
 - [Blog](https://www.joeysbarmitzvah.com/blog/): what Joey is building, posted daily
+- [Life Dashboard learns to plan dinner](https://www.joeysbarmitzvah.com/blog/life-dashboard-dinner-planning/)
 - [What I built in December 2026](https://www.joeysbarmitzvah.com/blog/december-2026-build-log/)
