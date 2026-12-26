@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "3D prints on the iPhone's Lock Screen"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Time in calls in the weekly review"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "Read any hour of the weather on the iPhone"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "The recipe box"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Write back to the Sunday letter"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Talk to Joey about your home habits"
   }
  ]
 }
