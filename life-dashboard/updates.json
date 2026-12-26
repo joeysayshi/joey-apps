@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "2026-12-26 Only answer my voice"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "2026-12-26 The iPhone app comes alive"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "REMIND by text or Telegram"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "TASKS and TICK by text or Telegram"
   }
  ]
 }
