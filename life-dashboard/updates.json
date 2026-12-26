@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Hold a habit on the iPhone to see its month"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "A check of the iPhone app's newest features"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "25 Dec 2026",
    "text": "Trips step 3"
-  },
-  {
-   "date": "25 Dec 2026",
-   "text": "Trips step 2"
   }
  ]
 }
