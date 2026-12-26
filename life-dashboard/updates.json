@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Your own Today on iPhone"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "Find anything on iPhone"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Find it"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Workshop mode for the 3D printer"
   }
  ]
 }
