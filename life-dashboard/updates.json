@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "2026-12-26 The recipe box"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "2026-12-26 Write back to the Sunday letter"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "BIRTHDAYS by text or Telegram"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "Joey on the Mac is quicker"
   }
  ]
 }
