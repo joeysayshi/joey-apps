@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Scenes on iPhone"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Plugs and power there"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "Your own Today on iPhone"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Shortcuts in the menu bar panel"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Shortcuts on the welcome screen"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Find it"
   }
  ]
 }
