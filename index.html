@@ -143,7 +143,7 @@ a:hover > .roll > span,a:focus-visible > .roll > span{transform:translateY(-100%
 .bigmq-t{display:flex;width:max-content;font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(90px,15vw,260px);line-height:.85;letter-spacing:-.01em;white-space:nowrap;will-change:transform}
 .bigmq-t span{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);padding-right:.3em}
 .bigmq-t span:nth-child(3n+2){color:var(--sun);-webkit-text-stroke:0}
-.bigmq-t b{color:var(--pink);-webkit-text-stroke:0;font-weight:800;padding-right:.3em}
+.bigmq-t i{font-style:normal;color:var(--pink);-webkit-text-stroke:0;font-weight:800;padding-right:.3em}
 .closer .w{display:inline-block;transform:translateY(.18em);transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .closer .w.lit{transform:none}
 @media (prefers-reduced-motion:reduce){.scrollcue i::after{animation:none}.closer .w{transform:none}}
@@ -836,8 +836,8 @@ footer{background:var(--night);border-top:1px solid var(--night-2);overflow:hidd
 #cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sun);pointer-events:none;z-index:90;display:grid;place-items:center;transition:width .25s,height .25s,margin .25s;opacity:0}
 #cur.on{opacity:1}
 #cur.big{width:78px;height:78px;margin:-39px 0 0 -39px}
-#cur b{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.08em;color:var(--ink);opacity:0;transition:opacity .2s}
-#cur.big b{opacity:1}
+#cur i{font-style:normal;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.08em;color:var(--ink);opacity:0;transition:opacity .2s}
+#cur.big i{opacity:1}
 @media (hover:none),(pointer:coarse){#cur{display:none}}
 
 @media (prefers-reduced-motion:reduce){
@@ -927,7 +927,7 @@ html.intro .ask-fab{opacity:0;pointer-events:none}
 .pc-tip.on{opacity:1;transform:translate(-50%,calc(-100% - 14px)) scale(1)}
 .pc-tip::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
 .pc-body{padding:22px 22px 28px;display:grid;gap:18px}
-.pc-body h2{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(40px,6vw,64px);line-height:.88;margin:0}
+.pc-body .pc-h{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(40px,6vw,64px);line-height:.88;margin:0}
 .pc-body .what{font-size:17px;line-height:1.5;margin:0;color:#2A2C36}
 .pc-facts{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
 .pc-facts div{padding:12px;border-right:2px solid var(--ink)}
@@ -1158,7 +1158,7 @@ html.dz-open{overflow:hidden}
 <div id="prog" aria-hidden="true"></div>
 <button type="button" class="wreck-btn" id="wreckBtn" aria-label="Wreck this page: knock everything on screen down with physics, then rebuild it"><b aria-hidden="true">💥</b><span>Wreck this page</span></button>
 <div id="wipe" aria-hidden="true"><i class="wp wp1"></i><i class="wp wp2"></i><i class="wp wp3"></i><b class="wp-n mono" id="wipeNum">01</b><span id="wipeTxt">Joey</span></div>
-<div id="cur" aria-hidden="true"><b></b></div>
+<div id="cur" aria-hidden="true"><i></i></div>
 
 <header class="top" id="hdr">
   <div class="wrap bar">
@@ -1202,7 +1202,7 @@ html.dz-open{overflow:hidden}
     <div class="hero3">
       <div class="h3-copy">
         <p class="mono kick">Joey Summers · Website creator, Sydney</p>
-        <h1 class="kin" aria-label="I build websites, apps and odd little machines"><span class="kl" aria-hidden="true"><span style="--i:0">I build</span></span><span class="kl" aria-hidden="true"><em class="rot" id="rot" style="--i:1"><span>websites</span></em></span><span class="kl" aria-hidden="true"><span style="--i:2">&amp; odd little</span></span><span class="kl" aria-hidden="true"><span style="--i:3">machines</span></span></h1>
+        <h1 class="kin" aria-label="I build websites, apps and odd little machines"><span class="kl" aria-hidden="true"><span style="--i:0">I build</span></span> <span class="kl" aria-hidden="true"><em class="rot" id="rot" style="--i:1"><span>websites</span></em></span> <span class="kl" aria-hidden="true"><span style="--i:2">&amp; odd little</span></span> <span class="kl" aria-hidden="true"><span style="--i:3">machines</span></span></h1>
         <div class="h3-sub">
           <p class="lede">I'm Joey. Every site I make is built from scratch, with moving parts that all orbit the idea. Move your mouse over it, then scroll.</p>
           <div class="ctas">
@@ -1415,7 +1415,7 @@ html.dz-open{overflow:hidden}
       <div class="stop"><span class="mono when">Sep 2026</span><div><h3>Aerofare</h3><p>Flight booking you scroll through in 3D, with the plane flying as you go.</p></div></div>
       <div class="stop"><span class="mono when">Oct 2026</span><div><h3>Real users</h3><p>Launched Joey's Flights with real bookings and shipped One More Floor.</p></div></div>
       <div class="stop"><span class="mono when">Late Oct 2026</span><div><h3>Keystone</h3><p>Started Keystone, a full business hub for small teams, with a built-in website builder.</p></div></div>
-      <div class="stop now"><span class="mono when">Now</span><div><h3>Life Dashboard</h3><p>Everything I'd built, rolled into one Mac app I use every day. Next stop: your website.</p></div></div>
+      <div class="stop now"><span class="mono when">Now</span><div><h3>All in one: Life Dashboard</h3><p>Everything I'd built, rolled into one Mac app I use every day. Next stop: your website.</p></div></div>
     </div>
   </div>
 </section>
@@ -1454,7 +1454,7 @@ html.dz-open{overflow:hidden}
   </div>
 </section>
 
-<div class="bigmq" aria-hidden="true"><div class="bigmq-t" id="bigmq"><span>Websites</span><b>✦</b><span>Apps</span><b>✦</b><span>3D</span><b>✦</b><span>AI</span><b>✦</b><span>Websites</span><b>✦</b><span>Apps</span><b>✦</b><span>3D</span><b>✦</b><span>AI</span><b>✦</b><span>Websites</span><b>✦</b><span>Apps</span><b>✦</b><span>3D</span><b>✦</b><span>AI</span><b>✦</b></div></div>
+<div class="bigmq" aria-hidden="true"><div class="bigmq-t" id="bigmq"><span>Websites</span><i>✦</i><span>Apps</span><i>✦</i><span>3D</span><i>✦</i><span>AI</span><i>✦</i><span>Websites</span><i>✦</i><span>Apps</span><i>✦</i><span>3D</span><i>✦</i><span>AI</span><i>✦</i><span>Websites</span><i>✦</i><span>Apps</span><i>✦</i><span>3D</span><i>✦</i><span>AI</span><i>✦</i></div></div>
 
 <section class="dark sec" id="capabilities">
   <div class="wrap">
@@ -1557,7 +1557,7 @@ html.dz-open{overflow:hidden}
           <p class="q" id="kindQ">What do you need<span id="kindName"></span>?</p>
           <input type="hidden" id="kind" value="A new website">
           <div class="choices" id="choices" role="radiogroup" aria-labelledby="kindQ">
-            <button type="button" role="radio" aria-checked="true" data-v="A new website"><b>✦</b>New website</button>
+            <button type="button" role="radio" aria-checked="true" data-v="A new website"><i>✦</i>New website</button>
             <button type="button" role="radio" aria-checked="false" data-v="A redesign of my site"><b>↻</b>Redesign</button>
             <button type="button" role="radio" aria-checked="false" data-v="A web app"><b>⌘</b>Web app</button>
             <button type="button" role="radio" aria-checked="false" data-v="I want to test an app"><b>✈</b>Test an app</button>
@@ -1969,7 +1969,7 @@ if(!RM)setInterval(()=>{eyeSets.forEach(s=>{s.classList.add("blink");setTimeout(
 /* ---------- cursor ---------- */
 const cur=$("#cur");
 function bindCursor(root){$$("[data-cur]",root).forEach(el=>{if(el._c)return;el._c=1;
-  el.addEventListener("pointerenter",()=>{cur.classList.add("big");cur.querySelector("b").textContent=el.dataset.cur});
+  el.addEventListener("pointerenter",()=>{cur.classList.add("big");cur.querySelector("i").textContent=el.dataset.cur});
   el.addEventListener("pointerleave",()=>cur.classList.remove("big"))})}
 if(FINE&&!RM){
   let cx=-100,cy=-100,rx=-100,ry=-100;
@@ -2676,9 +2676,9 @@ window.joeyAsk=open;
   <div class="pc-top"><span class="n" id="pcNum">01</span><span class="pc-kind" id="pcKind">Mac app</span><button class="pc-x" id="pcClose" type="button" aria-label="Close">✕</button></div>
   <div class="pc-stage"><canvas id="pc3d" role="img" aria-label="3D model of the project. Drag to spin it and tap a part to see what it is."></canvas><span class="pc-hint" id="pcHint">Drag to spin · tap a part</span><div class="pc-tip" id="pcTip" role="status"></div></div>
   <div class="pc-body">
-    <h2 id="pcTitle">Life Dashboard</h2>
+    <p class="pc-h" id="pcTitle">Life Dashboard</p>
     <p class="what" id="pcWhat"></p>
-    <div class="pc-facts"><div><span>What app</span><b id="pcApp"></b></div><div><span>Runs on</span><b id="pcRuns"></b></div><div><span>Status</span><b id="pcStatus"></b></div></div>
+    <div class="pc-facts"><div><span>What app</span><b id="pcApp">Mac app</b></div><div><span>Runs on</span><b id="pcRuns">macOS 15 or later</b></div><div><span>Status</span><b id="pcStatus">Free beta</b></div></div>
     <div><p class="mono" style="font-size:11px;letter-spacing:.08em;margin:0 0 8px;color:var(--mute)">Tap the model to find</p><ul class="pc-parts" id="pcParts"></ul></div>
     <div class="pc-tags" id="pcTags"></div>
     <div class="pc-cta" id="pcCta"></div>
@@ -2939,7 +2939,7 @@ window.joeyProject=open;
   // the full-screen takeover
   const fs=document.createElement("div");fs.id="dzFull";fs.setAttribute("role","dialog");fs.setAttribute("aria-modal","true");fs.setAttribute("aria-label","Design my business");fs.hidden=true;
   fs.innerHTML=`
-  <div class="dz-top"><span class="dz-brand mono"><b>✦</b> Design my business</span><button type="button" class="dz-x" id="dzClose" aria-label="Close">✕</button></div>
+  <div class="dz-top"><span class="dz-brand mono"><i>✦</i> Design my business</span><button type="button" class="dz-x" id="dzClose" aria-label="Close">✕</button></div>
   <div class="dz-step" id="dzStep1">
     <div class="dz-form">
       <p class="mono dz-kick">Step 1 of 2 · tell me about it</p>
