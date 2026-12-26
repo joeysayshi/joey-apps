@@ -3,6 +3,18 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "2026-12-26 A new mascot"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "2026-12-26 No more \"Just a sec\": Joey goes straight to the answer"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "2026-12-26 Just his logo when nobody's using him"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "2026-12-26 A note after the call"
   },
   {
@@ -148,18 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "Plan my day"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "New Year's Eve"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "RUN by text"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "Open waiting for you"
   }
  ]
 }
