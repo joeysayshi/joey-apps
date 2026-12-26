@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "A second check of the iPhone app's newest features"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Good to know there"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "Scenes on iPhone"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Answer Joey's check-backs in words"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Joey runs your pinned shortcuts when you ask"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Shortcuts in the menu bar panel"
   }
  ]
 }
