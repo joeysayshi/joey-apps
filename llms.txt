@@ -32,3 +32,7 @@
 - Every project gets its own quote; ask through the contact form on the home page.
 - Privacy: https://www.joeysbarmitzvah.com/privacy/
 - Terms: https://www.joeysbarmitzvah.com/terms/
+
+## Blog
+- [Blog](https://www.joeysbarmitzvah.com/blog/): what Joey is building, posted daily
+- [What I built in December 2026](https://www.joeysbarmitzvah.com/blog/december-2026-build-log/)
