@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Focus blocks on the iPhone's Lock Screen"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Online check-in for flights"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "3D prints on the iPhone's Lock Screen"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Shopping for the week's dinners"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Plan the week's dinners"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "The recipe box"
   }
  ]
 }
