@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "26 Dec 2026",
+   "text": "Swipe the album cover on the iPhone"
+  },
+  {
+   "date": "26 Dec 2026",
+   "text": "Pause Joey's home habits"
+  },
+  {
+   "date": "26 Dec 2026",
    "text": "Your videos in one place"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "25 Dec 2026",
    "text": "Find it"
-  },
-  {
-   "date": "25 Dec 2026",
-   "text": "Joey checks back on what you said you'd do"
-  },
-  {
-   "date": "25 Dec 2026",
-   "text": "The iPhone says when your steps stop arriving"
   }
  ]
 }
