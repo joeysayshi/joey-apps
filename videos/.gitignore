@@ -1,0 +1,5 @@
+# Big or rebuildable files stay out of git
+*/out/
+*/voices/
+*/engine/
+*/node_modules/
