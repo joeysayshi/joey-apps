@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "2026-12-26 Swipe your to-do list on the iPhone"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "2026-12-26 A new mascot"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "Catch me up"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "Plan my day"
   }
  ]
 }
