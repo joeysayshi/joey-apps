@@ -3,6 +3,18 @@
  "items": [
   {
    "date": "24 Dec 2026",
+   "text": "2026-12-26 Back to Mission Control after a show"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "2026-12-26 Tidier full-screen Joey menu"
+  },
+  {
+   "date": "24 Dec 2026",
+   "text": "2026-12-26 Do Not Disturb for calls"
+  },
+  {
+   "date": "24 Dec 2026",
    "text": "2026-12-26 Quiet for calls"
   },
   {
@@ -148,18 +160,6 @@
   {
    "date": "24 Dec 2026",
    "text": "OPEN by text"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "Clip waiting for you"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "CLIP by text or Telegram"
-  },
-  {
-   "date": "24 Dec 2026",
-   "text": "FOCUS TODAY by text or Telegram"
   }
  ]
 }
