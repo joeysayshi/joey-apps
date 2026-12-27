@@ -1,6 +1,14 @@
 {
- "updated": "27 Dec 2026",
+ "updated": "28 Dec 2026",
  "items": [
+  {
+   "date": "28 Dec 2026",
+   "text": "A fifth check of the iPhone app's newest features"
+  },
+  {
+   "date": "28 Dec 2026",
+   "text": "Your one thing this week in the menu bar panel"
+  },
   {
    "date": "27 Dec 2026",
    "text": "Save just one room as a scene on the iPhone"
@@ -152,14 +160,6 @@
   {
    "date": "27 Dec 2026",
    "text": "Time in calls in the weekly review"
-  },
-  {
-   "date": "27 Dec 2026",
-   "text": "Read any hour of the weather on the iPhone"
-  },
-  {
-   "date": "27 Dec 2026",
-   "text": "Time in calls"
   }
  ]
 }
