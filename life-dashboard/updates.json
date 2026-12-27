@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Change a habit on your iPhone"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Calls now warn you before they end, and say what's next"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "Pause the music from bed"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "27 Dec 2026",
    "text": "Plugs and power there"
-  },
-  {
-   "date": "27 Dec 2026",
-   "text": "Your own Today on iPhone"
-  },
-  {
-   "date": "27 Dec 2026",
-   "text": "Find anything on iPhone"
   }
  ]
 }
