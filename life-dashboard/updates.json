@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Add a task from anywhere on the iPhone"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Stretch reminders that count"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "A StandBy widget for the iPhone"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Just his logo when nobody's using him"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "A note after the call"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Back to Mission Control after a show"
   }
  ]
 }
