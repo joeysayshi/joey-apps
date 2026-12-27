@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "28 Dec 2026",
+   "text": "Your scenes by voice on the iPhone"
+  },
+  {
+   "date": "28 Dec 2026",
+   "text": "Tell Joey what you've drunk"
+  },
+  {
+   "date": "28 Dec 2026",
    "text": "Move a task to any day on the iPhone"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "27 Dec 2026",
    "text": "Before you go"
-  },
-  {
-   "date": "27 Dec 2026",
-   "text": "Focus blocks on the iPhone's Lock Screen"
-  },
-  {
-   "date": "27 Dec 2026",
-   "text": "Online check-in for flights"
   }
  ]
 }
