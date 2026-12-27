@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Speed test from the iPhone"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "Water reminders that count"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Do Not Disturb for calls"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Quiet for calls"
   }
  ]
 }
