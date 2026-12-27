@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Pause the music from bed"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Gentle reminders now wait until your call is over"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "The full weather page now works on your iPhone with the Mac off"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "27 Dec 2026",
    "text": "Find anything on iPhone"
-  },
-  {
-   "date": "27 Dec 2026",
-   "text": "Running late for a call"
-  },
-  {
-   "date": "27 Dec 2026",
-   "text": "Look back on iPhone"
   }
  ]
 }
