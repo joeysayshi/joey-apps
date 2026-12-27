@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Water reminders that count"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "A third check of the iPhone app's newest features"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Quiet for calls"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Join the call, everywhere"
   }
  ]
 }
