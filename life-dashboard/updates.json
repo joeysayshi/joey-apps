@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "A StandBy widget for the iPhone"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Water and sleep in the weekly review"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "Speed test from the iPhone"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Back to Mission Control after a show"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Tidier full-screen Joey menu"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Do Not Disturb for calls"
   }
  ]
 }
