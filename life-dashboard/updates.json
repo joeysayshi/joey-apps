@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Reminders for habits on the iPhone"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Your next trip in the menu bar panel"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "Change a habit on your iPhone"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "27 Dec 2026",
    "text": "Good to know there"
-  },
-  {
-   "date": "27 Dec 2026",
-   "text": "Scenes on iPhone"
-  },
-  {
-   "date": "27 Dec 2026",
-   "text": "Plugs and power there"
   }
  ]
 }
