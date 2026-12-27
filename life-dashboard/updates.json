@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Your next trip on the iPhone"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "A new front page on the iPhone, with reminders, undo and a lock"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Pause Joey's home habits"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Your videos in one place"
   }
  ]
 }
