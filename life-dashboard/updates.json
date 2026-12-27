@@ -3,6 +3,10 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "Your data is safer, and you can undo a delete"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "Stretch and eye breaks in the weekly review"
   },
   {
@@ -156,10 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Joey on WhatsApp"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Faster, smarter phone calls with Joey"
   }
  ]
 }
