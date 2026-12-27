@@ -3,6 +3,18 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "A new front page on the iPhone, with reminders, undo and a lock"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Find any setting"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Switch all the lights in one room from the iPhone, and Lights on and Lights off now stay put instead of…"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "Your data is safer, and you can undo a delete"
   },
   {
@@ -148,18 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Your videos in one place"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Hold the iPhone app's icon for quick actions"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Last time, before your call"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Joey on WhatsApp"
   }
  ]
 }
