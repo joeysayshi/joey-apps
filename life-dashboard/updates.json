@@ -3,6 +3,14 @@
  "items": [
   {
    "date": "27 Dec 2026",
+   "text": "A third check of the iPhone app's newest features"
+  },
+  {
+   "date": "27 Dec 2026",
+   "text": "Back home on Today and the welcome screen"
+  },
+  {
+   "date": "27 Dec 2026",
    "text": "Numbers on iPhone"
   },
   {
@@ -152,14 +160,6 @@
   {
    "date": "26 Dec 2026",
    "text": "Join the call, everywhere"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Join the call"
-  },
-  {
-   "date": "26 Dec 2026",
-   "text": "Only answer my voice"
   }
  ]
 }
