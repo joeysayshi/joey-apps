@@ -285,6 +285,7 @@ header.top.hide{transform:translateY(-100%)}
 .logo:hover .mark svg{transform:translate(-4px,-4px)}
 .logo .word{font-size:21px;line-height:.86;letter-spacing:.01em}
 .nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,32px)}
+.nav a{white-space:nowrap}@media (max-width:1240px){.nav{gap:14px}.nav a{letter-spacing:.06em}.nav .cta{padding-inline:14px}}
 .nav a{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
 .nav a:hover{color:var(--sun)}
 .nav .cta{background:var(--sun);color:var(--ink);padding:10px 14px}
@@ -292,7 +293,7 @@ header.top.hide{transform:translateY(-100%)}
 .gh{display:grid;place-items:center;width:30px;height:30px}
 .gh svg{width:24px;height:24px;fill:currentColor}
 .menu-btn{display:none;background:none;border:1px solid var(--night-2);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:10px 14px}
-@media (max-width:1000px){.nav{display:none}.menu-btn{display:block}}
+@media (max-width:1100px){.nav{display:none}.menu-btn{display:block}}
 .mnav{position:fixed;inset:0;z-index:60;background:var(--sun);color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 90px) max(24px, env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(24px, env(safe-area-inset-left,0px));clip-path:circle(0% at 92% 4%);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
 .mnav.open{clip-path:circle(150% at 92% 4%);visibility:visible}
 .mnav a{font-family:var(--cond);font-weight:800;font-size:clamp(48px,13vw,92px);line-height:.95;text-transform:uppercase;text-decoration:none}
@@ -1169,10 +1170,11 @@ html.dz-open{overflow:hidden}
       <a style="--n:3" class="navl" href="/about/"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
       <a style="--n:4" class="navl" href="#apps" data-scr><span class="roll"><span>Apps</span><span aria-hidden="true">Apps</span></span></a>
       <a style="--n:5" class="navl" href="/web-design-sydney/"><span class="roll"><span>Services</span><span aria-hidden="true">Services</span></span></a>
-      <a style="--n:6" class="login" href="studio/">Client login</a>
-      <a style="--n:7" class="gh" href="https://github.com/joeysayshi" target="_blank" rel="noopener" aria-label="Joey on GitHub" data-cur="GITHUB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
-      <button style="--n:8" class="kbtn" type="button" data-cmdk aria-label="Open command menu"><kbd>⌘K</kbd></button>
-      <a style="--n:9" class="cta" href="#contact" data-scr data-cur="HELLO">Start a project</a>
+      <a style="--n:6" class="navl" href="/guides/"><span class="roll"><span>Guides</span><span aria-hidden="true">Guides</span></span></a>
+      <a style="--n:7" class="login" href="studio/">Client login</a>
+      <a style="--n:8" class="gh" href="https://github.com/joeysayshi" target="_blank" rel="noopener" aria-label="Joey on GitHub" data-cur="GITHUB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <button style="--n:9" class="kbtn" type="button" data-cmdk aria-label="Open command menu"><kbd>⌘K</kbd></button>
+      <a style="--n:10" class="cta" href="#contact" data-scr data-cur="HELLO">Start a project</a>
     </nav>
     <div class="mobile-tools"><button class="kbtn" type="button" data-cmdk aria-label="Search: open command menu">Search</button><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button></div>
   </div>
@@ -1184,6 +1186,7 @@ html.dz-open{overflow:hidden}
   <a href="/about/">About me</a>
   <a href="#apps" data-scr>Apps</a>
   <a href="/web-design-sydney/">Services</a>
+  <a href="/guides/">Guides</a>
   <a href="#contact" data-scr>Contact</a>
   <a href="studio/" style="font-size:clamp(28px,7vw,44px);opacity:.7">Client login</a>
 </div>
