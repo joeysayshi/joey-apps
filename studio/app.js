@@ -9,7 +9,7 @@ const otpToken = qs.get("t"), otpType = /^(invite|recovery)$/.test(qs.get("type"
 const linkType = otpType || new URLSearchParams(location.hash.slice(1)).get("type");
 const linkError = new URLSearchParams(location.hash.slice(1)).get("error_description");
 
-const sb = window.supabase ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "implicit" } }) : null;
+const sb = window.supabase ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "implicit", experimental: { passkey: true } } }) : null;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -92,7 +92,7 @@ let pendingSetPw = linkType === "invite" || linkType === "recovery";
 
 async function showAuth() {
   $("#appView").hidden = true; $("#authView").hidden = false;
-  if (linkError) { showForm("fLogin"); formErr($("#fLogin"), "That link has expired or was already used. Log in, or ask for a new one."); }
+  if (linkError) { showForm("fLogin"); formErr($("#fLogin"), /sign.?ups?|invite|saving new user|not allowed/i.test(linkError) ? "Sign-ups are invite-only. Log in with the email Joey invited, or ask Joey for an invite." : /provider|oauth|google/i.test(linkError) ? "Google sign-in didn't work. Try again, or log in with email." : "That link has expired or was already used. Log in, or ask for a new one."); }
   else showForm("fLogin");
   const { data } = await sb.rpc("studio_has_owner");
   $("#setupLink").hidden = data !== false;
@@ -134,6 +134,36 @@ $("#avatarBtn").addEventListener("click", e => { const m = $("#menu"); m.hidden 
 document.addEventListener("click", e => { if (!e.target.closest(".me")) { $("#menu").hidden = true; $("#avatarBtn").setAttribute("aria-expanded", "false"); } });
 $("#menu").addEventListener("click", e => { if (e.target.closest("a")) $("#menu").hidden = true; });
 $("#logoutBtn").addEventListener("click", async () => { await sb.auth.signOut(); location.hash = ""; });
+
+
+/* ================= PASSKEYS + GOOGLE ================= */
+// Each option only appears once it is switched on in Supabase (Authentication settings), so nothing shows that doesn't work yet.
+let authOpts = { passkey: false, google: false };
+const authOptsReady = fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: SUPABASE_KEY } })
+  .then(r => r.ok ? r.json() : {}).then(st => {
+    authOpts = { passkey: !!st.passkeys_enabled && !!window.PublicKeyCredential, google: !!(st.external && st.external.google) };
+    const pk = $("#pkLogin"), g = $("#gLogin"), alt = $("#altLogin");
+    if (pk) pk.hidden = !authOpts.passkey;
+    if (g) g.hidden = !authOpts.google;
+    if (alt) alt.hidden = !(authOpts.passkey || authOpts.google);
+  }).catch(() => {});
+const cancelled = err => /NotAllowed|AbortError|cancel|ERROR_CEREMONY_ABORTED/i.test(String((err && (err.name + " " + err.code + " " + err.message)) || err));
+document.addEventListener("click", async (e) => {
+  const t = e.target instanceof Element ? e.target : null; if (!t) return;
+  if (t.closest("#pkLogin")) {
+    const f = $("#fLogin"); formErr(f); busy(f, true);
+    try {
+      const { error } = await sb.auth.signInWithPasskey();
+      if (error && !cancelled(error)) formErr(f, /not.?found|no.?credential|unknown/i.test(error.message || "") ? "That passkey isn't linked to a Studio account. Log in with email, then add a passkey in Account." : friendly(error));
+    } catch (err) { if (!cancelled(err)) formErr(f, "Couldn't use a passkey on this device. Log in with email instead."); }
+    busy(f, false);
+  }
+  if (t.closest("#gLogin")) {
+    const f = $("#fLogin"); formErr(f); busy(f, true);
+    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: APP_URL } });
+    if (error) { busy(f, false); formErr(f, friendly(error)); }
+  }
+});
 
 /* ================= ROUTER ================= */
 let current = { pid: null, project: null, people: [] };
@@ -1184,7 +1214,12 @@ function viewAccount(main) {
       <button class="btn primary">Change password</button><p class="err" data-err></p>
       <hr style="border:0;border-top:1px solid var(--night-2);margin:20px 0">
       <button type="button" class="btn" id="outF">Log out</button> <button type="button" class="btn ghost" id="outAll">Log out everywhere</button></form>
-  </div>`;
+  </div>
+  <section class="panel" id="pkPanel" style="margin-top:18px" hidden><h2>Passkeys</h2>
+    <p class="muted" style="margin:0 0 14px">Log in with Face ID, Touch ID or your phone instead of a password. Add one on each device you use.</p>
+    <div id="pkList"></div>
+    <button type="button" class="btn primary" id="pkAdd">Add a passkey</button><p class="err" data-err></p></section>`;
+  authOptsReady.then(() => { if (authOpts.passkey && $("#pkPanel")) { $("#pkPanel").hidden = false; loadPasskeys(); } });
   $("#nameF").onsubmit = async e => {
     e.preventDefault(); const n = e.target.name.value.trim();
     const { error } = await sb.from("profiles").update({ full_name: n }).eq("id", me.id);
@@ -1200,6 +1235,34 @@ function viewAccount(main) {
   };
   $("#outF").onclick = () => $("#logoutBtn").click();
   $("#outAll").onclick = async () => { await sb.auth.signOut({ scope: "global" }); location.hash = ""; };
+  $("#pkAdd").onclick = async () => {
+    const err = $("#pkPanel [data-err]"); err.textContent = "";
+    try {
+      const { error } = await sb.auth.registerPasskey();
+      if (error) { if (!cancelled(error)) err.textContent = friendly(error); return; }
+      toast("Passkey added"); loadPasskeys();
+    } catch (e) { if (!cancelled(e)) err.textContent = "This device couldn't create a passkey."; }
+  };
+  $("#pkList").onclick = async e => {
+    const b = e.target.closest("[data-pk-del]"); if (!b) return;
+    if (!confirmDelete()) return;
+    const { error } = await sb.auth.passkey.delete({ passkeyId: b.dataset.pkDel });
+    if (error) return toast(friendly(error), true);
+    toast("Passkey removed"); loadPasskeys();
+  };
+}
+function confirmDelete() { return window.confirm("Remove this passkey? You won't be able to log in with it any more."); }
+async function loadPasskeys() {
+  const box = $("#pkList"); if (!box) return;
+  box.innerHTML = `<div class="sk" style="height:52px;margin-bottom:8px"></div>`;
+  const { data, error } = await sb.auth.passkey.list();
+  if (!$("#pkList")) return;
+  if (error) { box.innerHTML = `<p class="err">${esc(friendly(error))}</p>`; return; }
+  const list = data || [];
+  box.innerHTML = list.length ? list.map(k => `<div class="drow" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--night-2)">
+      <div><b>${esc(k.friendly_name || "Passkey")}</b><div class="muted" style="font-size:13px">Added ${esc(new Date(k.created_at).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" }))}${k.last_used_at ? " · last used " + esc(new Date(k.last_used_at).toLocaleDateString("en-AU", { day: "numeric", month: "short" })) : ""}</div></div>
+      <button type="button" class="btn small ghost danger" data-pk-del="${esc(k.id)}">Remove</button></div>`).join("") + `<div style="height:14px"></div>`
+    : `<p class="muted" style="margin:0 0 14px">No passkeys yet.</p>`;
 }
 
 /* ================= BOOT ================= */
