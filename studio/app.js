@@ -92,7 +92,7 @@ let pendingSetPw = linkType === "invite" || linkType === "recovery";
 
 async function showAuth() {
   $("#appView").hidden = true; $("#authView").hidden = false;
-  if (linkError) { showForm("fLogin"); formErr($("#fLogin"), /sign.?ups?|invite|saving new user|not allowed/i.test(linkError) ? "Sign-ups are invite-only. Log in with the email Joey invited, or ask Joey for an invite." : /provider|oauth|google/i.test(linkError) ? "Google sign-in didn't work. Try again, or log in with email." : "That link has expired or was already used. Log in, or ask for a new one."); }
+  if (linkError) { showForm("fLogin"); formErr($("#fLogin"), /sign.?ups?|invite|saving new user|not allowed/i.test(linkError) ? "Sign-ups are invite-only. Log in with the email Joey invited, or ask Joey for an invite." : /provider|oauth|google|apple/i.test(linkError) ? "That sign-in didn't work. Try again, or log in with email." : "That link has expired or was already used. Log in, or ask for a new one."); }
   else showForm("fLogin");
   const { data } = await sb.rpc("studio_has_owner");
   $("#setupLink").hidden = data !== false;
@@ -138,14 +138,15 @@ $("#logoutBtn").addEventListener("click", async () => { await sb.auth.signOut();
 
 /* ================= PASSKEYS + GOOGLE ================= */
 // Each option only appears once it is switched on in Supabase (Authentication settings), so nothing shows that doesn't work yet.
-let authOpts = { passkey: false, google: false };
+let authOpts = { passkey: false, google: false, apple: false };
 const authOptsReady = fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: SUPABASE_KEY } })
   .then(r => r.ok ? r.json() : {}).then(st => {
-    authOpts = { passkey: !!st.passkeys_enabled && !!window.PublicKeyCredential, google: !!(st.external && st.external.google) };
+    authOpts = { passkey: !!st.passkeys_enabled && !!window.PublicKeyCredential, google: !!(st.external && st.external.google), apple: !!(st.external && st.external.apple) };
     const pk = $("#pkLogin"), g = $("#gLogin"), alt = $("#altLogin");
     if (pk) pk.hidden = !authOpts.passkey;
     if (g) g.hidden = !authOpts.google;
-    if (alt) alt.hidden = !(authOpts.passkey || authOpts.google);
+    const ap = $("#aLogin"); if (ap) ap.hidden = !authOpts.apple;
+    if (alt) alt.hidden = !(authOpts.passkey || authOpts.google || authOpts.apple);
   }).catch(() => {});
 const cancelled = err => /NotAllowed|AbortError|cancel|ERROR_CEREMONY_ABORTED/i.test(String((err && (err.name + " " + err.code + " " + err.message)) || err));
 document.addEventListener("click", async (e) => {
@@ -158,9 +159,10 @@ document.addEventListener("click", async (e) => {
     } catch (err) { if (!cancelled(err)) formErr(f, "Couldn't use a passkey on this device. Log in with email instead."); }
     busy(f, false);
   }
-  if (t.closest("#gLogin")) {
+  const oauth = t.closest("#gLogin") ? "google" : t.closest("#aLogin") ? "apple" : null;
+  if (oauth) {
     const f = $("#fLogin"); formErr(f); busy(f, true);
-    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: APP_URL } });
+    const { error } = await sb.auth.signInWithOAuth({ provider: oauth, options: { redirectTo: APP_URL } });
     if (error) { busy(f, false); formErr(f, friendly(error)); }
   }
 });
