@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ben's Places</title>
+<title>Ben's Places · A food map demo by Joey Summers</title>
+<meta name="description" content="Ben's Places is a demo food map built by Joey Summers: real addresses, dishes worth ordering, ratings from other diners and an AI that helps you choose.">
+<link rel="canonical" href="https://www.joeysbarmitzvah.com/bens-places/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#FFF8F0; --paper-deep:#FBEEDA; --card:#FFFFFF;
-    --ink:#2A1F17; --ink-soft:#8A7A69;
+    --ink:#2A1F17; --ink-soft:#6E5F4F;
     --line:#EFDDC4;
     --orange:#FF8A42; --orange-deep:#E9672A; --orange-soft:#FFE3C7;
     --olive:#5C6B47; --olive-soft:#E7ECDA;
@@ -484,12 +486,12 @@
 
 <div class="scrim" id="scrim"></div>
 
-<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer" id="drawer" aria-hidden="true" inert>
   <div class="drawer-inner" id="drawerContent"></div>
   <button class="drawer-close" id="drawerCloseBtn">✕</button>
 </div>
 
-<div class="modal" id="addModal" aria-hidden="true">
+<div class="modal" id="addModal" aria-hidden="true" inert>
   <div class="modal-panel">
     <button class="modal-close" id="modalCloseBtn">✕</button>
     <h2 class="display" style="margin:0 0 4px; font-size:22px;">Add a place</h2>
@@ -532,7 +534,7 @@
   </div>
 </div>
 
-<div class="modal" id="reviewsModal" aria-hidden="true">
+<div class="modal" id="reviewsModal" aria-hidden="true" inert>
   <div class="modal-panel">
     <button class="modal-close" id="reviewsCloseBtn">✕</button>
     <h2 class="display" style="margin:0 0 16px; font-size:22px;">My reviews</h2>
@@ -1072,8 +1074,8 @@
       }catch(err){ showToast("Couldn't remove that. Try again."); }
     });
   }
-  function openDrawer(){ drawer.classList.add('open'); scrim.classList.add('show'); drawer.setAttribute('aria-hidden','false'); }
-  function closeDrawer(){ drawer.classList.remove('open'); scrim.classList.remove('show'); drawer.setAttribute('aria-hidden','true'); selectedId=null; renderAll(); }
+  function openDrawer(){ drawer.classList.add('open'); scrim.classList.add('show'); (drawer.setAttribute('aria-hidden','false'),drawer.inert=false); }
+  function closeDrawer(){ drawer.classList.remove('open'); scrim.classList.remove('show'); (drawer.setAttribute('aria-hidden','true'),drawer.inert=true); selectedId=null; renderAll(); }
   document.getElementById('drawerCloseBtn').addEventListener('click', closeDrawer);
 
   // ================= Add place modal =================
@@ -1167,9 +1169,9 @@
     chosenPrice = 2; priceToggle.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-price')==='2'); });
     submitAddBtn.disabled = true;
     document.getElementById('cuisineOptions').innerHTML = currentCuisines().map(function(c){ return '<option value="'+escapeHtml(c)+'">'; }).join('');
-    addModal.classList.add('open'); scrim.classList.add('show'); addModal.setAttribute('aria-hidden','false');
+    addModal.classList.add('open'); scrim.classList.add('show'); (addModal.setAttribute('aria-hidden','false'),addModal.inert=false);
   }
-  function closeAddModal(){ addModal.classList.remove('open'); scrim.classList.remove('show'); addModal.setAttribute('aria-hidden','true'); }
+  function closeAddModal(){ addModal.classList.remove('open'); scrim.classList.remove('show'); (addModal.setAttribute('aria-hidden','true'),addModal.inert=true); }
   addBtn.addEventListener('click', openAddModal);
   document.getElementById('modalCloseBtn').addEventListener('click', closeAddModal);
   scrim.addEventListener('click', function(){ closeDrawer(); closeAddModal(); closeReviewsModal(); });
@@ -1205,9 +1207,9 @@
       return '<div class="rating-item" data-id="'+m.r.id+'" style="cursor:pointer;"><div class="rating-item-top"><span class="rating-name">'+escapeHtml(m.r.name)+'</span><span class="rating-stars">'+'★'.repeat(m.rt.stars)+'☆'.repeat(5-m.rt.stars)+'</span></div>'+(m.rt.comment?'<div class="rating-comment">'+escapeHtml(m.rt.comment)+'</div>':'')+'</div>';
     }).join('') : '<div class="no-ratings">No reviews yet. Go rate somewhere you\'ve tried!</div>';
     document.querySelectorAll('#myReviewsList .rating-item').forEach(function(el){ el.addEventListener('click', function(){ closeReviewsModal(); openDetail(el.getAttribute('data-id')); }); });
-    reviewsModal.classList.add('open'); scrim.classList.add('show'); reviewsModal.setAttribute('aria-hidden','false');
+    reviewsModal.classList.add('open'); scrim.classList.add('show'); (reviewsModal.setAttribute('aria-hidden','false'),reviewsModal.inert=false);
   }
-  function closeReviewsModal(){ reviewsModal.classList.remove('open'); scrim.classList.remove('show'); reviewsModal.setAttribute('aria-hidden','true'); }
+  function closeReviewsModal(){ reviewsModal.classList.remove('open'); scrim.classList.remove('show'); (reviewsModal.setAttribute('aria-hidden','true'),reviewsModal.inert=true); }
   document.getElementById('reviewsCloseBtn').addEventListener('click', closeReviewsModal);
 
   // ================= Admin =================
