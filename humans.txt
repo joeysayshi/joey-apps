@@ -1,6 +1,6 @@
 /* TEAM */
 Designer, developer, everything: Joey Summers
-Site: https://www.joeysbarmitzvah.com
+Site: https://builtbyjoey.dev
 GitHub: https://github.com/joeysayshi
 Location: Sydney, Australia
 

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="The Weekly: a fun email from Joey Summers every Monday. Seven themed days of builds, web tips, sneak peeks and more."><title>The Weekly · Joey Summers</title>
-<link rel="canonical" href="https://www.joeysbarmitzvah.com/newsletter/">
-<meta property="og:url" content="https://www.joeysbarmitzvah.com/newsletter/">
-<meta property="og:image" content="https://www.joeysbarmitzvah.com/og/weekly.jpg">
+<link rel="canonical" href="https://builtbyjoey.dev/newsletter/">
+<meta property="og:url" content="https://builtbyjoey.dev/newsletter/">
+<meta property="og:image" content="https://builtbyjoey.dev/og/weekly.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:site_name" content="Joey Summers">
@@ -39,12 +39,12 @@ form{display:grid;gap:10px}input{font:500 16px Barlow,sans-serif;color:#fff;back
 <main class="card"><img src="img/masthead.jpg" alt="The Weekly by Joey Summers" width="1200" height="480"><div class="in"><p class="tag">Every Monday morning</p><h1>Seven fun days in your inbox</h1><ul class="days" aria-hidden="true"><li style="--c:var(--pink);--i:0">Mon</li><li style="--c:var(--sky);--i:1">Tue</li><li style="--c:var(--lime);--i:2">Wed</li><li style="--c:var(--sun);--i:3">Thu</li><li style="--c:var(--sky);--i:4">Fri</li><li style="--c:var(--coral);--i:5">Sat</li><li style="--c:#fff;--i:6">Sun</li></ul>
 <p>A project in 3D, a quick web tip, what I shipped, a throwback, a feature, a fun fact and a sneak peek. One short email a week, unsubscribe any time.</p>
 <form id="f" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input id="n" placeholder="First name (optional)" autocomplete="given-name" aria-label="First name (optional)"><input id="e" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" aria-label="Email" required><button class="btn" id="b">Sign me up →</button><p class="msg" id="m" aria-live="polite"></p></form>
-<p class="foot"><a href="/">← Back to joeysbarmitzvah.com</a></p></div></main>
+<p class="foot"><a href="/">← Back to builtbyjoey.dev</a></p></div></main>
 <script>var f=document.getElementById("f"),m=document.getElementById("m"),b=document.getElementById("b");
 f.onsubmit=function(ev){ev.preventDefault();var e=document.getElementById("e").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){m.className="msg err";m.textContent="That email doesn't look right.";return;}
 b.disabled=true;var t=setTimeout(function(){b.textContent="Signing you up…";},1000);
 fetch("https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/newsletter",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"subscribe",email:e,name:document.getElementById("n").value.trim(),website:f.website.value})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
 .then(function(x){clearTimeout(t);if(!x.ok)throw new Error(x.j.error);f.innerHTML='<p class="msg ok" style="font-size:15px">'+(x.j.already?"You're already on the list. See you Monday!":"Nearly there! Check your inbox and tap the link to confirm.")+'</p>';})
 .catch(function(err){clearTimeout(t);b.disabled=false;b.textContent="Sign me up →";m.className="msg err";m.textContent=err.message||"Couldn't sign you up. Try again?";});};
-</script><script>!function(){try{if(localStorage.getItem("js.notrack"))return}catch(e){}if(!/joeysbarmitzvah\.com$|github\.io$/.test(location.hostname))return;var u="https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/track",d=JSON.stringify({u:location.href,r:document.referrer,t:document.title,w:innerWidth,z:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")});try{navigator.sendBeacon?navigator.sendBeacon(u,new Blob([d],{type:"text/plain"})):fetch(u,{method:"POST",body:d,keepalive:true})}catch(e){}}()</script>
+</script><script>!function(){try{if(localStorage.getItem("js.notrack"))return}catch(e){}if(!/builtbyjoey\.dev$|joeysbarmitzvah\.com$|github\.io$/.test(location.hostname))return;var u="https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/track",d=JSON.stringify({u:location.href,r:document.referrer,t:document.title,w:innerWidth,z:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")});try{navigator.sendBeacon?navigator.sendBeacon(u,new Blob([d],{type:"text/plain"})):fetch(u,{method:"POST",body:d,keepalive:true})}catch(e){}}()</script>
 </body></html>

@@ -52,5 +52,29 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "joeysbarmitzvah.com"
+        }
+      ],
+      "destination": "https://builtbyjoey.dev/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.joeysbarmitzvah.com"
+        }
+      ],
+      "destination": "https://builtbyjoey.dev/:path",
+      "permanent": true
+    }
   ]
 }

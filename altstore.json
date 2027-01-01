@@ -1,8 +1,8 @@
 {
   "name": "Joey Summers",
   "subtitle": "Apps by Joey Summers",
-  "iconURL": "https://www.joeysbarmitzvah.com/img/ld-iphone-icon.png",
-  "website": "https://www.joeysbarmitzvah.com/life-dashboard/iphone.html",
+  "iconURL": "https://builtbyjoey.dev/img/ld-iphone-icon.png",
+  "website": "https://builtbyjoey.dev/life-dashboard/iphone.html",
   "news": [],
   "apps": [
     {
@@ -11,7 +11,7 @@
       "developerName": "Joey Summers",
       "subtitle": "The iPhone companion to Life Dashboard for Mac",
       "localizedDescription": "The iPhone companion to the Life Dashboard Mac app. Pair it with your Mac to see your day, talk to Joey and control your Mac from your phone. Needs Life Dashboard running on a Mac.",
-      "iconURL": "https://www.joeysbarmitzvah.com/img/ld-iphone-icon.png",
+      "iconURL": "https://builtbyjoey.dev/img/ld-iphone-icon.png",
       "versions": [
         {
           "version": "1.0",
@@ -19,7 +19,7 @@
           "date": "2026-12-13",
           "minOSVersion": "17.0",
           "localizedDescription": "First public beta.",
-          "downloadURL": "https://www.joeysbarmitzvah.com/downloads/LifeDashboard-iPhone-v1.0.ipa",
+          "downloadURL": "https://builtbyjoey.dev/downloads/LifeDashboard-iPhone-v1.0.ipa",
           "size": 3226437
         }
       ],

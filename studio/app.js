@@ -1578,7 +1578,7 @@ async function viewHome(main) {
 async function viewAnalytics(main, range) {
   const days = [7, 30, 90].includes(+range) ? +range : 7;
   crumbs([["Home", "#/"], ["Analytics", ""]]);
-  main.innerHTML = `<div class="page-head"><div><p class="mono muted">Your website · joeysbarmitzvah.com</p><h1>Analytics</h1></div>
+  main.innerHTML = `<div class="page-head"><div><p class="mono muted">Your website · builtbyjoey.dev</p><h1>Analytics</h1></div>
     <nav class="seg" aria-label="Date range">${[7, 30, 90].map(d => `<a href="#/analytics/${d}" ${d === days ? 'aria-current="page"' : ""}>${d} days</a>`).join("")}</nav></div><div id="anBody"></div>`;
   const body = $("#anBody");
   const stop = loading(body, `<div class="kpis">${Array.from({ length: 4 }, () => `<div class="sk" style="height:120px"></div>`).join("")}</div><div class="sk" style="height:300px;margin:18px 0"></div>`);
@@ -1649,8 +1649,8 @@ function renderSeo(body, hist) {
     <section class="panel"><h2>Whole site</h2>
       ${siteRow(site.sitemap?.ok, `Sitemap found (${site.sitemap?.urls} pages listed)`, "No sitemap", "A sitemap lists your pages so Google finds all of them. Add sitemap.xml to the site.")}
       ${siteRow(site.robots?.ok && !site.robots?.blocksAll, "robots.txt is set up", site.robots?.blocksAll ? "robots.txt blocks Google from everything" : "No robots.txt", "robots.txt tells search engines what they may look at and where your sitemap is.")}
-      ${siteRow(site.redirect?.ok, "joeysbarmitzvah.com sends people to the right address", "The address without www doesn't redirect", "Make one address send people to the other so Google sees one site.")}
-      <p class="help" style="margin-top:12px">Next step for more Google traffic: add your site to <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> (free) and submit <code>https://www.joeysbarmitzvah.com/sitemap.xml</code>. It shows which searches you appear for.</p>
+      ${siteRow(site.redirect?.ok, "builtbyjoey.dev sends people to the right address", "The address without www doesn't redirect", "Make one address send people to the other so Google sees one site.")}
+      <p class="help" style="margin-top:12px">Next step for more Google traffic: add your site to <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> (free) and submit <code>https://builtbyjoey.dev/sitemap.xml</code>. It shows which searches you appear for.</p>
     </section>
     ${psi.fails?.length ? `<section class="panel"><h2>Google's suggestions</h2>${help("The biggest things PageSpeed thinks would help your home page.")}${psi.fails.map(f => `<div class="chk bad"><span class="chk-i">!</span><span><b>${esc(f.title)}</b>${f.value ? `<small>${esc(f.value)}</small>` : ""}</span></div>`).join("")}</section>` : ""}
     <section class="panel"><div class="panel-h"><div><h2>Page by page</h2>${help("Tap a page to see every check, what it found, and how to fix it.")}</div></div>
@@ -1720,8 +1720,8 @@ async function viewSettings(main) {
           : `<p class="muted">Put Studio on your home screen and it opens like a normal app: full screen, with its own icon.</p>
           <button class="btn primary" id="installBtn" ${deferredInstall ? "" : "hidden"}>Install Studio app</button>
           <ol class="steps">${ios ? `<li>Open this page in <b>Safari</b> on your iPhone.</li><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>`
-            : `<li>On your phone, open <b>joeysbarmitzvah.com/studio</b> in Chrome or Safari.</li><li><b>iPhone:</b> Share → Add to Home Screen.</li><li><b>Android:</b> tap the ⋮ menu → Install app (or the Install button above).</li>`}</ol>`}
-        <div class="qr-row"><img alt="QR code to open Studio on your phone" width="132" height="132" src="https://api.qrserver.com/v1/create-qr-code/?size=264x264&margin=8&data=${encodeURIComponent("https://www.joeysbarmitzvah.com/studio/")}" loading="lazy"><p class="muted" style="margin:0">Scan with your phone's camera to open Studio there.</p></div>
+            : `<li>On your phone, open <b>builtbyjoey.dev/studio</b> in Chrome or Safari.</li><li><b>iPhone:</b> Share → Add to Home Screen.</li><li><b>Android:</b> tap the ⋮ menu → Install app (or the Install button above).</li>`}</ol>`}
+        <div class="qr-row"><img alt="QR code to open Studio on your phone" width="132" height="132" src="https://api.qrserver.com/v1/create-qr-code/?size=264x264&margin=8&data=${encodeURIComponent("https://builtbyjoey.dev/studio/")}" loading="lazy"><p class="muted" style="margin:0">Scan with your phone's camera to open Studio there.</p></div>
       </section>
       <section class="panel"><h2>Your visits</h2>
         <label class="row-switch"><button class="switch" id="ntSw" role="switch" aria-checked="${noTrack}" aria-label="Don't count my visits"></button><span><b>Don't count my own visits</b><small class="muted">On this device, so your analytics only show real visitors.</small></span></label>

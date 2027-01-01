@@ -4,4 +4,4 @@ Disallow: /studio/
 Disallow: /newsletter/confirm.html
 Disallow: /newsletter/unsubscribe.html
 
-Sitemap: https://www.joeysbarmitzvah.com/sitemap.xml
+Sitemap: https://builtbyjoey.dev/sitemap.xml

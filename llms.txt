@@ -3,40 +3,40 @@
 > Joey Summers is a website and app developer in Sydney, Australia. He builds fast, custom websites for businesses, plus his own apps, games and 3D experiments.
 
 ## Main pages
-- [Home](https://www.joeysbarmitzvah.com/): who Joey is, his work, services and how to get a quote
-- [Life Dashboard](https://www.joeysbarmitzvah.com/life-dashboard/): Joey's Mac and iPhone app for running your day
-- [Aerofare](https://www.joeysbarmitzvah.com/aerofare/): a 3D scroll-driven flight booking concept
-- [One More Floor](https://www.joeysbarmitzvah.com/one-more-floor/): a tower-stacking game
-- [Rigged Arcade](https://www.joeysbarmitzvah.com/rigged-arcade/): arcade games
-- [The Weekly](https://www.joeysbarmitzvah.com/newsletter/): Joey's weekly newsletter
+- [Home](https://builtbyjoey.dev/): who Joey is, his work, services and how to get a quote
+- [Life Dashboard](https://builtbyjoey.dev/life-dashboard/): Joey's Mac and iPhone app for running your day
+- [Aerofare](https://builtbyjoey.dev/aerofare/): a 3D scroll-driven flight booking concept
+- [One More Floor](https://builtbyjoey.dev/one-more-floor/): a tower-stacking game
+- [Rigged Arcade](https://builtbyjoey.dev/rigged-arcade/): arcade games
+- [The Weekly](https://builtbyjoey.dev/newsletter/): Joey's weekly newsletter
 
 ## Web design
-- [Web design Sydney](https://www.joeysbarmitzvah.com/web-design-sydney/): how Joey builds websites for businesses
-- [Websites for barbers](https://www.joeysbarmitzvah.com/web-design-sydney/barbers/)
-- [Websites for cafés and restaurants](https://www.joeysbarmitzvah.com/web-design-sydney/cafes-restaurants/)
-- [Websites for tradies](https://www.joeysbarmitzvah.com/web-design-sydney/tradies/)
-- [Websites for health and wellness practices](https://www.joeysbarmitzvah.com/web-design-sydney/health/)
+- [Web design Sydney](https://builtbyjoey.dev/web-design-sydney/): how Joey builds websites for businesses
+- [Websites for barbers](https://builtbyjoey.dev/web-design-sydney/barbers/)
+- [Websites for cafés and restaurants](https://builtbyjoey.dev/web-design-sydney/cafes-restaurants/)
+- [Websites for tradies](https://builtbyjoey.dev/web-design-sydney/tradies/)
+- [Websites for health and wellness practices](https://builtbyjoey.dev/web-design-sydney/health/)
 
 ## Guides
-- [What a small business website costs](https://www.joeysbarmitzvah.com/guides/website-cost-australia/)
-- [How to get your business on Google Maps](https://www.joeysbarmitzvah.com/guides/google-maps-business/)
-- [Do I need a website if I have Instagram?](https://www.joeysbarmitzvah.com/guides/do-i-need-a-website/)
-- [Small business website checklist](https://www.joeysbarmitzvah.com/guides/small-business-website-checklist/)
-- [How long a website takes to build](https://www.joeysbarmitzvah.com/guides/how-long-to-build-a-website/)
-- [How to choose a web designer in Sydney](https://www.joeysbarmitzvah.com/guides/choose-web-designer-sydney/)
+- [What a small business website costs](https://builtbyjoey.dev/guides/website-cost-australia/)
+- [How to get your business on Google Maps](https://builtbyjoey.dev/guides/google-maps-business/)
+- [Do I need a website if I have Instagram?](https://builtbyjoey.dev/guides/do-i-need-a-website/)
+- [Small business website checklist](https://builtbyjoey.dev/guides/small-business-website-checklist/)
+- [How long a website takes to build](https://builtbyjoey.dev/guides/how-long-to-build-a-website/)
+- [How to choose a web designer in Sydney](https://builtbyjoey.dev/guides/choose-web-designer-sydney/)
 
 ## About
-- [About Joey](https://www.joeysbarmitzvah.com/about/)
-- [All work](https://www.joeysbarmitzvah.com/work/)
+- [About Joey](https://builtbyjoey.dev/about/)
+- [All work](https://builtbyjoey.dev/work/)
 
 ## Working with Joey
 - Every project gets its own quote; ask through the contact form on the home page.
-- Privacy: https://www.joeysbarmitzvah.com/privacy/
-- Terms: https://www.joeysbarmitzvah.com/terms/
+- Privacy: https://builtbyjoey.dev/privacy/
+- Terms: https://builtbyjoey.dev/terms/
 
 ## Blog
-- [Blog](https://www.joeysbarmitzvah.com/blog/): what Joey is building, posted daily
-- [Life Dashboard starts counting your coffee](https://www.joeysbarmitzvah.com/blog/life-dashboard-coffee/)
-- [Life Dashboard learns to take a break](https://www.joeysbarmitzvah.com/blog/life-dashboard-breaks/)
-- [Life Dashboard learns to plan dinner](https://www.joeysbarmitzvah.com/blog/life-dashboard-dinner-planning/)
-- [What I built in December 2026](https://www.joeysbarmitzvah.com/blog/december-2026-build-log/)
+- [Blog](https://builtbyjoey.dev/blog/): what Joey is building, posted daily
+- [Life Dashboard starts counting your coffee](https://builtbyjoey.dev/blog/life-dashboard-coffee/)
+- [Life Dashboard learns to take a break](https://builtbyjoey.dev/blog/life-dashboard-breaks/)
+- [Life Dashboard learns to plan dinner](https://builtbyjoey.dev/blog/life-dashboard-dinner-planning/)
+- [What I built in December 2026](https://builtbyjoey.dev/blog/december-2026-build-log/)
