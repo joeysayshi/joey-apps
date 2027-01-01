@@ -165,7 +165,7 @@
       </button>
     </div>
     <div class="about">
-      <p>Two free webcam games by <a href="/">Joey Summers</a>. <b>Rock Paper Rigged</b> reads your hand shape as you throw and always plays the counter. <b>Head.io</b> is a territory game you steer by tilting your head.</p>
+      <p>Two free webcam games by <a href="/">Joey Summers</a>. <b>Rock Paper Rigged</b> reads your hand shape as you throw and always plays the counter. <b>Head.io</b> is a territory game you steer by moving your head.</p>
       <p>Your camera is read right here in your browser to track your hand and face. The video isn't recorded or uploaded.</p>
       <div class="faq"><h2>Questions</h2><details><summary>Is Rigged Arcade free?</summary><p>Yes. Both games are free and run in your web browser. There&#x27;s nothing to install and no account.</p></details><details><summary>Do I need a webcam?</summary><p>Yes. Rock Paper Rigged reads your hand shape and Head.io follows your head, so both need a camera. Your browser will ask before it turns on.</p></details><details><summary>Is my camera video saved or uploaded?</summary><p>No. The video is read on your own device to track your hand and face. It isn&#x27;t recorded, saved or sent anywhere.</p></details><details><summary>Can I play on my phone?</summary><p>Yes, on most recent phones with a front camera. A laptop or desktop with a webcam gives the steadiest tracking.</p></details></div>
     </div>
@@ -203,7 +203,7 @@
       <span class="you" id="pctYou">You 20%</span>
       <span class="house" id="pctHouse">House 20%</span>
     </div>
-    <p class="foot" style="margin-top:0">Tilt your head to steer. Leave your territory to draw a wall, come back to seal it. Don't cross your own trail.</p>
+    <p class="foot" style="margin-top:0">Move your head left, right, up or down to steer. Leave your territory to draw a wall, come back to seal it. Don't cross your own trail.</p>
   </div>
 
 </div>
@@ -237,7 +237,10 @@
   const badgeText = document.getElementById('badgeText');
 
   let currentView = 'menu';
-  let cameraStarted = false;
+  let handsReady = false, faceReady = false;
+  let hands, faceDetection;
+  let stream = null;
+  let camRun = 0; // goes up on every start or stop, so an old loop or a late camera knows to quit
 
   function showCamError(msg){
     camMsg.style.display = 'flex';
@@ -245,28 +248,42 @@
     video.style.display = 'none';
   }
 
-  async function ensureCamera(){
-    if(cameraStarted) return;
-    cameraStarted = true;
+  async function startCamera(){
+    const run = ++camRun;
+    camMsg.style.display = 'none';
+    video.style.display = '';
+    if(!handsReady || !faceReady){
+      showCamError("The hand and face tracking couldn't load. Check your internet and reload the page.");
+      return;
+    }
     try{
-      const stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user' }, audio:false });
-      video.srcObject = stream;
+      const s = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user' }, audio:false });
+      if(run !== camRun){ s.getTracks().forEach(t => t.stop()); return; }
+      stream = s;
+      video.srcObject = s;
       await video.play();
-      requestAnimationFrame(frameLoop);
+      if(run === camRun) requestAnimationFrame(() => frameLoop(run));
     }catch(e){
-      showCamError("Couldn't access the camera. Check permissions and reload.");
+      if(run !== camRun) return;
+      stopCamera();
+      showCamError("Couldn't use the camera. Allow it in your browser, then go back to the menu and try again.");
     }
   }
 
-  async function frameLoop(){
+  function stopCamera(){
+    camRun++;
+    if(stream) stream.getTracks().forEach(t => t.stop());
+    stream = null;
+    video.srcObject = null;
+  }
+
+  async function frameLoop(run){
+    if(run !== camRun) return;
     try{
-      if(currentView === 'rps' && handsReady){
-        await hands.send({ image: video });
-      } else if(currentView === 'paperio' && faceReady){
-        await faceDetection.send({ image: video });
-      }
+      if(currentView === 'rps') await hands.send({ image: video });
+      else if(currentView === 'paperio') await faceDetection.send({ image: video });
     }catch(e){ /* ignore transient frame errors */ }
-    requestAnimationFrame(frameLoop);
+    requestAnimationFrame(() => frameLoop(run));
   }
 
   function showScreen(view){
@@ -277,10 +294,12 @@
     paperioScreen.style.display = view === 'paperio' ? 'block' : 'none';
 
     if(view !== 'rps'){ overlay.classList.remove('show'); rpsBusy = false; rpsHistory = []; }
-    if(view === 'paperio'){ initPaperio(); startPaperioLoop(); } else { stopPaperioLoop(); }
+    stopPaperioLoop();
+    if(view === 'paperio') initPaperio(); // starts moving once it sees a face
+    if(view === 'menu') stopCamera();
 
-    if(view === 'rps'){ gameTitle.textContent = 'Rock Paper Rigged'; badgeText.textContent = 'reading…'; ensureCamera(); }
-    if(view === 'paperio'){ gameTitle.textContent = 'Head.io'; badgeText.textContent = 'reading…'; ensureCamera(); }
+    if(view === 'rps'){ gameTitle.textContent = 'Rock Paper Rigged'; badgeText.textContent = 'reading…'; startCamera(); }
+    if(view === 'paperio'){ gameTitle.textContent = 'Head.io'; badgeText.textContent = 'reading…'; startCamera(); }
   }
 
   toRPS.addEventListener('click', ()=> showScreen('rps'));
@@ -346,10 +365,11 @@
     }
   }
 
-  let handsReady = false;
-  const hands = new Hands({ locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}` });
+  if(window.Hands){
+  hands = new Hands({ locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}` });
   hands.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.7, minTrackingConfidence: 0.6 });
   hands.onResults((results)=>{
+    if(currentView !== 'rps') return;
     let gesture = null;
     if(results.multiHandLandmarks && results.multiHandLandmarks.length > 0){
       gesture = classifyHand(results.multiHandLandmarks[0]);
@@ -357,6 +377,7 @@
     handleRpsGesture(gesture);
   });
   handsReady = true;
+  }
 
   // ---------- Head.io (paper.io clone, head-steered) ----------
   const boardCanvas = document.getElementById('board');
@@ -482,6 +503,7 @@
   }
 
   function paperioTick(){
+    if(document.hidden) return;
     updatePlayerDir();
     botThink();
     stepEntity(player, bot);
@@ -498,16 +520,18 @@
     if(paperioTimer){ clearInterval(paperioTimer); paperioTimer = null; }
   }
 
-  let faceReady = false;
   const DEADZONE = 0.055;
-  const faceDetection = new FaceDetection({ locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/${file}` });
+  if(window.FaceDetection){
+  faceDetection = new FaceDetection({ locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/face_detection/${file}` });
   faceDetection.setOptions({ model: 'short', minDetectionConfidence: 0.5 });
   faceDetection.onResults((results)=>{
+    if(currentView !== 'paperio') return;
     if(!results.detections || results.detections.length === 0){
       badgeIcon.textContent = '👀';
       badgeText.textContent = 'find your face…';
       return;
     }
+    if(!paperioTimer) startPaperioLoop();
     const box = results.detections[0].boundingBox;
     const mirroredX = 1 - box.xCenter;
     const dx = mirroredX - 0.5;
@@ -523,6 +547,7 @@
     else { badgeIcon.textContent = '🎯'; badgeText.textContent = 'centered'; }
   });
   faceReady = true;
+  }
 })();
 </script>
 <script>!function(){try{if(localStorage.getItem("js.notrack"))return}catch(e){}if(!/joeysbarmitzvah\.com$|github\.io$/.test(location.hostname))return;var u="https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/track",d=JSON.stringify({u:location.href,r:document.referrer,t:document.title,w:innerWidth,z:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")});try{navigator.sendBeacon?navigator.sendBeacon(u,new Blob([d],{type:"text/plain"})):fetch(u,{method:"POST",body:d,keepalive:true})}catch(e){}}()</script>
