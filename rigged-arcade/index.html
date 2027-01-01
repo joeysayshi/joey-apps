@@ -138,6 +138,13 @@
   .territory-labels .you{ color:var(--sage); font-weight:700; }
   .territory-labels .house{ color:var(--coral); font-weight:700; }
   #board{ display:block; width:100%; max-width:100%; height:auto; }
+  .board-wrap{ position:relative; }
+  .end{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; border-radius:10px; background:rgba(10,15,14,.86); }
+  .end[hidden]{ display:none; }
+  .end-title{ font-size:30px; font-weight:800; }
+  .end-score{ font-size:15px; }
+  .end-best{ font-size:13px; color:var(--dim); }
+  .again-btn{ margin-top:10px; min-height:44px; padding:0 24px; border:0; border-radius:12px; background:var(--brass); color:#14201f; font-size:15px; font-weight:700; cursor:pointer; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Rigged Arcade", "url": "https://www.joeysbarmitzvah.com/rigged-arcade/", "image": "https://www.joeysbarmitzvah.com/og/rigged.jpg", "description": "Two free webcam games by Joey Summers: Rock Paper Rigged reads your hand and always wins, and Head.io is a territory game you steer with your head.", "genre": ["Arcade", "Party"], "gamePlatform": ["Web browser"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "author": {"@type": "Person", "@id": "https://www.joeysbarmitzvah.com/#joey", "name": "Joey Summers", "url": "https://www.joeysbarmitzvah.com/"}, "creator": {"@type": "Person", "@id": "https://www.joeysbarmitzvah.com/#joey", "name": "Joey Summers", "url": "https://www.joeysbarmitzvah.com/"}, "hasPart": [{"@type": "VideoGame", "name": "Rock Paper Rigged"}, {"@type": "VideoGame", "name": "Head.io"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Joey Summers", "item": "https://www.joeysbarmitzvah.com/"}, {"@type": "ListItem", "position": 2, "name": "Rigged Arcade", "item": "https://www.joeysbarmitzvah.com/rigged-arcade/"}]}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Rigged Arcade free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both games are free and run in your web browser. There's nothing to install and no account."}}, {"@type": "Question", "name": "Do I need a webcam?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Rock Paper Rigged reads your hand shape and Head.io follows your head, so both need a camera. Your browser will ask before it turns on."}}, {"@type": "Question", "name": "Is my camera video saved or uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The video is read on your own device to track your hand and face. It isn't recorded, saved or sent anywhere."}}, {"@type": "Question", "name": "Can I play on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on most recent phones with a front camera. A laptop or desktop with a webcam gives the steadiest tracking."}}]}</script>
@@ -194,6 +201,12 @@
   <div id="paperioScreen" style="display:none">
     <div class="board-wrap">
       <canvas id="board" width="400" height="400"></canvas>
+      <div class="end" id="endPanel" role="status" hidden>
+        <div class="end-title" id="endTitle"></div>
+        <div class="end-score" id="endScore"></div>
+        <div class="end-best" id="endBest"></div>
+        <button class="again-btn" id="againBtn">Play again</button>
+      </div>
     </div>
     <div class="territory-bar">
       <div class="p" id="barYou" style="width:20%"></div>
@@ -204,7 +217,7 @@
       <span class="you" id="pctYou">You 20%</span>
       <span class="house" id="pctHouse">House 20%</span>
     </div>
-    <p class="foot" style="margin-top:0">Move your head left, right, up or down to steer. Leave your territory to draw a wall, come back to seal it. Don't cross your own trail.</p>
+    <p class="foot" style="margin-top:0">Move your head left, right, up or down to steer. Leave your territory to draw a wall, come back to seal it. Don't cross your own trail. You have 90 seconds: most land wins, or take 60% to win on the spot.</p>
   </div>
 
 </div>
@@ -300,7 +313,7 @@
     if(view === 'menu') stopCamera();
 
     if(view === 'rps'){ gameTitle.textContent = 'Rock Paper Rigged'; badgeText.textContent = 'reading…'; startCamera(); }
-    if(view === 'paperio'){ gameTitle.textContent = 'Head.io'; badgeText.textContent = 'reading…'; startCamera(); }
+    if(view === 'paperio'){ badgeText.textContent = 'reading…'; startCamera(); }
   }
 
   toRPS.addEventListener('click', ()=> showScreen('rps'));
@@ -399,6 +412,36 @@
 
   let grid, player, bot, paperioTimer, desiredDir;
 
+  // A round lasts 90 seconds. Most land wins, or take 60% to win on the spot.
+  const TICK_MS = 130, ROUND_TICKS = Math.round(90000 / TICK_MS), WIN_SHARE = 0.6;
+  let ticksLeft = ROUND_TICKS, roundOver = false;
+  const endPanel = document.getElementById('endPanel');
+  const endTitle = document.getElementById('endTitle');
+  const endScore = document.getElementById('endScore');
+  const endBest = document.getElementById('endBest');
+  const againBtn = document.getElementById('againBtn');
+  againBtn.addEventListener('click', () => initPaperio());
+
+  function showClock(){
+    const sec = Math.ceil(ticksLeft * TICK_MS / 1000);
+    gameTitle.textContent = `Head.io · ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+  }
+
+  function endRound(you, house){
+    roundOver = true;
+    stopPaperioLoop();
+    const pct = n => Math.round(n / grid.length * 100);
+    endTitle.textContent = you > house ? 'You win!' : you < house ? 'The house wins' : "It's a draw";
+    endScore.textContent = `You ${pct(you)}% · House ${pct(house)}%`;
+    let best = 0;
+    try{ best = Number(localStorage.getItem('headio.best')) || 0; }catch(e){}
+    const isBest = pct(you) > best;
+    if(isBest){ best = pct(you); try{ localStorage.setItem('headio.best', best); }catch(e){} }
+    endBest.textContent = isBest ? 'New personal best!' : `Your best: ${best}%`;
+    endPanel.hidden = false;
+    againBtn.focus({ preventScroll:true });
+  }
+
   function idx(x,y){ return y*GRID_W + x; }
   function inBounds(x,y){ return x>=0 && y>=0 && x<GRID_W && y<GRID_H; }
 
@@ -410,6 +453,7 @@
     player = { x:2, y:2, dir:'right', defaultDir:'right', home:[2,2], trail:[], territoryVal:1, trailVal:2 };
     bot = { x:GRID_W-4, y:GRID_H-4, dir:'left', defaultDir:'left', home:[GRID_W-4,GRID_H-4], trail:[], territoryVal:3, trailVal:4 };
     desiredDir = null;
+    ticksLeft = ROUND_TICKS; roundOver = false; endPanel.hidden = true;
     drawBoard();
     updateHud();
   }
@@ -496,11 +540,13 @@
     let p=0,b=0;
     for(let i=0;i<grid.length;i++){ if(grid[i]===1) p++; else if(grid[i]===3) b++; }
     const total = GRID_W*GRID_H;
+    showClock();
     const pPct = Math.round((p/total)*100), bPct = Math.round((b/total)*100);
     barYou.style.width = pPct + '%';
     barHouse.style.width = bPct + '%';
     pctYou.textContent = `You ${pPct}%`;
     pctHouse.textContent = `House ${bPct}%`;
+    return [p, b];
   }
 
   function paperioTick(){
@@ -509,13 +555,16 @@
     botThink();
     stepEntity(player, bot);
     stepEntity(bot, player);
+    ticksLeft--;
     drawBoard();
-    updateHud();
+    const [you, house] = updateHud();
+    const winAt = grid.length * WIN_SHARE;
+    if(ticksLeft <= 0 || you >= winAt || house >= winAt) endRound(you, house);
   }
 
   function startPaperioLoop(){
     stopPaperioLoop();
-    paperioTimer = setInterval(paperioTick, 130);
+    paperioTimer = setInterval(paperioTick, TICK_MS);
   }
   function stopPaperioLoop(){
     if(paperioTimer){ clearInterval(paperioTimer); paperioTimer = null; }
@@ -532,7 +581,7 @@
       badgeText.textContent = 'find your face…';
       return;
     }
-    if(!paperioTimer) startPaperioLoop();
+    if(!paperioTimer && !roundOver) startPaperioLoop();
     const box = results.detections[0].boundingBox;
     const mirroredX = 1 - box.xCenter;
     const dx = mirroredX - 0.5;
