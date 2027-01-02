@@ -36,6 +36,7 @@
 
 ## Blog
 - [Blog](https://builtbyjoey.dev/blog/): what Joey is building, posted daily
+- [Head.io gets a finish line](https://builtbyjoey.dev/blog/head-io-rounds/)
 - [Life Dashboard starts counting your coffee](https://builtbyjoey.dev/blog/life-dashboard-coffee/)
 - [Life Dashboard learns to take a break](https://builtbyjoey.dev/blog/life-dashboard-breaks/)
 - [Life Dashboard learns to plan dinner](https://builtbyjoey.dev/blog/life-dashboard-dinner-planning/)
