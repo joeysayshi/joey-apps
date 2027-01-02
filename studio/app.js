@@ -717,11 +717,11 @@ async function emailStatus(force) {
 }
 function statusBanner(st) {
   if (!st) return `<div class="banner"><span class="sk" style="width:100%;height:20px"></span></div>`;
-  if (st.unreachable) return `<div class="banner bad"><div>Couldn't check the Gmail connection right now. Refresh to try again.</div></div>`;
+  if (st.unreachable) return `<div class="banner bad"><div>Couldn't check the email connection right now. Refresh to try again.</div></div>`;
   if (!st.configured) return `<div class="banner warn"><div><b>Gmail isn't connected yet.</b> Emails will wait in the queue (nothing is lost) and send as soon as it's connected.
     <ol><li>Turn on 2-Step Verification on your Google account.</li><li>Create an App Password at myaccount.google.com/apppasswords.</li><li>Add it to Supabase as the secrets <code>GMAIL_USER</code> and <code>GMAIL_APP_PASSWORD</code>. Never paste it into a chat.</li></ol></div></div>`;
   if (!st.ok) return `<div class="banner bad"><div><b>Gmail login failed.</b> ${esc(st.error || "")}${st.from ? ` (GMAIL_USER is set to <b>${esc(st.from)}</b>)` : ""}</div></div>`;
-  return `<div class="banner good"><div>✓ Sending from <b>${esc(st.from)}</b> through Gmail. Gmail allows about 500 emails a day.</div></div>`;
+  return `<div class="banner good"><div>✓ Sending from <b>${esc(st.from)}</b> through ${esc(st.provider || "Gmail")}${st.replyTo ? `, with replies going to <b>${esc(st.replyTo)}</b>` : ""}. ${st.provider === "iCloud Mail" ? "iCloud allows about 1,000 emails a day." : "Gmail allows about 500 emails a day."}</div></div>`;
 }
 
 async function viewEmail(main, tab) {
