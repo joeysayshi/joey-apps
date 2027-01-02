@@ -26,7 +26,7 @@ Beta builds of the apps I make. Download one, try it, and tell me what breaks.
 
 ## Feedback
 
-Found a bug or have an idea? [Open an issue](https://github.com/joeysayshi/joey-apps/issues) or email joeylsummers@gmail.com.
+Found a bug or have an idea? [Open an issue](https://github.com/joeysayshi/joey-apps/issues) or email hello@builtbyjoey.dev.
 
 ---
 <sub>Made by <a href="https://github.com/joeysayshi">Joey Summers</a> · <a href="https://builtbyjoey.dev/">more projects</a></sub>

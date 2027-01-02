@@ -146,7 +146,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid #d9d3c6;font-size:1
 })();
 </script>
 
-<footer><a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of service</a> &middot; Contact: <a href="mailto:joeylsummers@gmail.com">joeylsummers@gmail.com</a></footer>
+<footer><a href="privacy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of service</a> &middot; Contact: <a href="mailto:hello@builtbyjoey.dev">hello@builtbyjoey.dev</a></footer>
 </main>
 <div id="bt">
 <div id="btBox" role="dialog" aria-label="Ask the butler">
@@ -178,7 +178,7 @@ const A = [
 const chips = ["What is it?", "Is it free?", "Windows?", "How do I open it?", "Is my data safe?"];
 const log = document.getElementById('btLog'), box = document.getElementById('bt'), open = document.getElementById('btOpen');
 function say(t, me) { const d = document.createElement('div'); d.className = 'bm' + (me ? ' me' : ''); d.textContent = t; log.appendChild(d); log.scrollTop = log.scrollHeight; }
-function answer(q) { const l = q.toLowerCase(); const hit = A.find(([r]) => r.test(l)); return hit ? hit[1] : "I'm afraid that one is beyond my little list of answers. Joey reads every email: joeylsummers@gmail.com"; }
+function answer(q) { const l = q.toLowerCase(); const hit = A.find(([r]) => r.test(l)); return hit ? hit[1] : "I'm afraid that one is beyond my little list of answers. Joey reads every email: hello@builtbyjoey.dev"; }
 function ask(q) { q = q.trim(); if (!q) return; say(q, true); setTimeout(() => say(answer(q)), 350); }
 document.getElementById('btChips').innerHTML = chips.map((c) => `<button type="button">${c}</button>`).join('');
 document.getElementById('btChips').addEventListener('click', (e) => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });

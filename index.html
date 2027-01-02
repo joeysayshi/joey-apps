@@ -11,7 +11,7 @@
    Designed and directed by me, built with AI tools. No templates, no page builders.
    Open the Console for a few hidden commands. Try:  joey.help()
 
-   Want a site like this?  joey.hire()   or   joeylsummers@gmail.com
+   Want a site like this?  joey.hire()   or   hello@builtbyjoey.dev
 
 -->
 <html lang="en-AU">
@@ -1544,7 +1544,7 @@ html.dz-open{overflow:hidden}
       <h2>Let's make something.</h2>
       <p class="lede">Got a business that needs a website, or want to test one of my apps? Send me a message.</p>
       <div class="mail">
-        <code id="email">joeylsummers@gmail.com</code>
+        <code id="email">hello@builtbyjoey.dev</code>
         <button class="btn" id="copy" data-cur="COPY">Copy</button>
       </div>
     </div>
@@ -1868,7 +1868,7 @@ $("#copy").addEventListener("click",async e=>{
   setTimeout(()=>b.textContent="Copy",2000);
 });
 /* ---------- animated contact flow ---------- */
-const TO="joeylsummers@gmail.com";
+const TO="hello@builtbyjoey.dev";
 const fsteps=$$(".fstep"),flow=$("#form");let fcur=0;
 function goStep(n){
   fsteps.forEach((st,i)=>{st.classList.toggle("on",i===n);st.classList.toggle("left",i<n);st.setAttribute("aria-hidden",String(i!==n))});
@@ -2069,7 +2069,7 @@ const CMDS=[
   ["Do","Open Aerofare","3D","#FFD23E",()=>openUrl("./aerofare/"),"Site"],
   ["Do","Visit Joey's Flights","✈","#7CC8FF",()=>openUrl("https://www.joeysbarmitzvah.site"),"Site"],
   ["Do","Open Keystone Business Hub","K","#3D5AFE",()=>openUrl("https://keystone-business-hub.vercel.app"),"Site"],
-  ["Do","Copy my email address","@","#FFD23E",async()=>{try{await navigator.clipboard.writeText("joeylsummers@gmail.com");egg("Email copied")}catch(e){go("#contact")}},"Copy"],
+  ["Do","Copy my email address","@","#FFD23E",async()=>{try{await navigator.clipboard.writeText("hello@builtbyjoey.dev");egg("Email copied")}catch(e){go("#contact")}},"Copy"],
   ["Do","Start a project with Joey","→","#FF5B3A",()=>{setKind("A new website");go("#contact")},"Contact"],
   ["Do","Open GitHub","GH","#E4E6EE",()=>openUrl("https://github.com/joeysayshi"),"Link"],
 ];
@@ -2535,7 +2535,7 @@ async function ask(q){q=q.trim();if(!q||busy)return;busy=true;send.disabled=true
   try{const ctrl=new AbortController();const kill=setTimeout(()=>ctrl.abort(),30000);
     const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question:q,history:past.slice(-6)}),signal:ctrl.signal});clearTimeout(kill);
     const j=await r.json().catch(()=>({}));answer=j.answer||j.error||"Something went wrong. Try again in a moment.";sources=j.sources||[]}
-  catch(e){answer="I couldn't connect just now. Check your connection, or email joeylsummers@gmail.com."}
+  catch(e){answer="I couldn't connect just now. Check your connection, or email hello@builtbyjoey.dev."}
   clearTimeout(tSk);clearInterval(tPr);sk&&sk.remove();
   bubble("bot",answer,sources);history.push({role:"assistant",content:answer,sources});save();
   busy=false;send.disabled=false;input.focus({preventScroll:true});renderChips()}
