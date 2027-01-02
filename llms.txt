@@ -5,6 +5,7 @@
 ## Main pages
 - [Home](https://builtbyjoey.dev/): who Joey is, his work, services and how to get a quote
 - [Life Dashboard](https://builtbyjoey.dev/life-dashboard/): Joey's Mac and iPhone app for running your day
+- [Text Joey](https://builtbyjoey.dev/text-joey/): Joey's personal assistant that lives in iMessage (email, calendar, reminders, flights, heads-ups)
 - [Aerofare](https://builtbyjoey.dev/aerofare/): a 3D scroll-driven flight booking concept
 - [One More Floor](https://builtbyjoey.dev/one-more-floor/): a tower-stacking game
 - [Rigged Arcade](https://builtbyjoey.dev/rigged-arcade/): arcade games

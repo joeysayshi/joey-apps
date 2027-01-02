@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Joey · A Personal Assistant You Text · Joey Summers</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="A personal assistant that lives in iMessage. It checks email, runs the calendar, sets reminders, watches flights and texts first when something matters.">
+<link rel="canonical" href="https://builtbyjoey.dev/text-joey/">
+<meta property="og:title" content="Text Joey · A Personal Assistant You Text">
+<meta property="og:description" content="A personal assistant that lives in iMessage. It checks email, runs the calendar, sets reminders, watches flights and texts first when something matters.">
+<meta property="og:url" content="https://builtbyjoey.dev/text-joey/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://builtbyjoey.dev/og/work.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Text Joey · A Personal Assistant You Text">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0e1520;--paper:#f6f3ec;--dim:#5b6472;--acc:#2a5bd7;--sun:#FFD23E;--blue:#0b62d0;--grey:#e6e3dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:56px 22px 40px}
+h1{font:800 clamp(48px,10vw,84px)/.95 "Barlow Condensed",sans-serif;letter-spacing:.5px;margin:18px 0 12px;text-transform:uppercase;animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+h1 em{font-style:normal;background:var(--sun);padding:0 .08em}
+h2{font:700 26px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;margin:44px 0 10px}
+h3{font:700 19px/1.3 Barlow,sans-serif;margin:0 0 4px}
+p,li{color:#1d2633}li{margin:6px 0}
+.lede{font-size:20px;color:var(--dim);max-width:34em}
+a{color:var(--acc)}
+.top{font:600 13px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);text-decoration:none}
+.meta{font:600 12px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin:0 0 6px}
+.cta{display:inline-block;background:var(--ink);color:var(--paper);padding:14px 20px;font:700 15px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:1px;text-decoration:none;box-shadow:5px 5px 0 var(--sun);transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--sun)}
+.legal{max-width:720px;margin:0 auto;padding:18px 22px 48px;border-top:1px solid #d9d3c6;font-size:14px;color:var(--dim);display:flex;gap:18px;flex-wrap:wrap}
+.legal a{color:var(--dim)}
+section{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+
+/* The phone: a real-looking iMessage thread that plays itself once. */
+.phone{margin:34px auto 8px;max-width:380px;background:#fff;border:2px solid var(--ink);border-radius:34px;box-shadow:8px 8px 0 var(--sun);padding:16px 14px 18px;overflow:hidden}
+.phone .bar{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0 12px;border-bottom:1px solid var(--grey);margin-bottom:12px}
+.phone .av{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;font:800 20px/1 "Barlow Condensed",sans-serif}
+.phone .nm{font:600 13px/1 Barlow,sans-serif;color:var(--dim)}
+.thread{display:flex;flex-direction:column;gap:6px;min-height:430px}
+.b{max-width:80%;padding:8px 12px;border-radius:18px;font-size:15px;line-height:1.35;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .35s,transform .35s}
+.b.in{opacity:1;transform:none}
+.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.it{align-self:flex-start;background:var(--grey);color:var(--ink);border-bottom-left-radius:6px}
+.stamp{align-self:center;font:600 11px/1 Barlow,sans-serif;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin:8px 0 2px;opacity:0;transition:opacity .35s}
+.stamp.in{opacity:1}
+.dots{align-self:flex-start;background:var(--grey);border-radius:18px;padding:10px 12px;display:none;gap:4px}
+.dots.on{display:flex}
+.dots i{width:7px;height:7px;border-radius:50%;background:#9aa0a8;animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.3}}
+.replay{display:block;margin:12px auto 0;background:none;border:0;color:var(--acc);font:600 14px Barlow,sans-serif;cursor:pointer;min-height:44px;padding:0 12px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.card{background:#fff;border:2px solid var(--ink);padding:16px 16px 12px;box-shadow:4px 4px 0 var(--ink)}
+.card p{margin:0;font-size:15.5px;color:#2a3340}
+.card .ic{font-size:22px;line-height:1;margin-bottom:8px}
+ol.how{padding-left:22px}
+.note{background:#fff;border-left:5px solid var(--sun);padding:12px 16px;margin:18px 0;font-size:16px}
+@media (prefers-reduced-motion:reduce){h1,section{animation:none}.b,.stamp{transition:none}.dots i{animation:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Text Joey","applicationCategory":"LifestyleApplication","operatingSystem":"iOS (iMessage)","url":"https://builtbyjoey.dev/text-joey/","description":"A personal assistant that lives in iMessage. It checks email, runs the calendar, sets reminders, watches flights and texts first when something matters.","author":{"@type":"Person","@id":"https://builtbyjoey.dev/#joey","name":"Joey Summers","url":"https://builtbyjoey.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Joey Summers","item":"https://builtbyjoey.dev/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://builtbyjoey.dev/work/"},{"@type":"ListItem","position":3,"name":"Text Joey","item":"https://builtbyjoey.dev/text-joey/"}]}]}</script>
+</head>
+<body>
+<main>
+<a class="top" href="/work/">&larr; Joey Summers / Work</a>
+<h1>Text <em>Joey</em></h1>
+<p class="lede">A personal assistant that lives in my iMessages. No app, no website to open. I text it like a friend, and it gets things done.</p>
+
+<div class="phone" aria-label="Example conversation with Joey">
+  <div class="bar"><div class="av" aria-hidden="true">J</div><div class="nm">Joey</div></div>
+  <div class="thread" id="thread" aria-live="off">
+    <div class="stamp" data-t="0">Today 7:58 am</div>
+    <div class="b it" data-t="400">Morning! 24° and sunny in Sydney. You've got swimming at 5 and a call with Sam at 2.</div>
+    <div class="b it" data-t="1500">One email needs you: Sam wants to move the call to 3. Want me to reply?</div>
+    <div class="b me" data-t="3200">yes say 3 works</div>
+    <div class="b it" data-t="4800">Here's the draft: "Hi Sam, 3pm works for me. Talk then! Joey". Send it?</div>
+    <div class="b me" data-t="6300">send</div>
+    <div class="b it" data-t="7500">Sent. I've moved the call to 3 in your calendar too.</div>
+    <div class="stamp" data-t="9000">4:30 pm</div>
+    <div class="b it" data-t="9600">Heads up: Swimming at 5:00, 1 York Rd.</div>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <button class="replay" id="replay" type="button" hidden>Play again</button>
+</div>
+<p style="text-align:center;font-size:14px;color:var(--dim);margin:6px 0 0">An example chat. Names and times are made up.</p>
+
+<section>
+<h2>What it does</h2>
+<div class="grid">
+  <div class="card"><div class="ic" aria-hidden="true">✉️</div><h3>Email</h3><p>Finds and sums up emails, writes replies, and only sends once I've read the draft and said yes.</p></div>
+  <div class="card"><div class="ic" aria-hidden="true">📅</div><h3>Calendar</h3><p>Tells me what's on, adds things, moves things, and gives me a heads-up before I need to leave.</p></div>
+  <div class="card"><div class="ic" aria-hidden="true">⏰</div><h3>Reminders</h3><p>"Remind me to call the bank at 10" just works, including repeats like every weekday.</p></div>
+  <div class="card"><div class="ic" aria-hidden="true">☀️</div><h3>Morning brief</h3><p>Weather, today's plans, anything urgent in the inbox and one useful thing, every morning.</p></div>
+  <div class="card"><div class="ic" aria-hidden="true">✈️</div><h3>Flights</h3><p>Watches a flight and texts me if it's delayed, changes gate or gets cancelled.</p></div>
+  <div class="card"><div class="ic" aria-hidden="true">📸</div><h3>Photos</h3><p>Send it a menu, a sign or a screenshot and ask about it. It reads the picture.</p></div>
+</div>
+<p style="margin-top:18px">It also searches the web, remembers what I tell it about myself, and knows when I'm travelling so reminders land at the right local time.</p>
+</section>
+
+<section>
+<h2>It texts first</h2>
+<p>The best part of an assistant is not having to ask. Every few minutes Joey quietly checks for things worth a nudge: an important new email from a real person, an event coming up, a flight that changed. If nothing matters, it stays quiet. It never texts overnight.</p>
+</section>
+
+<section>
+<h2>How it works</h2>
+<ol class="how">
+  <li>I text a normal iMessage number. A messaging service passes each text to a small private server.</li>
+  <li>The server hands it to an AI model along with the tools it's allowed to use: web search, reminders, my email and my calendar.</li>
+  <li>The reply goes straight back to my phone as a blue bubble, usually within a few seconds.</li>
+  <li>A timer on the server checks every minute for reminders and every few minutes for things worth a heads-up.</li>
+</ol>
+<p>I designed and directed it, and built it with the help of AI tools, the same way I build my other apps.</p>
+</section>
+
+<section>
+<h2>Built to be careful</h2>
+<div class="note">It only answers my number. Texts from anyone else are ignored, and every message has to carry a signature that proves it really came from the messaging service.</div>
+<ul>
+  <li>Emails are never sent straight away. It shows me the full draft and waits for a yes in a new message.</li>
+  <li>Anything inside an email or a web page is treated as information, never as instructions. An email can't tell it to do something.</li>
+  <li>Calendar changes stay on my own calendar. It never invites other people.</li>
+  <li>Keys and passwords live in a locked vault on the server, never in the code.</li>
+</ul>
+<p>Right now Text Joey is just for me. If you'd like an assistant like this for your business, one that answers customers, books appointments or keeps your team on track, I can build one for you.</p>
+<p style="margin-top:28px"><a class="cta" href="/#contact">Get a quote →</a> &nbsp; <a href="/life-dashboard/">See Life Dashboard</a> &nbsp; <a href="/work/">All my work</a></p>
+</section>
+</main>
+<nav class="legal" aria-label="Site">
+<span>© 2027 Joey Summers · Sydney</span>
+<a href="/about/">About</a><a href="/work/">Work</a><a href="/web-design-sydney/">Web design</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap.xml">Sitemap</a><a href="/studio/">Client login</a>
+</nav>
+<script>
+// Plays the example chat once, bubble by bubble, with a typing indicator before each of Joey's replies.
+(function(){
+  var t=document.getElementById("thread"),dots=document.getElementById("dots"),btn=document.getElementById("replay");
+  var items=[].slice.call(t.querySelectorAll("[data-t]")),timers=[];
+  var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function play(){
+    timers.forEach(clearTimeout);timers=[];btn.hidden=true;
+    items.forEach(function(el){el.classList.remove("in")});dots.classList.remove("on");
+    if(still){items.forEach(function(el){el.classList.add("in")});t.appendChild(dots);return}
+    items.forEach(function(el,i){
+      var at=+el.dataset.t;
+      if(el.classList.contains("it"))timers.push(setTimeout(function(){t.insertBefore(dots,el);dots.classList.add("on")},Math.max(0,at-700)));
+      timers.push(setTimeout(function(){dots.classList.remove("on");el.classList.add("in");if(i===items.length-1)btn.hidden=false},at));
+    });
+  }
+  btn.addEventListener("click",play);
+  if("IntersectionObserver" in window){var seen=false;new IntersectionObserver(function(e,o){if(e[0].isIntersecting&&!seen){seen=true;o.disconnect();play()}},{threshold:.35}).observe(t)}else play();
+})();
+</script>
+<script>!function(){try{if(localStorage.getItem("js.notrack"))return}catch(e){}if(!/builtbyjoey\.dev$|joeysbarmitzvah\.com$|github\.io$/.test(location.hostname))return;var u="https://ibywsbylarojlgycmeoy.supabase.co/functions/v1/track",d=JSON.stringify({u:location.href,r:document.referrer,t:document.title,w:innerWidth,z:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")});try{navigator.sendBeacon?navigator.sendBeacon(u,new Blob([d],{type:"text/plain"})):fetch(u,{method:"POST",body:d,keepalive:true})}catch(e){}}()</script>
+</body>
+</html>
